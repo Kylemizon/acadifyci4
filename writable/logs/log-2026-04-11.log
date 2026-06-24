@@ -1,0 +1,902 @@
+CRITICAL - 2026-04-11 09:12:02 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "Teacher/Notifications/AllNotifications/index.php"
+[Method: GET, Route: teacher/notifications/announcements]
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(226): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('Teacher/Notifications/AllNotifications/index.php')
+ 2 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Teacher/Notifications/AllNotifications/index', [], true)
+ 3 APPPATH\Controllers\Teacher_Controller\Notifications.php(36): view('Teacher/Notifications/AllNotifications/index', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Teacher_Controller\Notifications->index()
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Teacher_Controller\Notifications))
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-04-11 09:13:28 --> Unknown column 'section_id' in 'where clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = :section_id:
+AND `attendance_date` >= :attendance_date:
+AND `attendance_date` <= :attendance_date.1:
+GROUP BY `attendance_date`, `status`', [...], false)
+ 5 APPPATH\Models\Teacher_Models\DashboardModel.php(356): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Models\Teacher_Models\AttendanceModel.php(36): App\Models\Teacher_Models\DashboardModel->getAttendanceCalendarBySection(1, '2026-04')
+ 7 APPPATH\Controllers\Teacher_Controller\Attendance.php(29): App\Models\Teacher_Models\AttendanceModel->getPageData(2, [...])
+ 8 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Teacher_Controller\Attendance->index()
+ 9 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Teacher_Controller\Attendance))
+10 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-04-11 09:15:07 --> Unknown column 'section_id' in 'where clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = :section_id:
+AND `attendance_date` >= :attendance_date:
+AND `attendance_date` <= :attendance_date.1:
+GROUP BY `attendance_date`, `status`', [...], false)
+ 5 APPPATH\Models\Teacher_Models\DashboardModel.php(356): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Models\Teacher_Models\AttendanceModel.php(36): App\Models\Teacher_Models\DashboardModel->getAttendanceCalendarBySection(1, '2026-04')
+ 7 APPPATH\Controllers\Teacher_Controller\Attendance.php(29): App\Models\Teacher_Models\AttendanceModel->getPageData(2, [...])
+ 8 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Teacher_Controller\Attendance->index()
+ 9 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Teacher_Controller\Attendance))
+10 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-04-11 09:16:02 --> Unknown column 'section_id' in 'where clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = :section_id:
+AND `attendance_date` >= :attendance_date:
+AND `attendance_date` <= :attendance_date.1:
+GROUP BY `attendance_date`, `status`', [...], false)
+ 5 APPPATH\Models\Teacher_Models\DashboardModel.php(356): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Models\Teacher_Models\AttendanceModel.php(36): App\Models\Teacher_Models\DashboardModel->getAttendanceCalendarBySection(1, '2026-04')
+ 7 APPPATH\Controllers\Teacher_Controller\Attendance.php(29): App\Models\Teacher_Models\AttendanceModel->getPageData(2, [...])
+ 8 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Teacher_Controller\Attendance->index()
+ 9 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Teacher_Controller\Attendance))
+10 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-04-11 09:16:46 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "Teacher/Notifications/AllNotifications/index.php"
+[Method: GET, Route: teacher/notifications/announcements]
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(226): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('Teacher/Notifications/AllNotifications/index.php')
+ 2 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Teacher/Notifications/AllNotifications/index', [], true)
+ 3 APPPATH\Controllers\Teacher_Controller\Notifications.php(36): view('Teacher/Notifications/AllNotifications/index', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Teacher_Controller\Notifications->index()
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Teacher_Controller\Notifications))
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-04-11 09:17:21 --> Unknown column 'section_id' in 'where clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = :section_id:
+AND `attendance_date` >= :attendance_date:
+AND `attendance_date` <= :attendance_date.1:
+GROUP BY `attendance_date`, `status`', [...], false)
+ 5 APPPATH\Models\Teacher_Models\DashboardModel.php(356): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Models\Teacher_Models\AttendanceModel.php(36): App\Models\Teacher_Models\DashboardModel->getAttendanceCalendarBySection(1, '2026-04')
+ 7 APPPATH\Controllers\Teacher_Controller\Attendance.php(29): App\Models\Teacher_Models\AttendanceModel->getPageData(2, [...])
+ 8 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Teacher_Controller\Attendance->index()
+ 9 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Teacher_Controller\Attendance))
+10 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-04-11 09:20:34 --> Unknown column 'section_id' in 'where clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = :section_id:
+AND `attendance_date` >= :attendance_date:
+AND `attendance_date` <= :attendance_date.1:
+GROUP BY `attendance_date`, `status`', [...], false)
+ 5 APPPATH\Models\Teacher_Models\DashboardModel.php(356): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Models\Teacher_Models\AttendanceModel.php(36): App\Models\Teacher_Models\DashboardModel->getAttendanceCalendarBySection(1, '2026-04')
+ 7 APPPATH\Controllers\Teacher_Controller\Attendance.php(29): App\Models\Teacher_Models\AttendanceModel->getPageData(2, [...])
+ 8 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Teacher_Controller\Attendance->index()
+ 9 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Teacher_Controller\Attendance))
+10 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-04-11 09:20:37 --> Unknown column 'section_id' in 'where clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = :section_id:
+AND `attendance_date` >= :attendance_date:
+AND `attendance_date` <= :attendance_date.1:
+GROUP BY `attendance_date`, `status`', [...], false)
+ 5 APPPATH\Models\Teacher_Models\DashboardModel.php(356): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Models\Teacher_Models\AttendanceModel.php(36): App\Models\Teacher_Models\DashboardModel->getAttendanceCalendarBySection(1, '2026-04')
+ 7 APPPATH\Controllers\Teacher_Controller\Attendance.php(29): App\Models\Teacher_Models\AttendanceModel->getPageData(2, [...])
+ 8 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Teacher_Controller\Attendance->index()
+ 9 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Teacher_Controller\Attendance))
+10 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-04-11 09:20:37 --> Unknown column 'section_id' in 'where clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = :section_id:
+AND `attendance_date` >= :attendance_date:
+AND `attendance_date` <= :attendance_date.1:
+GROUP BY `attendance_date`, `status`', [...], false)
+ 5 APPPATH\Models\Teacher_Models\DashboardModel.php(356): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Models\Teacher_Models\AttendanceModel.php(36): App\Models\Teacher_Models\DashboardModel->getAttendanceCalendarBySection(1, '2026-04')
+ 7 APPPATH\Controllers\Teacher_Controller\Attendance.php(29): App\Models\Teacher_Models\AttendanceModel->getPageData(2, [...])
+ 8 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Teacher_Controller\Attendance->index()
+ 9 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Teacher_Controller\Attendance))
+10 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-04-11 09:20:37 --> Unknown column 'section_id' in 'where clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = :section_id:
+AND `attendance_date` >= :attendance_date:
+AND `attendance_date` <= :attendance_date.1:
+GROUP BY `attendance_date`, `status`', [...], false)
+ 5 APPPATH\Models\Teacher_Models\DashboardModel.php(356): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Models\Teacher_Models\AttendanceModel.php(36): App\Models\Teacher_Models\DashboardModel->getAttendanceCalendarBySection(1, '2026-04')
+ 7 APPPATH\Controllers\Teacher_Controller\Attendance.php(29): App\Models\Teacher_Models\AttendanceModel->getPageData(2, [...])
+ 8 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Teacher_Controller\Attendance->index()
+ 9 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Teacher_Controller\Attendance))
+10 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-04-11 09:20:38 --> Unknown column 'section_id' in 'where clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = :section_id:
+AND `attendance_date` >= :attendance_date:
+AND `attendance_date` <= :attendance_date.1:
+GROUP BY `attendance_date`, `status`', [...], false)
+ 5 APPPATH\Models\Teacher_Models\DashboardModel.php(356): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Models\Teacher_Models\AttendanceModel.php(36): App\Models\Teacher_Models\DashboardModel->getAttendanceCalendarBySection(1, '2026-04')
+ 7 APPPATH\Controllers\Teacher_Controller\Attendance.php(29): App\Models\Teacher_Models\AttendanceModel->getPageData(2, [...])
+ 8 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Teacher_Controller\Attendance->index()
+ 9 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Teacher_Controller\Attendance))
+10 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-04-11 09:20:38 --> Unknown column 'section_id' in 'where clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = :section_id:
+AND `attendance_date` >= :attendance_date:
+AND `attendance_date` <= :attendance_date.1:
+GROUP BY `attendance_date`, `status`', [...], false)
+ 5 APPPATH\Models\Teacher_Models\DashboardModel.php(356): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Models\Teacher_Models\AttendanceModel.php(36): App\Models\Teacher_Models\DashboardModel->getAttendanceCalendarBySection(1, '2026-04')
+ 7 APPPATH\Controllers\Teacher_Controller\Attendance.php(29): App\Models\Teacher_Models\AttendanceModel->getPageData(2, [...])
+ 8 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Teacher_Controller\Attendance->index()
+ 9 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Teacher_Controller\Attendance))
+10 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-04-11 09:20:38 --> Unknown column 'section_id' in 'where clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = :section_id:
+AND `attendance_date` >= :attendance_date:
+AND `attendance_date` <= :attendance_date.1:
+GROUP BY `attendance_date`, `status`', [...], false)
+ 5 APPPATH\Models\Teacher_Models\DashboardModel.php(356): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Models\Teacher_Models\AttendanceModel.php(36): App\Models\Teacher_Models\DashboardModel->getAttendanceCalendarBySection(1, '2026-04')
+ 7 APPPATH\Controllers\Teacher_Controller\Attendance.php(29): App\Models\Teacher_Models\AttendanceModel->getPageData(2, [...])
+ 8 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Teacher_Controller\Attendance->index()
+ 9 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Teacher_Controller\Attendance))
+10 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-04-11 09:20:38 --> Unknown column 'section_id' in 'where clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = :section_id:
+AND `attendance_date` >= :attendance_date:
+AND `attendance_date` <= :attendance_date.1:
+GROUP BY `attendance_date`, `status`', [...], false)
+ 5 APPPATH\Models\Teacher_Models\DashboardModel.php(356): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Models\Teacher_Models\AttendanceModel.php(36): App\Models\Teacher_Models\DashboardModel->getAttendanceCalendarBySection(1, '2026-04')
+ 7 APPPATH\Controllers\Teacher_Controller\Attendance.php(29): App\Models\Teacher_Models\AttendanceModel->getPageData(2, [...])
+ 8 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Teacher_Controller\Attendance->index()
+ 9 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Teacher_Controller\Attendance))
+10 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-04-11 09:20:38 --> Unknown column 'section_id' in 'where clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = :section_id:
+AND `attendance_date` >= :attendance_date:
+AND `attendance_date` <= :attendance_date.1:
+GROUP BY `attendance_date`, `status`', [...], false)
+ 5 APPPATH\Models\Teacher_Models\DashboardModel.php(356): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Models\Teacher_Models\AttendanceModel.php(36): App\Models\Teacher_Models\DashboardModel->getAttendanceCalendarBySection(1, '2026-04')
+ 7 APPPATH\Controllers\Teacher_Controller\Attendance.php(29): App\Models\Teacher_Models\AttendanceModel->getPageData(2, [...])
+ 8 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Teacher_Controller\Attendance->index()
+ 9 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Teacher_Controller\Attendance))
+10 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-04-11 09:20:38 --> Unknown column 'section_id' in 'where clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = :section_id:
+AND `attendance_date` >= :attendance_date:
+AND `attendance_date` <= :attendance_date.1:
+GROUP BY `attendance_date`, `status`', [...], false)
+ 5 APPPATH\Models\Teacher_Models\DashboardModel.php(356): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Models\Teacher_Models\AttendanceModel.php(36): App\Models\Teacher_Models\DashboardModel->getAttendanceCalendarBySection(1, '2026-04')
+ 7 APPPATH\Controllers\Teacher_Controller\Attendance.php(29): App\Models\Teacher_Models\AttendanceModel->getPageData(2, [...])
+ 8 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Teacher_Controller\Attendance->index()
+ 9 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Teacher_Controller\Attendance))
+10 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-04-11 09:21:08 --> Unknown column 'section_id' in 'where clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = :section_id:
+AND `attendance_date` >= :attendance_date:
+AND `attendance_date` <= :attendance_date.1:
+GROUP BY `attendance_date`, `status`', [...], false)
+ 5 APPPATH\Models\Teacher_Models\DashboardModel.php(356): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Models\Teacher_Models\AttendanceModel.php(36): App\Models\Teacher_Models\DashboardModel->getAttendanceCalendarBySection(1, '2026-04')
+ 7 APPPATH\Controllers\Teacher_Controller\Attendance.php(29): App\Models\Teacher_Models\AttendanceModel->getPageData(2, [...])
+ 8 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Teacher_Controller\Attendance->index()
+ 9 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Teacher_Controller\Attendance))
+10 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-04-11 09:22:01 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "Teacher/Notifications/AllNotifications/index.php"
+[Method: GET, Route: teacher/notifications]
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(226): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('Teacher/Notifications/AllNotifications/index.php')
+ 2 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Teacher/Notifications/AllNotifications/index', [], true)
+ 3 APPPATH\Controllers\Teacher_Controller\Notifications.php(36): view('Teacher/Notifications/AllNotifications/index', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Teacher_Controller\Notifications->index()
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Teacher_Controller\Notifications))
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-04-11 09:22:08 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "Teacher/Notifications/AllNotifications/index.php"
+[Method: GET, Route: teacher/notifications]
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(226): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('Teacher/Notifications/AllNotifications/index.php')
+ 2 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Teacher/Notifications/AllNotifications/index', [], true)
+ 3 APPPATH\Controllers\Teacher_Controller\Notifications.php(36): view('Teacher/Notifications/AllNotifications/index', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Teacher_Controller\Notifications->index()
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Teacher_Controller\Notifications))
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-04-11 09:22:10 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "Teacher/Notifications/AllNotifications/index.php"
+[Method: GET, Route: teacher/notifications/announcements]
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(226): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('Teacher/Notifications/AllNotifications/index.php')
+ 2 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Teacher/Notifications/AllNotifications/index', [], true)
+ 3 APPPATH\Controllers\Teacher_Controller\Notifications.php(36): view('Teacher/Notifications/AllNotifications/index', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Teacher_Controller\Notifications->index()
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Teacher_Controller\Notifications))
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-04-11 09:56:54 --> Unknown column 'section_id' in 'where clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `student_id`, `status`
+FROM `attendance_tbl`
+WHERE `attendance_date` = \'2026-04-11\'
+AND `section_id` = 3', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `student_id`, `status`
+FROM `attendance_tbl`
+WHERE `attendance_date` = \'2026-04-11\'
+AND `section_id` = 3')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `student_id`, `status`
+FROM `attendance_tbl`
+WHERE `attendance_date` = \'2026-04-11\'
+AND `section_id` = 3')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `student_id`, `status`
+FROM `attendance_tbl`
+WHERE `attendance_date` = :attendance_date:
+AND `section_id` = :section_id:', [...], false)
+ 5 APPPATH\Models\Teacher_Models\DashboardModel.php(321): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Models\Teacher_Models\ClassListModel.php(105): App\Models\Teacher_Models\DashboardModel->getAttendanceByDateAndSection(3, '2026-04-11')
+ 7 APPPATH\Controllers\Teacher_Controller\ClassList.php(84): App\Models\Teacher_Models\ClassListModel->getPageData(3, [...])
+ 8 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Teacher_Controller\ClassList->show(3)
+ 9 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Teacher_Controller\ClassList))
+10 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-04-11 09:56:54 --> Unknown column 'section_id' in 'where clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 3
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 3
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 3
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = :section_id:
+AND `attendance_date` >= :attendance_date:
+AND `attendance_date` <= :attendance_date.1:
+GROUP BY `attendance_date`, `status`', [...], false)
+ 5 APPPATH\Models\Teacher_Models\DashboardModel.php(356): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Models\Teacher_Models\ClassListModel.php(106): App\Models\Teacher_Models\DashboardModel->getAttendanceCalendarBySection(3, '2026-04')
+ 7 APPPATH\Controllers\Teacher_Controller\ClassList.php(84): App\Models\Teacher_Models\ClassListModel->getPageData(3, [...])
+ 8 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Teacher_Controller\ClassList->show(3)
+ 9 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Teacher_Controller\ClassList))
+10 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-04-11 09:56:54 --> Unknown column 'remarks' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `student_id`, `grade`, `remarks`
+FROM `students_grade_tbl`
+WHERE `subject_id` = 4
+AND `quarter` = \'Q1\'', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `student_id`, `grade`, `remarks`
+FROM `students_grade_tbl`
+WHERE `subject_id` = 4
+AND `quarter` = \'Q1\'')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `student_id`, `grade`, `remarks`
+FROM `students_grade_tbl`
+WHERE `subject_id` = 4
+AND `quarter` = \'Q1\'')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `student_id`, `grade`, `remarks`
+FROM `students_grade_tbl`
+WHERE `subject_id` = :subject_id:
+AND `quarter` = :quarter:', [...], false)
+ 5 APPPATH\Models\Teacher_Models\DashboardModel.php(522): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Models\Teacher_Models\ClassListModel.php(107): App\Models\Teacher_Models\DashboardModel->getGradesForClass(3, 4, 'Q1')
+ 7 APPPATH\Controllers\Teacher_Controller\ClassList.php(84): App\Models\Teacher_Models\ClassListModel->getPageData(3, [...])
+ 8 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Teacher_Controller\ClassList->show(3)
+ 9 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Teacher_Controller\ClassList))
+10 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-04-11 10:19:09 --> Column 'status' in field list is ambiguous
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE `audience` IN (\'All\',\'Students\')
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE `audience` IN (\'All\',\'Students\')
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE `audience` IN (\'All\',\'Students\')
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE `audience` IN :audience:
+AND `status` = :status:
+ORDER BY `posted_date` DESC
+ LIMIT 5', [...], false)
+ 5 APPPATH\Models\Student_Models\DashboardModel.php(172): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Student_Controller\Home.php(37): App\Models\Student_Models\DashboardModel->getAnnouncements()
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Student_Controller\Home->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Student_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-04-11 10:19:20 --> Column 'status' in field list is ambiguous
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE `audience` IN (\'All\',\'Students\')
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 20', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE `audience` IN (\'All\',\'Students\')
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 20')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE `audience` IN (\'All\',\'Students\')
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 20')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE `audience` IN :audience:
+AND `status` = :status:
+ORDER BY `posted_date` DESC
+ LIMIT 20', [...], false)
+ 5 APPPATH\Models\Student_Models\DashboardModel.php(172): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Student_Controller\Home.php(261): App\Models\Student_Models\DashboardModel->getAnnouncements(20)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Student_Controller\Home->announcements()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Student_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-04-11 10:19:29 --> Column 'status' in field list is ambiguous
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE `audience` IN (\'All\',\'Students\')
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE `audience` IN (\'All\',\'Students\')
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE `audience` IN (\'All\',\'Students\')
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE `audience` IN :audience:
+AND `status` = :status:
+ORDER BY `posted_date` DESC
+ LIMIT 5', [...], false)
+ 5 APPPATH\Models\Student_Models\DashboardModel.php(172): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Student_Controller\Home.php(37): App\Models\Student_Models\DashboardModel->getAnnouncements()
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Student_Controller\Home->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Student_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-04-11 10:19:38 --> Column 'status' in field list is ambiguous
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE `audience` IN (\'All\',\'Students\')
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 20', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE `audience` IN (\'All\',\'Students\')
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 20')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE `audience` IN (\'All\',\'Students\')
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 20')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE `audience` IN :audience:
+AND `status` = :status:
+ORDER BY `posted_date` DESC
+ LIMIT 20', [...], false)
+ 5 APPPATH\Models\Student_Models\DashboardModel.php(172): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Student_Controller\Home.php(261): App\Models\Student_Models\DashboardModel->getAnnouncements(20)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Student_Controller\Home->announcements()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Student_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-04-11 10:19:55 --> Column 'status' in field list is ambiguous
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE `audience` IN (\'All\',\'Students\')
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 20', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE `audience` IN (\'All\',\'Students\')
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 20')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE `audience` IN (\'All\',\'Students\')
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 20')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE `audience` IN :audience:
+AND `status` = :status:
+ORDER BY `posted_date` DESC
+ LIMIT 20', [...], false)
+ 5 APPPATH\Models\Student_Models\DashboardModel.php(172): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Student_Controller\Home.php(261): App\Models\Student_Models\DashboardModel->getAnnouncements(20)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Student_Controller\Home->announcements()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Student_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-04-11 11:08:01 --> Column 'status' in field list is ambiguous
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE `audience` IN (\'All\',\'Students\')
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE `audience` IN (\'All\',\'Students\')
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE `audience` IN (\'All\',\'Students\')
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE `audience` IN :audience:
+AND `status` = :status:
+ORDER BY `posted_date` DESC
+ LIMIT 5', [...], false)
+ 5 APPPATH\Models\Student_Models\DashboardModel.php(172): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Student_Controller\Home.php(37): App\Models\Student_Models\DashboardModel->getAnnouncements()
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Student_Controller\Home->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Student_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))

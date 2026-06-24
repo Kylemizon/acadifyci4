@@ -1,0 +1,101 @@
+body {
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    margin: 0;
+    padding: 10px;
+    background: #f0f0f0;
+}
+
+.sf1-container {
+    width: 1050px;
+    margin: auto;
+    background: white;
+    padding: 10px;
+    border: 1px solid #000;
+}
+
+header {
+    text-align: center;
+    border-bottom: 2px solid #000;
+    margin-bottom: 10px;
+}
+
+header h1 { font-size: 20px; margin: 0; }
+
+/* Top Info Boxes */
+.header-info {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 10px;
+}
+
+.header-info td {
+    border: 1px solid #000;
+    padding: 3px 8px;
+    text-align: center;
+}
+
+.header-info .label { background: #eee; font-weight: bold; width: 10%; }
+.header-info .value { width: 15%; font-weight: bold; }
+
+/* Main Table */
+.main-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed; /* Ensures specific column widths */
+}
+
+.main-table th, .main-table td {
+    border: 1px solid #000;
+    padding: 2px;
+    text-align: center;
+    overflow: hidden;
+    word-wrap: break-word;
+}
+
+.main-table thead th {
+    background: #fff;
+    font-size: 8px;
+    height: 40px;
+}
+
+.sub-headers th { font-size: 7px; height: 30px !important; }
+
+.narrow { width: 30px; }
+.left-align { text-align: left !important; padding-left: 5px; }
+
+.summary-row td {
+    background: #f9f9f9;
+    font-weight: bold;
+    text-align: left;
+    padding-left: 10px;
+}
+
+/* Footer Section */
+.footer-grid {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+    align-items: flex-start;
+}
+
+.legend-table, .summary-stats {
+    border-collapse: collapse;
+    font-size: 8px;
+}
+
+.legend-table td, .summary-stats td, .summary-stats th {
+    border: 1px solid #000;
+    padding: 3px;
+}
+
+.sig-box {
+    text-align: center;
+    width: 250px;
+}
+
+.line {
+    border-top: 1px solid #000;
+    margin-top: 5px;
+    width: 100%;
+}

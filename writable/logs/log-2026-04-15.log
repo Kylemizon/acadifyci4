@@ -1,0 +1,759 @@
+ERROR - 2026-04-15 08:18:27 --> Unknown column 'sp.father_name' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`mid_name`, `s`.`last_name`, `s`.`grade_level_id`, `s`.`section_id`, `s`.`status`, `sp`.`student_type`, `sp`.`lrn`, `sp`.`nickname`, `sp`.`birth_date`, `sp`.`birth_place`, `sp`.`gender`, `sp`.`religion`, `sp`.`address`, `sp`.`last_school_attended`, `sp`.`last_school_year`, `sp`.`general_average`, `sp`.`grade_level_to_enroll`, `sp`.`four_ps_member`, `sp`.`father_name`, `sp`.`father_occupation`, `sp`.`father_contact`, `sp`.`mother_name`, `sp`.`mother_occupation`, `sp`.`mother_contact`, `sp`.`guardian_name`, `sp`.`guardian_occupation`, `sp`.`relationship`, `sp`.`guardian_contact`, `sp`.`photo`, `sp`.`enrollment_date`, `sc`.`birth_certificate`, `sc`.`municipal_birth_certificate`, `sc`.`sf10`, `sc`.`sf9`, `sc`.`diploma`, `sc`.`good_moral`, `sc`.`form_138`, `sc`.`for_grade1_ecd`, `sc`.`for_grade1_sf9`, `sc`.`for_grade1_sf10`, `sc`.`for_grade1_diploma`, `sc`.`for_grade1_birth_certificate`, `sc`.`remarks`, `g`.`grade_name`, `sec`.`section_name`, `u`.`username` AS `account_email`
+FROM `students_tbl` `s`
+LEFT JOIN `students_profile_tbl` `sp` ON `sp`.`student_id` = `s`.`student_id`
+LEFT JOIN `student_credentials_tbl` `sc` ON `sc`.`student_id` = `s`.`student_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `s`.`user_id`
+WHERE `s`.`student_id` = 17', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`mid_name`, `s`.`last_name`, `s`.`grade_level_id`, `s`.`section_id`, `s`.`status`, `sp`.`student_type`, `sp`.`lrn`, `sp`.`nickname`, `sp`.`birth_date`, `sp`.`birth_place`, `sp`.`gender`, `sp`.`religion`, `sp`.`address`, `sp`.`last_school_attended`, `sp`.`last_school_year`, `sp`.`general_average`, `sp`.`grade_level_to_enroll`, `sp`.`four_ps_member`, `sp`.`father_name`, `sp`.`father_occupation`, `sp`.`father_contact`, `sp`.`mother_name`, `sp`.`mother_occupation`, `sp`.`mother_contact`, `sp`.`guardian_name`, `sp`.`guardian_occupation`, `sp`.`relationship`, `sp`.`guardian_contact`, `sp`.`photo`, `sp`.`enrollment_date`, `sc`.`birth_certificate`, `sc`.`municipal_birth_certificate`, `sc`.`sf10`, `sc`.`sf9`, `sc`.`diploma`, `sc`.`good_moral`, `sc`.`form_138`, `sc`.`for_grade1_ecd`, `sc`.`for_grade1_sf9`, `sc`.`for_grade1_sf10`, `sc`.`for_grade1_diploma`, `sc`.`for_grade1_birth_certificate`, `sc`.`remarks`, `g`.`grade_name`, `sec`.`section_name`, `u`.`username` AS `account_email`
+FROM `students_tbl` `s`
+LEFT JOIN `students_profile_tbl` `sp` ON `sp`.`student_id` = `s`.`student_id`
+LEFT JOIN `student_credentials_tbl` `sc` ON `sc`.`student_id` = `s`.`student_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `s`.`user_id`
+WHERE `s`.`student_id` = 17')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`mid_name`, `s`.`last_name`, `s`.`grade_level_id`, `s`.`section_id`, `s`.`status`, `sp`.`student_type`, `sp`.`lrn`, `sp`.`nickname`, `sp`.`birth_date`, `sp`.`birth_place`, `sp`.`gender`, `sp`.`religion`, `sp`.`address`, `sp`.`last_school_attended`, `sp`.`last_school_year`, `sp`.`general_average`, `sp`.`grade_level_to_enroll`, `sp`.`four_ps_member`, `sp`.`father_name`, `sp`.`father_occupation`, `sp`.`father_contact`, `sp`.`mother_name`, `sp`.`mother_occupation`, `sp`.`mother_contact`, `sp`.`guardian_name`, `sp`.`guardian_occupation`, `sp`.`relationship`, `sp`.`guardian_contact`, `sp`.`photo`, `sp`.`enrollment_date`, `sc`.`birth_certificate`, `sc`.`municipal_birth_certificate`, `sc`.`sf10`, `sc`.`sf9`, `sc`.`diploma`, `sc`.`good_moral`, `sc`.`form_138`, `sc`.`for_grade1_ecd`, `sc`.`for_grade1_sf9`, `sc`.`for_grade1_sf10`, `sc`.`for_grade1_diploma`, `sc`.`for_grade1_birth_certificate`, `sc`.`remarks`, `g`.`grade_name`, `sec`.`section_name`, `u`.`username` AS `account_email`
+FROM `students_tbl` `s`
+LEFT JOIN `students_profile_tbl` `sp` ON `sp`.`student_id` = `s`.`student_id`
+LEFT JOIN `student_credentials_tbl` `sc` ON `sc`.`student_id` = `s`.`student_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `s`.`user_id`
+WHERE `s`.`student_id` = 17')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`mid_name`, `s`.`last_name`, `s`.`grade_level_id`, `s`.`section_id`, `s`.`status`, `sp`.`student_type`, `sp`.`lrn`, `sp`.`nickname`, `sp`.`birth_date`, `sp`.`birth_place`, `sp`.`gender`, `sp`.`religion`, `sp`.`address`, `sp`.`last_school_attended`, `sp`.`last_school_year`, `sp`.`general_average`, `sp`.`grade_level_to_enroll`, `sp`.`four_ps_member`, `sp`.`father_name`, `sp`.`father_occupation`, `sp`.`father_contact`, `sp`.`mother_name`, `sp`.`mother_occupation`, `sp`.`mother_contact`, `sp`.`guardian_name`, `sp`.`guardian_occupation`, `sp`.`relationship`, `sp`.`guardian_contact`, `sp`.`photo`, `sp`.`enrollment_date`, `sc`.`birth_certificate`, `sc`.`municipal_birth_certificate`, `sc`.`sf10`, `sc`.`sf9`, `sc`.`diploma`, `sc`.`good_moral`, `sc`.`form_138`, `sc`.`for_grade1_ecd`, `sc`.`for_grade1_sf9`, `sc`.`for_grade1_sf10`, `sc`.`for_grade1_diploma`, `sc`.`for_grade1_birth_certificate`, `sc`.`remarks`, `g`.`grade_name`, `sec`.`section_name`, `u`.`username` AS `account_email`
+FROM `students_tbl` `s`
+LEFT JOIN `students_profile_tbl` `sp` ON `sp`.`student_id` = `s`.`student_id`
+LEFT JOIN `student_credentials_tbl` `sc` ON `sc`.`student_id` = `s`.`student_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `s`.`user_id`
+WHERE `s`.`student_id` = :s.student_id:', [...], false)
+ 5 APPPATH\Models\Admin_Models\StudentManagementModel.php(118): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Admin_Controller\StudentManagement.php(51): App\Models\Admin_Models\StudentManagementModel->getStudentProfile(17)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\StudentManagement->profile(17)
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\StudentManagement))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-04-15 08:18:27 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'sp.father_name' in 'field list'
+[Method: GET, Route: admin/student-management/view/17]
+in SYSTEMPATH\Database\BaseConnection.php on line 724.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`mid_name`, `s`.`last_name`, `s`.`grade_level_id`, `s`.`section_id`, `s`.`status`, `sp`.`student_type`, `sp`.`lrn`, `sp`.`nickname`, `sp`.`birth_date`, `sp`.`birth_place`, `sp`.`gender`, `sp`.`religion`, `sp`.`address`, `sp`.`last_school_attended`, `sp`.`last_school_year`, `sp`.`general_average`, `sp`.`grade_level_to_enroll`, `sp`.`four_ps_member`, `sp`.`father_name`, `sp`.`father_occupation`, `sp`.`father_contact`, `sp`.`mother_name`, `sp`.`mother_occupation`, `sp`.`mother_contact`, `sp`.`guardian_name`, `sp`.`guardian_occupation`, `sp`.`relationship`, `sp`.`guardian_contact`, `sp`.`photo`, `sp`.`enrollment_date`, `sc`.`birth_certificate`, `sc`.`municipal_birth_certificate`, `sc`.`sf10`, `sc`.`sf9`, `sc`.`diploma`, `sc`.`good_moral`, `sc`.`form_138`, `sc`.`for_grade1_ecd`, `sc`.`for_grade1_sf9`, `sc`.`for_grade1_sf10`, `sc`.`for_grade1_diploma`, `sc`.`for_grade1_birth_certificate`, `sc`.`remarks`, `g`.`grade_name`, `sec`.`section_name`, `u`.`username` AS `account_email`
+FROM `students_tbl` `s`
+LEFT JOIN `students_profile_tbl` `sp` ON `sp`.`student_id` = `s`.`student_id`
+LEFT JOIN `student_credentials_tbl` `sc` ON `sc`.`student_id` = `s`.`student_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `s`.`user_id`
+WHERE `s`.`student_id` = :s.student_id:', [...], false)
+ 2 APPPATH\Models\Admin_Models\StudentManagementModel.php(118): CodeIgniter\Database\BaseBuilder->get()
+ 3 APPPATH\Controllers\Admin_Controller\StudentManagement.php(51): App\Models\Admin_Models\StudentManagementModel->getStudentProfile(17)
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\StudentManagement->profile(17)
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\StudentManagement))
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-04-15 08:18:27 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'sp.father_name' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 310.
+ 1 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`mid_name`, `s`.`last_name`, `s`.`grade_level_id`, `s`.`section_id`, `s`.`status`, `sp`.`student_type`, `sp`.`lrn`, `sp`.`nickname`, `sp`.`birth_date`, `sp`.`birth_place`, `sp`.`gender`, `sp`.`religion`, `sp`.`address`, `sp`.`last_school_attended`, `sp`.`last_school_year`, `sp`.`general_average`, `sp`.`grade_level_to_enroll`, `sp`.`four_ps_member`, `sp`.`father_name`, `sp`.`father_occupation`, `sp`.`father_contact`, `sp`.`mother_name`, `sp`.`mother_occupation`, `sp`.`mother_contact`, `sp`.`guardian_name`, `sp`.`guardian_occupation`, `sp`.`relationship`, `sp`.`guardian_contact`, `sp`.`photo`, `sp`.`enrollment_date`, `sc`.`birth_certificate`, `sc`.`municipal_birth_certificate`, `sc`.`sf10`, `sc`.`sf9`, `sc`.`diploma`, `sc`.`good_moral`, `sc`.`form_138`, `sc`.`for_grade1_ecd`, `sc`.`for_grade1_sf9`, `sc`.`for_grade1_sf10`, `sc`.`for_grade1_diploma`, `sc`.`for_grade1_birth_certificate`, `sc`.`remarks`, `g`.`grade_name`, `sec`.`section_name`, `u`.`username` AS `account_email`
+FROM `students_tbl` `s`
+LEFT JOIN `students_profile_tbl` `sp` ON `sp`.`student_id` = `s`.`student_id`
+LEFT JOIN `student_credentials_tbl` `sc` ON `sc`.`student_id` = `s`.`student_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `s`.`user_id`
+WHERE `s`.`student_id` = 17')
+ 2 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`mid_name`, `s`.`last_name`, `s`.`grade_level_id`, `s`.`section_id`, `s`.`status`, `sp`.`student_type`, `sp`.`lrn`, `sp`.`nickname`, `sp`.`birth_date`, `sp`.`birth_place`, `sp`.`gender`, `sp`.`religion`, `sp`.`address`, `sp`.`last_school_attended`, `sp`.`last_school_year`, `sp`.`general_average`, `sp`.`grade_level_to_enroll`, `sp`.`four_ps_member`, `sp`.`father_name`, `sp`.`father_occupation`, `sp`.`father_contact`, `sp`.`mother_name`, `sp`.`mother_occupation`, `sp`.`mother_contact`, `sp`.`guardian_name`, `sp`.`guardian_occupation`, `sp`.`relationship`, `sp`.`guardian_contact`, `sp`.`photo`, `sp`.`enrollment_date`, `sc`.`birth_certificate`, `sc`.`municipal_birth_certificate`, `sc`.`sf10`, `sc`.`sf9`, `sc`.`diploma`, `sc`.`good_moral`, `sc`.`form_138`, `sc`.`for_grade1_ecd`, `sc`.`for_grade1_sf9`, `sc`.`for_grade1_sf10`, `sc`.`for_grade1_diploma`, `sc`.`for_grade1_birth_certificate`, `sc`.`remarks`, `g`.`grade_name`, `sec`.`section_name`, `u`.`username` AS `account_email`
+FROM `students_tbl` `s`
+LEFT JOIN `students_profile_tbl` `sp` ON `sp`.`student_id` = `s`.`student_id`
+LEFT JOIN `student_credentials_tbl` `sc` ON `sc`.`student_id` = `s`.`student_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `s`.`user_id`
+WHERE `s`.`student_id` = 17')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`mid_name`, `s`.`last_name`, `s`.`grade_level_id`, `s`.`section_id`, `s`.`status`, `sp`.`student_type`, `sp`.`lrn`, `sp`.`nickname`, `sp`.`birth_date`, `sp`.`birth_place`, `sp`.`gender`, `sp`.`religion`, `sp`.`address`, `sp`.`last_school_attended`, `sp`.`last_school_year`, `sp`.`general_average`, `sp`.`grade_level_to_enroll`, `sp`.`four_ps_member`, `sp`.`father_name`, `sp`.`father_occupation`, `sp`.`father_contact`, `sp`.`mother_name`, `sp`.`mother_occupation`, `sp`.`mother_contact`, `sp`.`guardian_name`, `sp`.`guardian_occupation`, `sp`.`relationship`, `sp`.`guardian_contact`, `sp`.`photo`, `sp`.`enrollment_date`, `sc`.`birth_certificate`, `sc`.`municipal_birth_certificate`, `sc`.`sf10`, `sc`.`sf9`, `sc`.`diploma`, `sc`.`good_moral`, `sc`.`form_138`, `sc`.`for_grade1_ecd`, `sc`.`for_grade1_sf9`, `sc`.`for_grade1_sf10`, `sc`.`for_grade1_diploma`, `sc`.`for_grade1_birth_certificate`, `sc`.`remarks`, `g`.`grade_name`, `sec`.`section_name`, `u`.`username` AS `account_email`
+FROM `students_tbl` `s`
+LEFT JOIN `students_profile_tbl` `sp` ON `sp`.`student_id` = `s`.`student_id`
+LEFT JOIN `student_credentials_tbl` `sc` ON `sc`.`student_id` = `s`.`student_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `s`.`user_id`
+WHERE `s`.`student_id` = :s.student_id:', [...], false)
+ 4 APPPATH\Models\Admin_Models\StudentManagementModel.php(118): CodeIgniter\Database\BaseBuilder->get()
+ 5 APPPATH\Controllers\Admin_Controller\StudentManagement.php(51): App\Models\Admin_Models\StudentManagementModel->getStudentProfile(17)
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\StudentManagement->profile(17)
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\StudentManagement))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-04-15 08:18:27 --> [Caused by] mysqli_sql_exception: Unknown column 'sp.father_name' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`mid_name`, `s`.`last_name`, `s`.`grade_level_id`, `s`.`section_id`, `s`.`status`, `sp`.`student_type`, `sp`.`lrn`, `sp`.`nickname`, `sp`.`birth_date`, `sp`.`birth_place`, `sp`.`gender`, `sp`.`religion`, `sp`.`address`, `sp`.`last_school_attended`, `sp`.`last_school_year`, `sp`.`general_average`, `sp`.`grade_level_to_enroll`, `sp`.`four_ps_member`, `sp`.`father_name`, `sp`.`father_occupation`, `sp`.`father_contact`, `sp`.`mother_name`, `sp`.`mother_occupation`, `sp`.`mother_contact`, `sp`.`guardian_name`, `sp`.`guardian_occupation`, `sp`.`relationship`, `sp`.`guardian_contact`, `sp`.`photo`, `sp`.`enrollment_date`, `sc`.`birth_certificate`, `sc`.`municipal_birth_certificate`, `sc`.`sf10`, `sc`.`sf9`, `sc`.`diploma`, `sc`.`good_moral`, `sc`.`form_138`, `sc`.`for_grade1_ecd`, `sc`.`for_grade1_sf9`, `sc`.`for_grade1_sf10`, `sc`.`for_grade1_diploma`, `sc`.`for_grade1_birth_certificate`, `sc`.`remarks`, `g`.`grade_name`, `sec`.`section_name`, `u`.`username` AS `account_email`
+FROM `students_tbl` `s`
+LEFT JOIN `students_profile_tbl` `sp` ON `sp`.`student_id` = `s`.`student_id`
+LEFT JOIN `student_credentials_tbl` `sc` ON `sc`.`student_id` = `s`.`student_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `s`.`user_id`
+WHERE `s`.`student_id` = 17', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`mid_name`, `s`.`last_name`, `s`.`grade_level_id`, `s`.`section_id`, `s`.`status`, `sp`.`student_type`, `sp`.`lrn`, `sp`.`nickname`, `sp`.`birth_date`, `sp`.`birth_place`, `sp`.`gender`, `sp`.`religion`, `sp`.`address`, `sp`.`last_school_attended`, `sp`.`last_school_year`, `sp`.`general_average`, `sp`.`grade_level_to_enroll`, `sp`.`four_ps_member`, `sp`.`father_name`, `sp`.`father_occupation`, `sp`.`father_contact`, `sp`.`mother_name`, `sp`.`mother_occupation`, `sp`.`mother_contact`, `sp`.`guardian_name`, `sp`.`guardian_occupation`, `sp`.`relationship`, `sp`.`guardian_contact`, `sp`.`photo`, `sp`.`enrollment_date`, `sc`.`birth_certificate`, `sc`.`municipal_birth_certificate`, `sc`.`sf10`, `sc`.`sf9`, `sc`.`diploma`, `sc`.`good_moral`, `sc`.`form_138`, `sc`.`for_grade1_ecd`, `sc`.`for_grade1_sf9`, `sc`.`for_grade1_sf10`, `sc`.`for_grade1_diploma`, `sc`.`for_grade1_birth_certificate`, `sc`.`remarks`, `g`.`grade_name`, `sec`.`section_name`, `u`.`username` AS `account_email`
+FROM `students_tbl` `s`
+LEFT JOIN `students_profile_tbl` `sp` ON `sp`.`student_id` = `s`.`student_id`
+LEFT JOIN `student_credentials_tbl` `sc` ON `sc`.`student_id` = `s`.`student_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `s`.`user_id`
+WHERE `s`.`student_id` = 17')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`mid_name`, `s`.`last_name`, `s`.`grade_level_id`, `s`.`section_id`, `s`.`status`, `sp`.`student_type`, `sp`.`lrn`, `sp`.`nickname`, `sp`.`birth_date`, `sp`.`birth_place`, `sp`.`gender`, `sp`.`religion`, `sp`.`address`, `sp`.`last_school_attended`, `sp`.`last_school_year`, `sp`.`general_average`, `sp`.`grade_level_to_enroll`, `sp`.`four_ps_member`, `sp`.`father_name`, `sp`.`father_occupation`, `sp`.`father_contact`, `sp`.`mother_name`, `sp`.`mother_occupation`, `sp`.`mother_contact`, `sp`.`guardian_name`, `sp`.`guardian_occupation`, `sp`.`relationship`, `sp`.`guardian_contact`, `sp`.`photo`, `sp`.`enrollment_date`, `sc`.`birth_certificate`, `sc`.`municipal_birth_certificate`, `sc`.`sf10`, `sc`.`sf9`, `sc`.`diploma`, `sc`.`good_moral`, `sc`.`form_138`, `sc`.`for_grade1_ecd`, `sc`.`for_grade1_sf9`, `sc`.`for_grade1_sf10`, `sc`.`for_grade1_diploma`, `sc`.`for_grade1_birth_certificate`, `sc`.`remarks`, `g`.`grade_name`, `sec`.`section_name`, `u`.`username` AS `account_email`
+FROM `students_tbl` `s`
+LEFT JOIN `students_profile_tbl` `sp` ON `sp`.`student_id` = `s`.`student_id`
+LEFT JOIN `student_credentials_tbl` `sc` ON `sc`.`student_id` = `s`.`student_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `s`.`user_id`
+WHERE `s`.`student_id` = 17')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`mid_name`, `s`.`last_name`, `s`.`grade_level_id`, `s`.`section_id`, `s`.`status`, `sp`.`student_type`, `sp`.`lrn`, `sp`.`nickname`, `sp`.`birth_date`, `sp`.`birth_place`, `sp`.`gender`, `sp`.`religion`, `sp`.`address`, `sp`.`last_school_attended`, `sp`.`last_school_year`, `sp`.`general_average`, `sp`.`grade_level_to_enroll`, `sp`.`four_ps_member`, `sp`.`father_name`, `sp`.`father_occupation`, `sp`.`father_contact`, `sp`.`mother_name`, `sp`.`mother_occupation`, `sp`.`mother_contact`, `sp`.`guardian_name`, `sp`.`guardian_occupation`, `sp`.`relationship`, `sp`.`guardian_contact`, `sp`.`photo`, `sp`.`enrollment_date`, `sc`.`birth_certificate`, `sc`.`municipal_birth_certificate`, `sc`.`sf10`, `sc`.`sf9`, `sc`.`diploma`, `sc`.`good_moral`, `sc`.`form_138`, `sc`.`for_grade1_ecd`, `sc`.`for_grade1_sf9`, `sc`.`for_grade1_sf10`, `sc`.`for_grade1_diploma`, `sc`.`for_grade1_birth_certificate`, `sc`.`remarks`, `g`.`grade_name`, `sec`.`section_name`, `u`.`username` AS `account_email`
+FROM `students_tbl` `s`
+LEFT JOIN `students_profile_tbl` `sp` ON `sp`.`student_id` = `s`.`student_id`
+LEFT JOIN `student_credentials_tbl` `sc` ON `sc`.`student_id` = `s`.`student_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `s`.`user_id`
+WHERE `s`.`student_id` = :s.student_id:', [...], false)
+ 5 APPPATH\Models\Admin_Models\StudentManagementModel.php(118): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Admin_Controller\StudentManagement.php(51): App\Models\Admin_Models\StudentManagementModel->getStudentProfile(17)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\StudentManagement->profile(17)
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\StudentManagement))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-04-15 08:18:37 --> Unknown column 'sp.guardian_contact' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`mid_name`, `s`.`last_name`, `s`.`grade_level_id`, `s`.`section_id`, `s`.`status`, `sp`.`gender`, `sp`.`birth_date`, `sp`.`address`, `sp`.`lrn`, `sp`.`guardian_contact`, `sp`.`photo`, `g`.`grade_name`, `sec`.`section_name`, `u`.`username` AS `account_email`
+FROM `students_tbl` `s`
+LEFT JOIN `students_profile_tbl` `sp` ON `sp`.`student_id` = `s`.`student_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `s`.`user_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`mid_name`, `s`.`last_name`, `s`.`grade_level_id`, `s`.`section_id`, `s`.`status`, `sp`.`gender`, `sp`.`birth_date`, `sp`.`address`, `sp`.`lrn`, `sp`.`guardian_contact`, `sp`.`photo`, `g`.`grade_name`, `sec`.`section_name`, `u`.`username` AS `account_email`
+FROM `students_tbl` `s`
+LEFT JOIN `students_profile_tbl` `sp` ON `sp`.`student_id` = `s`.`student_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `s`.`user_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`mid_name`, `s`.`last_name`, `s`.`grade_level_id`, `s`.`section_id`, `s`.`status`, `sp`.`gender`, `sp`.`birth_date`, `sp`.`address`, `sp`.`lrn`, `sp`.`guardian_contact`, `sp`.`photo`, `g`.`grade_name`, `sec`.`section_name`, `u`.`username` AS `account_email`
+FROM `students_tbl` `s`
+LEFT JOIN `students_profile_tbl` `sp` ON `sp`.`student_id` = `s`.`student_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `s`.`user_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`mid_name`, `s`.`last_name`, `s`.`grade_level_id`, `s`.`section_id`, `s`.`status`, `sp`.`gender`, `sp`.`birth_date`, `sp`.`address`, `sp`.`lrn`, `sp`.`guardian_contact`, `sp`.`photo`, `g`.`grade_name`, `sec`.`section_name`, `u`.`username` AS `account_email`
+FROM `students_tbl` `s`
+LEFT JOIN `students_profile_tbl` `sp` ON `sp`.`student_id` = `s`.`student_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `s`.`user_id`
+WHERE `s`.`status` != :s.status:
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC', [...], false)
+ 5 APPPATH\Models\Admin_Models\StudentManagementModel.php(105): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Admin_Controller\StudentManagement.php(35): App\Models\Admin_Models\StudentManagementModel->getStudentList([...])
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\StudentManagement->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\StudentManagement))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-04-15 08:18:37 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'sp.guardian_contact' in 'field list'
+[Method: GET, Route: admin/student-management]
+in SYSTEMPATH\Database\BaseConnection.php on line 724.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`mid_name`, `s`.`last_name`, `s`.`grade_level_id`, `s`.`section_id`, `s`.`status`, `sp`.`gender`, `sp`.`birth_date`, `sp`.`address`, `sp`.`lrn`, `sp`.`guardian_contact`, `sp`.`photo`, `g`.`grade_name`, `sec`.`section_name`, `u`.`username` AS `account_email`
+FROM `students_tbl` `s`
+LEFT JOIN `students_profile_tbl` `sp` ON `sp`.`student_id` = `s`.`student_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `s`.`user_id`
+WHERE `s`.`status` != :s.status:
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC', [...], false)
+ 2 APPPATH\Models\Admin_Models\StudentManagementModel.php(105): CodeIgniter\Database\BaseBuilder->get()
+ 3 APPPATH\Controllers\Admin_Controller\StudentManagement.php(35): App\Models\Admin_Models\StudentManagementModel->getStudentList([...])
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\StudentManagement->index()
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\StudentManagement))
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-04-15 08:18:37 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'sp.guardian_contact' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 310.
+ 1 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`mid_name`, `s`.`last_name`, `s`.`grade_level_id`, `s`.`section_id`, `s`.`status`, `sp`.`gender`, `sp`.`birth_date`, `sp`.`address`, `sp`.`lrn`, `sp`.`guardian_contact`, `sp`.`photo`, `g`.`grade_name`, `sec`.`section_name`, `u`.`username` AS `account_email`
+FROM `students_tbl` `s`
+LEFT JOIN `students_profile_tbl` `sp` ON `sp`.`student_id` = `s`.`student_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `s`.`user_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC')
+ 2 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`mid_name`, `s`.`last_name`, `s`.`grade_level_id`, `s`.`section_id`, `s`.`status`, `sp`.`gender`, `sp`.`birth_date`, `sp`.`address`, `sp`.`lrn`, `sp`.`guardian_contact`, `sp`.`photo`, `g`.`grade_name`, `sec`.`section_name`, `u`.`username` AS `account_email`
+FROM `students_tbl` `s`
+LEFT JOIN `students_profile_tbl` `sp` ON `sp`.`student_id` = `s`.`student_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `s`.`user_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`mid_name`, `s`.`last_name`, `s`.`grade_level_id`, `s`.`section_id`, `s`.`status`, `sp`.`gender`, `sp`.`birth_date`, `sp`.`address`, `sp`.`lrn`, `sp`.`guardian_contact`, `sp`.`photo`, `g`.`grade_name`, `sec`.`section_name`, `u`.`username` AS `account_email`
+FROM `students_tbl` `s`
+LEFT JOIN `students_profile_tbl` `sp` ON `sp`.`student_id` = `s`.`student_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `s`.`user_id`
+WHERE `s`.`status` != :s.status:
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC', [...], false)
+ 4 APPPATH\Models\Admin_Models\StudentManagementModel.php(105): CodeIgniter\Database\BaseBuilder->get()
+ 5 APPPATH\Controllers\Admin_Controller\StudentManagement.php(35): App\Models\Admin_Models\StudentManagementModel->getStudentList([...])
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\StudentManagement->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\StudentManagement))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-04-15 08:18:37 --> [Caused by] mysqli_sql_exception: Unknown column 'sp.guardian_contact' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`mid_name`, `s`.`last_name`, `s`.`grade_level_id`, `s`.`section_id`, `s`.`status`, `sp`.`gender`, `sp`.`birth_date`, `sp`.`address`, `sp`.`lrn`, `sp`.`guardian_contact`, `sp`.`photo`, `g`.`grade_name`, `sec`.`section_name`, `u`.`username` AS `account_email`
+FROM `students_tbl` `s`
+LEFT JOIN `students_profile_tbl` `sp` ON `sp`.`student_id` = `s`.`student_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `s`.`user_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`mid_name`, `s`.`last_name`, `s`.`grade_level_id`, `s`.`section_id`, `s`.`status`, `sp`.`gender`, `sp`.`birth_date`, `sp`.`address`, `sp`.`lrn`, `sp`.`guardian_contact`, `sp`.`photo`, `g`.`grade_name`, `sec`.`section_name`, `u`.`username` AS `account_email`
+FROM `students_tbl` `s`
+LEFT JOIN `students_profile_tbl` `sp` ON `sp`.`student_id` = `s`.`student_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `s`.`user_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`mid_name`, `s`.`last_name`, `s`.`grade_level_id`, `s`.`section_id`, `s`.`status`, `sp`.`gender`, `sp`.`birth_date`, `sp`.`address`, `sp`.`lrn`, `sp`.`guardian_contact`, `sp`.`photo`, `g`.`grade_name`, `sec`.`section_name`, `u`.`username` AS `account_email`
+FROM `students_tbl` `s`
+LEFT JOIN `students_profile_tbl` `sp` ON `sp`.`student_id` = `s`.`student_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `s`.`user_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`mid_name`, `s`.`last_name`, `s`.`grade_level_id`, `s`.`section_id`, `s`.`status`, `sp`.`gender`, `sp`.`birth_date`, `sp`.`address`, `sp`.`lrn`, `sp`.`guardian_contact`, `sp`.`photo`, `g`.`grade_name`, `sec`.`section_name`, `u`.`username` AS `account_email`
+FROM `students_tbl` `s`
+LEFT JOIN `students_profile_tbl` `sp` ON `sp`.`student_id` = `s`.`student_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `s`.`user_id`
+WHERE `s`.`status` != :s.status:
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC', [...], false)
+ 5 APPPATH\Models\Admin_Models\StudentManagementModel.php(105): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Admin_Controller\StudentManagement.php(35): App\Models\Admin_Models\StudentManagementModel->getStudentList([...])
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\StudentManagement->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\StudentManagement))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-04-15 08:18:42 --> Unknown column 'sp.guardian_contact' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`mid_name`, `s`.`last_name`, `s`.`grade_level_id`, `s`.`section_id`, `s`.`status`, `sp`.`gender`, `sp`.`birth_date`, `sp`.`address`, `sp`.`lrn`, `sp`.`guardian_contact`, `sp`.`photo`, `g`.`grade_name`, `sec`.`section_name`, `u`.`username` AS `account_email`
+FROM `students_tbl` `s`
+LEFT JOIN `students_profile_tbl` `sp` ON `sp`.`student_id` = `s`.`student_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `s`.`user_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`mid_name`, `s`.`last_name`, `s`.`grade_level_id`, `s`.`section_id`, `s`.`status`, `sp`.`gender`, `sp`.`birth_date`, `sp`.`address`, `sp`.`lrn`, `sp`.`guardian_contact`, `sp`.`photo`, `g`.`grade_name`, `sec`.`section_name`, `u`.`username` AS `account_email`
+FROM `students_tbl` `s`
+LEFT JOIN `students_profile_tbl` `sp` ON `sp`.`student_id` = `s`.`student_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `s`.`user_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`mid_name`, `s`.`last_name`, `s`.`grade_level_id`, `s`.`section_id`, `s`.`status`, `sp`.`gender`, `sp`.`birth_date`, `sp`.`address`, `sp`.`lrn`, `sp`.`guardian_contact`, `sp`.`photo`, `g`.`grade_name`, `sec`.`section_name`, `u`.`username` AS `account_email`
+FROM `students_tbl` `s`
+LEFT JOIN `students_profile_tbl` `sp` ON `sp`.`student_id` = `s`.`student_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `s`.`user_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`mid_name`, `s`.`last_name`, `s`.`grade_level_id`, `s`.`section_id`, `s`.`status`, `sp`.`gender`, `sp`.`birth_date`, `sp`.`address`, `sp`.`lrn`, `sp`.`guardian_contact`, `sp`.`photo`, `g`.`grade_name`, `sec`.`section_name`, `u`.`username` AS `account_email`
+FROM `students_tbl` `s`
+LEFT JOIN `students_profile_tbl` `sp` ON `sp`.`student_id` = `s`.`student_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `s`.`user_id`
+WHERE `s`.`status` != :s.status:
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC', [...], false)
+ 5 APPPATH\Models\Admin_Models\StudentManagementModel.php(105): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Admin_Controller\StudentManagement.php(35): App\Models\Admin_Models\StudentManagementModel->getStudentList([...])
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\StudentManagement->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\StudentManagement))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-04-15 08:18:42 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'sp.guardian_contact' in 'field list'
+[Method: GET, Route: admin/student-management]
+in SYSTEMPATH\Database\BaseConnection.php on line 724.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`mid_name`, `s`.`last_name`, `s`.`grade_level_id`, `s`.`section_id`, `s`.`status`, `sp`.`gender`, `sp`.`birth_date`, `sp`.`address`, `sp`.`lrn`, `sp`.`guardian_contact`, `sp`.`photo`, `g`.`grade_name`, `sec`.`section_name`, `u`.`username` AS `account_email`
+FROM `students_tbl` `s`
+LEFT JOIN `students_profile_tbl` `sp` ON `sp`.`student_id` = `s`.`student_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `s`.`user_id`
+WHERE `s`.`status` != :s.status:
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC', [...], false)
+ 2 APPPATH\Models\Admin_Models\StudentManagementModel.php(105): CodeIgniter\Database\BaseBuilder->get()
+ 3 APPPATH\Controllers\Admin_Controller\StudentManagement.php(35): App\Models\Admin_Models\StudentManagementModel->getStudentList([...])
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\StudentManagement->index()
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\StudentManagement))
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-04-15 08:18:42 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'sp.guardian_contact' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 310.
+ 1 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`mid_name`, `s`.`last_name`, `s`.`grade_level_id`, `s`.`section_id`, `s`.`status`, `sp`.`gender`, `sp`.`birth_date`, `sp`.`address`, `sp`.`lrn`, `sp`.`guardian_contact`, `sp`.`photo`, `g`.`grade_name`, `sec`.`section_name`, `u`.`username` AS `account_email`
+FROM `students_tbl` `s`
+LEFT JOIN `students_profile_tbl` `sp` ON `sp`.`student_id` = `s`.`student_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `s`.`user_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC')
+ 2 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`mid_name`, `s`.`last_name`, `s`.`grade_level_id`, `s`.`section_id`, `s`.`status`, `sp`.`gender`, `sp`.`birth_date`, `sp`.`address`, `sp`.`lrn`, `sp`.`guardian_contact`, `sp`.`photo`, `g`.`grade_name`, `sec`.`section_name`, `u`.`username` AS `account_email`
+FROM `students_tbl` `s`
+LEFT JOIN `students_profile_tbl` `sp` ON `sp`.`student_id` = `s`.`student_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `s`.`user_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`mid_name`, `s`.`last_name`, `s`.`grade_level_id`, `s`.`section_id`, `s`.`status`, `sp`.`gender`, `sp`.`birth_date`, `sp`.`address`, `sp`.`lrn`, `sp`.`guardian_contact`, `sp`.`photo`, `g`.`grade_name`, `sec`.`section_name`, `u`.`username` AS `account_email`
+FROM `students_tbl` `s`
+LEFT JOIN `students_profile_tbl` `sp` ON `sp`.`student_id` = `s`.`student_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `s`.`user_id`
+WHERE `s`.`status` != :s.status:
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC', [...], false)
+ 4 APPPATH\Models\Admin_Models\StudentManagementModel.php(105): CodeIgniter\Database\BaseBuilder->get()
+ 5 APPPATH\Controllers\Admin_Controller\StudentManagement.php(35): App\Models\Admin_Models\StudentManagementModel->getStudentList([...])
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\StudentManagement->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\StudentManagement))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-04-15 08:18:42 --> [Caused by] mysqli_sql_exception: Unknown column 'sp.guardian_contact' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`mid_name`, `s`.`last_name`, `s`.`grade_level_id`, `s`.`section_id`, `s`.`status`, `sp`.`gender`, `sp`.`birth_date`, `sp`.`address`, `sp`.`lrn`, `sp`.`guardian_contact`, `sp`.`photo`, `g`.`grade_name`, `sec`.`section_name`, `u`.`username` AS `account_email`
+FROM `students_tbl` `s`
+LEFT JOIN `students_profile_tbl` `sp` ON `sp`.`student_id` = `s`.`student_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `s`.`user_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`mid_name`, `s`.`last_name`, `s`.`grade_level_id`, `s`.`section_id`, `s`.`status`, `sp`.`gender`, `sp`.`birth_date`, `sp`.`address`, `sp`.`lrn`, `sp`.`guardian_contact`, `sp`.`photo`, `g`.`grade_name`, `sec`.`section_name`, `u`.`username` AS `account_email`
+FROM `students_tbl` `s`
+LEFT JOIN `students_profile_tbl` `sp` ON `sp`.`student_id` = `s`.`student_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `s`.`user_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`mid_name`, `s`.`last_name`, `s`.`grade_level_id`, `s`.`section_id`, `s`.`status`, `sp`.`gender`, `sp`.`birth_date`, `sp`.`address`, `sp`.`lrn`, `sp`.`guardian_contact`, `sp`.`photo`, `g`.`grade_name`, `sec`.`section_name`, `u`.`username` AS `account_email`
+FROM `students_tbl` `s`
+LEFT JOIN `students_profile_tbl` `sp` ON `sp`.`student_id` = `s`.`student_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `s`.`user_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`mid_name`, `s`.`last_name`, `s`.`grade_level_id`, `s`.`section_id`, `s`.`status`, `sp`.`gender`, `sp`.`birth_date`, `sp`.`address`, `sp`.`lrn`, `sp`.`guardian_contact`, `sp`.`photo`, `g`.`grade_name`, `sec`.`section_name`, `u`.`username` AS `account_email`
+FROM `students_tbl` `s`
+LEFT JOIN `students_profile_tbl` `sp` ON `sp`.`student_id` = `s`.`student_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `s`.`user_id`
+WHERE `s`.`status` != :s.status:
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC', [...], false)
+ 5 APPPATH\Models\Admin_Models\StudentManagementModel.php(105): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Admin_Controller\StudentManagement.php(35): App\Models\Admin_Models\StudentManagementModel->getStudentList([...])
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\StudentManagement->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\StudentManagement))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-04-15 11:58:05 --> Unknown column 's.grade_level_id' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`mid_name`, `s`.`last_name`, `s`.`grade_level_id`, `s`.`section_id`, `s`.`status`, `sp`.`gender`, `sp`.`birth_date`, `sp`.`address`, `sp`.`lrn`, `sp`.`guardian_contact`, `sp`.`photo`, `g`.`grade_name`, `sec`.`section_name`, `u`.`username` AS `account_email`
+FROM `students_tbl` `s`
+LEFT JOIN `students_profile_tbl` `sp` ON `sp`.`student_id` = `s`.`student_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `s`.`user_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`mid_name`, `s`.`last_name`, `s`.`grade_level_id`, `s`.`section_id`, `s`.`status`, `sp`.`gender`, `sp`.`birth_date`, `sp`.`address`, `sp`.`lrn`, `sp`.`guardian_contact`, `sp`.`photo`, `g`.`grade_name`, `sec`.`section_name`, `u`.`username` AS `account_email`
+FROM `students_tbl` `s`
+LEFT JOIN `students_profile_tbl` `sp` ON `sp`.`student_id` = `s`.`student_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `s`.`user_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`mid_name`, `s`.`last_name`, `s`.`grade_level_id`, `s`.`section_id`, `s`.`status`, `sp`.`gender`, `sp`.`birth_date`, `sp`.`address`, `sp`.`lrn`, `sp`.`guardian_contact`, `sp`.`photo`, `g`.`grade_name`, `sec`.`section_name`, `u`.`username` AS `account_email`
+FROM `students_tbl` `s`
+LEFT JOIN `students_profile_tbl` `sp` ON `sp`.`student_id` = `s`.`student_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `s`.`user_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`mid_name`, `s`.`last_name`, `s`.`grade_level_id`, `s`.`section_id`, `s`.`status`, `sp`.`gender`, `sp`.`birth_date`, `sp`.`address`, `sp`.`lrn`, `sp`.`guardian_contact`, `sp`.`photo`, `g`.`grade_name`, `sec`.`section_name`, `u`.`username` AS `account_email`
+FROM `students_tbl` `s`
+LEFT JOIN `students_profile_tbl` `sp` ON `sp`.`student_id` = `s`.`student_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `s`.`user_id`
+WHERE `s`.`status` != :s.status:
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC', [...], false)
+ 5 APPPATH\Models\Admin_Models\StudentManagementModel.php(105): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Admin_Controller\StudentManagement.php(35): App\Models\Admin_Models\StudentManagementModel->getStudentList([...])
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\StudentManagement->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\StudentManagement))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-04-15 11:58:05 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 's.grade_level_id' in 'field list'
+[Method: GET, Route: admin/student-management]
+in SYSTEMPATH\Database\BaseConnection.php on line 724.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`mid_name`, `s`.`last_name`, `s`.`grade_level_id`, `s`.`section_id`, `s`.`status`, `sp`.`gender`, `sp`.`birth_date`, `sp`.`address`, `sp`.`lrn`, `sp`.`guardian_contact`, `sp`.`photo`, `g`.`grade_name`, `sec`.`section_name`, `u`.`username` AS `account_email`
+FROM `students_tbl` `s`
+LEFT JOIN `students_profile_tbl` `sp` ON `sp`.`student_id` = `s`.`student_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `s`.`user_id`
+WHERE `s`.`status` != :s.status:
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC', [...], false)
+ 2 APPPATH\Models\Admin_Models\StudentManagementModel.php(105): CodeIgniter\Database\BaseBuilder->get()
+ 3 APPPATH\Controllers\Admin_Controller\StudentManagement.php(35): App\Models\Admin_Models\StudentManagementModel->getStudentList([...])
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\StudentManagement->index()
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\StudentManagement))
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-04-15 11:58:05 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 's.grade_level_id' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 310.
+ 1 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`mid_name`, `s`.`last_name`, `s`.`grade_level_id`, `s`.`section_id`, `s`.`status`, `sp`.`gender`, `sp`.`birth_date`, `sp`.`address`, `sp`.`lrn`, `sp`.`guardian_contact`, `sp`.`photo`, `g`.`grade_name`, `sec`.`section_name`, `u`.`username` AS `account_email`
+FROM `students_tbl` `s`
+LEFT JOIN `students_profile_tbl` `sp` ON `sp`.`student_id` = `s`.`student_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `s`.`user_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC')
+ 2 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`mid_name`, `s`.`last_name`, `s`.`grade_level_id`, `s`.`section_id`, `s`.`status`, `sp`.`gender`, `sp`.`birth_date`, `sp`.`address`, `sp`.`lrn`, `sp`.`guardian_contact`, `sp`.`photo`, `g`.`grade_name`, `sec`.`section_name`, `u`.`username` AS `account_email`
+FROM `students_tbl` `s`
+LEFT JOIN `students_profile_tbl` `sp` ON `sp`.`student_id` = `s`.`student_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `s`.`user_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`mid_name`, `s`.`last_name`, `s`.`grade_level_id`, `s`.`section_id`, `s`.`status`, `sp`.`gender`, `sp`.`birth_date`, `sp`.`address`, `sp`.`lrn`, `sp`.`guardian_contact`, `sp`.`photo`, `g`.`grade_name`, `sec`.`section_name`, `u`.`username` AS `account_email`
+FROM `students_tbl` `s`
+LEFT JOIN `students_profile_tbl` `sp` ON `sp`.`student_id` = `s`.`student_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `s`.`user_id`
+WHERE `s`.`status` != :s.status:
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC', [...], false)
+ 4 APPPATH\Models\Admin_Models\StudentManagementModel.php(105): CodeIgniter\Database\BaseBuilder->get()
+ 5 APPPATH\Controllers\Admin_Controller\StudentManagement.php(35): App\Models\Admin_Models\StudentManagementModel->getStudentList([...])
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\StudentManagement->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\StudentManagement))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-04-15 11:58:05 --> [Caused by] mysqli_sql_exception: Unknown column 's.grade_level_id' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`mid_name`, `s`.`last_name`, `s`.`grade_level_id`, `s`.`section_id`, `s`.`status`, `sp`.`gender`, `sp`.`birth_date`, `sp`.`address`, `sp`.`lrn`, `sp`.`guardian_contact`, `sp`.`photo`, `g`.`grade_name`, `sec`.`section_name`, `u`.`username` AS `account_email`
+FROM `students_tbl` `s`
+LEFT JOIN `students_profile_tbl` `sp` ON `sp`.`student_id` = `s`.`student_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `s`.`user_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`mid_name`, `s`.`last_name`, `s`.`grade_level_id`, `s`.`section_id`, `s`.`status`, `sp`.`gender`, `sp`.`birth_date`, `sp`.`address`, `sp`.`lrn`, `sp`.`guardian_contact`, `sp`.`photo`, `g`.`grade_name`, `sec`.`section_name`, `u`.`username` AS `account_email`
+FROM `students_tbl` `s`
+LEFT JOIN `students_profile_tbl` `sp` ON `sp`.`student_id` = `s`.`student_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `s`.`user_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`mid_name`, `s`.`last_name`, `s`.`grade_level_id`, `s`.`section_id`, `s`.`status`, `sp`.`gender`, `sp`.`birth_date`, `sp`.`address`, `sp`.`lrn`, `sp`.`guardian_contact`, `sp`.`photo`, `g`.`grade_name`, `sec`.`section_name`, `u`.`username` AS `account_email`
+FROM `students_tbl` `s`
+LEFT JOIN `students_profile_tbl` `sp` ON `sp`.`student_id` = `s`.`student_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `s`.`user_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`mid_name`, `s`.`last_name`, `s`.`grade_level_id`, `s`.`section_id`, `s`.`status`, `sp`.`gender`, `sp`.`birth_date`, `sp`.`address`, `sp`.`lrn`, `sp`.`guardian_contact`, `sp`.`photo`, `g`.`grade_name`, `sec`.`section_name`, `u`.`username` AS `account_email`
+FROM `students_tbl` `s`
+LEFT JOIN `students_profile_tbl` `sp` ON `sp`.`student_id` = `s`.`student_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `s`.`user_id`
+WHERE `s`.`status` != :s.status:
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC', [...], false)
+ 5 APPPATH\Models\Admin_Models\StudentManagementModel.php(105): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Admin_Controller\StudentManagement.php(35): App\Models\Admin_Models\StudentManagementModel->getStudentList([...])
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\StudentManagement->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\StudentManagement))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-04-15 11:58:14 --> Unknown column 'sch.room' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `sch`.`schedule_id`, `sch`.`teacher_id`, `sch`.`day_pattern`, `sch`.`start_time`, `sch`.`end_time`, `sch`.`room`, `sch`.`status`, `t`.`first_name`, `t`.`last_name`, `sub`.`subject_name`, `sec`.`section_name`, `g`.`grade_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `subjects_tbl` `sub` ON `sub`.`subject_id` = `sch`.`subject_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `sch`.`section_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `sch`.`grade_level_id`
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC, `sch`.`day_pattern` ASC, `sch`.`start_time` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `sch`.`schedule_id`, `sch`.`teacher_id`, `sch`.`day_pattern`, `sch`.`start_time`, `sch`.`end_time`, `sch`.`room`, `sch`.`status`, `t`.`first_name`, `t`.`last_name`, `sub`.`subject_name`, `sec`.`section_name`, `g`.`grade_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `subjects_tbl` `sub` ON `sub`.`subject_id` = `sch`.`subject_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `sch`.`section_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `sch`.`grade_level_id`
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC, `sch`.`day_pattern` ASC, `sch`.`start_time` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `sch`.`schedule_id`, `sch`.`teacher_id`, `sch`.`day_pattern`, `sch`.`start_time`, `sch`.`end_time`, `sch`.`room`, `sch`.`status`, `t`.`first_name`, `t`.`last_name`, `sub`.`subject_name`, `sec`.`section_name`, `g`.`grade_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `subjects_tbl` `sub` ON `sub`.`subject_id` = `sch`.`subject_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `sch`.`section_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `sch`.`grade_level_id`
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC, `sch`.`day_pattern` ASC, `sch`.`start_time` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `sch`.`schedule_id`, `sch`.`teacher_id`, `sch`.`day_pattern`, `sch`.`start_time`, `sch`.`end_time`, `sch`.`room`, `sch`.`status`, `t`.`first_name`, `t`.`last_name`, `sub`.`subject_name`, `sec`.`section_name`, `g`.`grade_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `subjects_tbl` `sub` ON `sub`.`subject_id` = `sch`.`subject_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `sch`.`section_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `sch`.`grade_level_id`
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC, `sch`.`day_pattern` ASC, `sch`.`start_time` ASC', [], false)
+ 5 APPPATH\Models\Admin_Models\TeacherManagementModel.php(278): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Admin_Controller\TeacherManagement.php(26): App\Models\Admin_Models\TeacherManagementModel->getTeacherSchedules()
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\TeacherManagement->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\TeacherManagement))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-04-15 11:58:14 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'sch.room' in 'field list'
+[Method: GET, Route: admin/teacher-management]
+in SYSTEMPATH\Database\BaseConnection.php on line 724.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `sch`.`schedule_id`, `sch`.`teacher_id`, `sch`.`day_pattern`, `sch`.`start_time`, `sch`.`end_time`, `sch`.`room`, `sch`.`status`, `t`.`first_name`, `t`.`last_name`, `sub`.`subject_name`, `sec`.`section_name`, `g`.`grade_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `subjects_tbl` `sub` ON `sub`.`subject_id` = `sch`.`subject_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `sch`.`section_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `sch`.`grade_level_id`
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC, `sch`.`day_pattern` ASC, `sch`.`start_time` ASC', [], false)
+ 2 APPPATH\Models\Admin_Models\TeacherManagementModel.php(278): CodeIgniter\Database\BaseBuilder->get()
+ 3 APPPATH\Controllers\Admin_Controller\TeacherManagement.php(26): App\Models\Admin_Models\TeacherManagementModel->getTeacherSchedules()
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\TeacherManagement->index()
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\TeacherManagement))
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-04-15 11:58:14 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'sch.room' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 310.
+ 1 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `sch`.`schedule_id`, `sch`.`teacher_id`, `sch`.`day_pattern`, `sch`.`start_time`, `sch`.`end_time`, `sch`.`room`, `sch`.`status`, `t`.`first_name`, `t`.`last_name`, `sub`.`subject_name`, `sec`.`section_name`, `g`.`grade_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `subjects_tbl` `sub` ON `sub`.`subject_id` = `sch`.`subject_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `sch`.`section_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `sch`.`grade_level_id`
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC, `sch`.`day_pattern` ASC, `sch`.`start_time` ASC')
+ 2 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `sch`.`schedule_id`, `sch`.`teacher_id`, `sch`.`day_pattern`, `sch`.`start_time`, `sch`.`end_time`, `sch`.`room`, `sch`.`status`, `t`.`first_name`, `t`.`last_name`, `sub`.`subject_name`, `sec`.`section_name`, `g`.`grade_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `subjects_tbl` `sub` ON `sub`.`subject_id` = `sch`.`subject_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `sch`.`section_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `sch`.`grade_level_id`
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC, `sch`.`day_pattern` ASC, `sch`.`start_time` ASC')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `sch`.`schedule_id`, `sch`.`teacher_id`, `sch`.`day_pattern`, `sch`.`start_time`, `sch`.`end_time`, `sch`.`room`, `sch`.`status`, `t`.`first_name`, `t`.`last_name`, `sub`.`subject_name`, `sec`.`section_name`, `g`.`grade_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `subjects_tbl` `sub` ON `sub`.`subject_id` = `sch`.`subject_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `sch`.`section_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `sch`.`grade_level_id`
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC, `sch`.`day_pattern` ASC, `sch`.`start_time` ASC', [], false)
+ 4 APPPATH\Models\Admin_Models\TeacherManagementModel.php(278): CodeIgniter\Database\BaseBuilder->get()
+ 5 APPPATH\Controllers\Admin_Controller\TeacherManagement.php(26): App\Models\Admin_Models\TeacherManagementModel->getTeacherSchedules()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\TeacherManagement->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\TeacherManagement))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-04-15 11:58:14 --> [Caused by] mysqli_sql_exception: Unknown column 'sch.room' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `sch`.`schedule_id`, `sch`.`teacher_id`, `sch`.`day_pattern`, `sch`.`start_time`, `sch`.`end_time`, `sch`.`room`, `sch`.`status`, `t`.`first_name`, `t`.`last_name`, `sub`.`subject_name`, `sec`.`section_name`, `g`.`grade_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `subjects_tbl` `sub` ON `sub`.`subject_id` = `sch`.`subject_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `sch`.`section_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `sch`.`grade_level_id`
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC, `sch`.`day_pattern` ASC, `sch`.`start_time` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `sch`.`schedule_id`, `sch`.`teacher_id`, `sch`.`day_pattern`, `sch`.`start_time`, `sch`.`end_time`, `sch`.`room`, `sch`.`status`, `t`.`first_name`, `t`.`last_name`, `sub`.`subject_name`, `sec`.`section_name`, `g`.`grade_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `subjects_tbl` `sub` ON `sub`.`subject_id` = `sch`.`subject_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `sch`.`section_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `sch`.`grade_level_id`
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC, `sch`.`day_pattern` ASC, `sch`.`start_time` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `sch`.`schedule_id`, `sch`.`teacher_id`, `sch`.`day_pattern`, `sch`.`start_time`, `sch`.`end_time`, `sch`.`room`, `sch`.`status`, `t`.`first_name`, `t`.`last_name`, `sub`.`subject_name`, `sec`.`section_name`, `g`.`grade_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `subjects_tbl` `sub` ON `sub`.`subject_id` = `sch`.`subject_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `sch`.`section_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `sch`.`grade_level_id`
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC, `sch`.`day_pattern` ASC, `sch`.`start_time` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `sch`.`schedule_id`, `sch`.`teacher_id`, `sch`.`day_pattern`, `sch`.`start_time`, `sch`.`end_time`, `sch`.`room`, `sch`.`status`, `t`.`first_name`, `t`.`last_name`, `sub`.`subject_name`, `sec`.`section_name`, `g`.`grade_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `subjects_tbl` `sub` ON `sub`.`subject_id` = `sch`.`subject_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `sch`.`section_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `sch`.`grade_level_id`
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC, `sch`.`day_pattern` ASC, `sch`.`start_time` ASC', [], false)
+ 5 APPPATH\Models\Admin_Models\TeacherManagementModel.php(278): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Admin_Controller\TeacherManagement.php(26): App\Models\Admin_Models\TeacherManagementModel->getTeacherSchedules()
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\TeacherManagement->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\TeacherManagement))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-04-15 11:58:21 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `p`.`parent_id`, `p`.`full_name`, `p`.`contact_number`, `u`.`username`, `u`.`status`
+FROM `parents_tbl` `p`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `p`.`user_id`
+ORDER BY `p`.`full_name` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `p`.`parent_id`, `p`.`full_name`, `p`.`contact_number`, `u`.`username`, `u`.`status`
+FROM `parents_tbl` `p`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `p`.`user_id`
+ORDER BY `p`.`full_name` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `p`.`parent_id`, `p`.`full_name`, `p`.`contact_number`, `u`.`username`, `u`.`status`
+FROM `parents_tbl` `p`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `p`.`user_id`
+ORDER BY `p`.`full_name` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `p`.`parent_id`, `p`.`full_name`, `p`.`contact_number`, `u`.`username`, `u`.`status`
+FROM `parents_tbl` `p`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `p`.`user_id`
+ORDER BY `p`.`full_name` ASC', [], false)
+ 5 APPPATH\Models\Admin_Models\SystemManagementModel.php(158): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Admin_Controller\SystemManagement.php(20): App\Models\Admin_Models\SystemManagementModel->getParentAccounts()
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\SystemManagement->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\SystemManagement))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-04-15 11:58:21 --> Unknown column 's.grade_level_id' in 'on clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `gl`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `gl` ON `gl`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `gl`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `gl` ON `gl`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `gl`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `gl` ON `gl`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `gl`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `gl` ON `gl`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC', [], false)
+ 5 APPPATH\Models\Admin_Models\SystemManagementModel.php(174): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Admin_Controller\SystemManagement.php(21): App\Models\Admin_Models\SystemManagementModel->getStudentsForMapping()
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\SystemManagement->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\SystemManagement))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-04-15 11:58:21 --> Table 'acadify_db.parent_student_map_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `m`.`map_id`, `m`.`parent_id`, `m`.`student_id`, `m`.`is_primary`, `p`.`full_name` as `parent_name`, `s`.`first_name`, `s`.`last_name`, `s`.`student_no`
+FROM `parent_student_map_tbl` `m`
+LEFT JOIN `parents_tbl` `p` ON `p`.`parent_id` = `m`.`parent_id`
+LEFT JOIN `students_tbl` `s` ON `s`.`student_id` = `m`.`student_id`
+ORDER BY `p`.`full_name` ASC, `m`.`is_primary` DESC, `s`.`last_name` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `m`.`map_id`, `m`.`parent_id`, `m`.`student_id`, `m`.`is_primary`, `p`.`full_name` as `parent_name`, `s`.`first_name`, `s`.`last_name`, `s`.`student_no`
+FROM `parent_student_map_tbl` `m`
+LEFT JOIN `parents_tbl` `p` ON `p`.`parent_id` = `m`.`parent_id`
+LEFT JOIN `students_tbl` `s` ON `s`.`student_id` = `m`.`student_id`
+ORDER BY `p`.`full_name` ASC, `m`.`is_primary` DESC, `s`.`last_name` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `m`.`map_id`, `m`.`parent_id`, `m`.`student_id`, `m`.`is_primary`, `p`.`full_name` as `parent_name`, `s`.`first_name`, `s`.`last_name`, `s`.`student_no`
+FROM `parent_student_map_tbl` `m`
+LEFT JOIN `parents_tbl` `p` ON `p`.`parent_id` = `m`.`parent_id`
+LEFT JOIN `students_tbl` `s` ON `s`.`student_id` = `m`.`student_id`
+ORDER BY `p`.`full_name` ASC, `m`.`is_primary` DESC, `s`.`last_name` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `m`.`map_id`, `m`.`parent_id`, `m`.`student_id`, `m`.`is_primary`, `p`.`full_name` as `parent_name`, `s`.`first_name`, `s`.`last_name`, `s`.`student_no`
+FROM `parent_student_map_tbl` `m`
+LEFT JOIN `parents_tbl` `p` ON `p`.`parent_id` = `m`.`parent_id`
+LEFT JOIN `students_tbl` `s` ON `s`.`student_id` = `m`.`student_id`
+ORDER BY `p`.`full_name` ASC, `m`.`is_primary` DESC, `s`.`last_name` ASC', [], false)
+ 5 APPPATH\Models\Admin_Models\SystemManagementModel.php(200): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Admin_Controller\SystemManagement.php(22): App\Models\Admin_Models\SystemManagementModel->getParentStudentMappings(0, 0)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\SystemManagement->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\SystemManagement))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))

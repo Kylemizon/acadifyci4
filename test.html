@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Form 1 (SF 1) - Complete Register</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; margin: 10px; font-size: 10px; }
+        .container { width: 100%; min-width: 1200px; max-width: 1300px; margin: 0 auto; }
+
+        /* Header Section */
+        .header-section { text-align: center; margin-bottom: 5px; }
+        .header-section h1 { font-size: 26px; margin: 0; }
+        .header-section p { font-style: italic; font-size: 10px; margin: 2px 0; }
+
+        /* Top Info Table */
+        .info-table { width: 100%; border-collapse: collapse; margin-bottom: 5px; }
+        .info-table td { border: 1px solid #000; padding: 2px 5px; height: 22px; }
+        .label-cell { width: 85px; text-align: right; background-color: #fff; font-weight: bold; }
+        .val-cell { text-align: center; font-weight: normal; }
+
+        /* Main Data Table */
+        .data-table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: center; margin-bottom: 10px; }
+        .data-table th, .data-table td { border: 1px solid #000; padding: 2px; font-size: 8px; word-wrap: break-word; }
+        .data-table th { background-color: #fff; vertical-align: middle; height: 40px; font-weight: bold; }
+
+        /* Vertical Headers */
+        .v-text {
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            white-space: nowrap;
+            height: 70px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Column Widths */
+        .col-lrn { width: 75px; }
+        .col-name { width: 140px; text-align: left; }
+        .col-sex { width: 20px; }
+        .col-date { width: 60px; }
+        .col-v { width: 30px; }
+        .col-addr { width: 75px; }
+        .col-parent { width: 95px; text-align: left; }
+        .col-remarks { width: 70px; }
+
+        /* Row Styles */
+        .total-row { font-weight: bold; background-color: #fff; height: 25px; }
+        .left-align { text-align: left; padding-left: 4px; }
+
+        /* --- FOOTER STYLES --- */
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            gap: 10px;
+            align-items: flex-start;
+        }
+
+        /* Indicator Box */
+        .indicator-box { width: 45%; }
+        .footer-title { font-weight: bold; text-align: center; border: 1px solid #000; border-bottom: none; padding: 2px; font-size: 10px; background-color: #fff; }
+        
+        .footer-table { width: 100%; border-collapse: collapse; font-size: 7.5px; }
+        .footer-table th, .footer-table td { border: 1px solid #000; padding: 2px 4px; text-align: left; }
+        .footer-table th { background-color: #fff; text-align: center; }
+
+        /* Summary Box */
+        .summary-box { width: 15%; }
+        .summary-table td, .summary-table th { text-align: center; height: 20px; }
+
+        /* Signature Box */
+        .signature-section { width: 38%; display: flex; flex-direction: column; gap: 10px; }
+        .sig-wrapper { border: 1px solid #000; padding: 8px; position: relative; background: #fff; }
+        .sig-label { font-weight: bold; font-size: 9px; margin-bottom: 15px; display: block; }
+        .sig-line { border-bottom: 1px solid #000; width: 80%; margin: 10px auto 2px auto; text-align: center; font-weight: bold; font-size: 10px; text-transform: uppercase; }
+        .sig-caption { text-align: center; font-size: 8px; margin: 0; font-weight: bold; }
+        .sig-dates { display: flex; justify-content: space-between; margin-top: 12px; font-size: 8px; font-weight: bold; }
+        
+        .lis-tag { text-align: right; font-weight: bold; font-size: 8px; margin-top: 2px; }
+        .gen-date { font-size: 8px; margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-section">
+        <h1>School Form 1 (SF 1) School Register</h1>
+        <p>(This replaces Form 1, Master List & STS Form 2-Family Background and Profile)</p>
+    </div>
+
+    <table class="info-table">
+        <tr>
+            <td class="label-cell">School ID</td>
+            <td class="val-cell" style="width:100px;">409792</td>
+            <td class="label-cell">Region</td>
+            <td class="val-cell">Region IV-B</td>
+            <td class="label-cell">Division</td>
+            <td class="val-cell">Calapan City</td>
+            <td class="label-cell">District</td>
+            <td class="val-cell">Calapan East</td>
+        </tr>
+        <tr>
+            <td class="label-cell">School Name</td>
+            <td colspan="3" class="val-cell">The Lovelace Academy</td>
+            <td class="label-cell">School Year</td>
+            <td class="val-cell">2019 - 2020 | Grade 1</td>
+            <td class="label-cell">Section</td>
+            <td class="val-cell">JOYFUL</td>
+        </tr>
+    </table>
+
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th rowspan="2" class="col-lrn">LRN</th>
+                <th rowspan="2" class="col-name">NAME (Last, First, Middle)</th>
+                <th rowspan="2" class="col-sex">S<br>E<br>X</th>
+                <th rowspan="2" class="col-date">BIRTH DATE<br>(mm/dd/yyyy)</th>
+                <th rowspan="2" class="col-v"><div class="v-text">AGE as of June</div></th>
+                <th rowspan="2" class="col-v"><div class="v-text">MOTHER TONGUE</div></th>
+                <th rowspan="2" class="col-v"><div class="v-text">IP (Ethnic Group)</div></th>
+                <th rowspan="2" class="col-v"><div class="v-text">RELIGION</div></th>
+                <th colspan="4">ADDRESS</th>
+                <th colspan="2">PARENTS</th>
+                <th colspan="2">GUARDIAN</th>
+                <th rowspan="2" style="width:50px;">Contact Number</th>
+                <th rowspan="2" class="col-remarks">REMARKS</th>
+            </tr>
+            <tr>
+                <th class="col-addr">Street/Purok</th>
+                <th class="col-addr">Barangay</th>
+                <th class="col-addr">City</th>
+                <th class="col-addr">Province</th>
+                <th class="col-parent">Father's Name</th>
+                <th class="col-parent">Mother's Name</th>
+                <th style="width:70px;">Name</th>
+                <th style="width:50px;">Rel.</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>111544180022</td><td class="left-align">ABLING, EZRA, -</td><td>M</td><td>09-23-2012</td><td>6</td><td>Tagalog</td><td></td><td>Christianity</td><td></td><td>SUQUI</td><td>CITY OF CALAPAN</td><td>OR. MINDORO</td><td></td><td class="left-align">ABLING, SUSANA</td><td></td><td></td><td></td><td>T/I DATE: 2019-07-29</td></tr>
+            <tr><td>106757170054</td><td class="left-align">CARINO, JOHN CARLO, -</td><td>M</td><td>05-10-2012</td><td>7</td><td>Tagalog</td><td></td><td>Christianity</td><td></td><td>PARANG</td><td>CITY OF CALAPAN</td><td>OR. MINDORO</td><td></td><td class="left-align">CARINO, REGIE MARIE</td><td></td><td></td><td></td><td>T/I DATE: 2019-11-11</td></tr>
+            <tr><td>111544180023</td><td class="left-align">CARVAJAL, RENZ CEDRICK</td><td>M</td><td>11-29-2012</td><td>6</td><td>Tagalog</td><td></td><td>Christianity</td><td></td><td>PARANG</td><td>CITY OF CALAPAN</td><td>OR. MINDORO</td><td class="left-align">CARVAJAL, LAMBERTO</td><td class="left-align">DE CASTRO, KAREN</td><td></td><td></td><td></td><td>T/I DATE: 2019-08-06</td></tr>
+            <tr><td>111544180017</td><td class="left-align">CLEOFE, DILAN AIDEN</td><td>M</td><td>06-04-2013</td><td>6</td><td>Tagalog</td><td></td><td>Christianity</td><td></td><td>PARANG</td><td>CITY OF CALAPAN</td><td>OR. MINDORO</td><td class="left-align">CLEOFE, MARK</td><td class="left-align">TENORIO, LUISA</td><td></td><td></td><td></td><td>T/I DATE: 2019-06-10</td></tr>
+            <tr><td>111411140107</td><td class="left-align">MANLOLO, JONEL, MIJARES</td><td>M</td><td>07-20-2009</td><td>9</td><td>Romblomanon</td><td></td><td>Christianity</td><td></td><td>CAGBUAYA</td><td>SAN AGUSTIN</td><td>ROMBLON</td><td class="left-align">MANLOLO, JOSEPH</td><td class="left-align">MIJARES, LORENA</td><td></td><td></td><td></td><td>T/I DATE: 2019-06-10</td></tr>
+            <tr><td>110311180008</td><td class="left-align">ROA, CHRISTIAN, -</td><td>M</td><td>09-08-2012</td><td>6</td><td>Tagalog</td><td></td><td>Christianity</td><td></td><td>CAMBURAY</td><td>SAN JOSE</td><td>OCC. MINDORO</td><td></td><td class="left-align">ROA, REGINA</td><td></td><td></td><td></td><td>T/I DATE: 2019-06-10</td></tr>
+            <tr class="total-row"><td>6</td><td colspan="17" class="left-align"><=== TOTAL MALE</td></tr>
+
+            <tr><td>111570180354</td><td class="left-align">ALIS, ZOE JAIYANA</td><td>F</td><td>05-11-2013</td><td>6</td><td>Tagalog</td><td></td><td>Christianity</td><td></td><td>PARANG</td><td>CITY OF CALAPAN</td><td>OR. MINDORO</td><td class="left-align">ALIS JR, EDGAR</td><td class="left-align">MANZANO, MERCY</td><td></td><td></td><td></td><td>T/I DATE: 2019-06-10</td></tr>
+            <tr><td>111544180032</td><td class="left-align">GUILLES, SHANELYN</td><td>F</td><td>04-08-2013</td><td>6</td><td>Tagalog</td><td></td><td>Christianity</td><td></td><td>PARANG</td><td>CITY OF CALAPAN</td><td>OR. MINDORO</td><td class="left-align">GUILLES, SONNY</td><td class="left-align">CLEOFE, LEALYN</td><td></td><td></td><td></td><td>T/I DATE: 2019-06-10</td></tr>
+            <tr><td>111544180042</td><td class="left-align">GULIMLIM, MUTYA SHALANI</td><td>F</td><td>09-01-2012</td><td>6</td><td>Tagalog</td><td></td><td>Christianity</td><td></td><td>PARANG</td><td>CITY OF CALAPAN</td><td>OR. MINDORO</td><td class="left-align">GULIMLIM, PAQUITO</td><td class="left-align">DE TORRES, MELANIE</td><td></td><td></td><td></td><td>T/I DATE: 2019-06-10</td></tr>
+            <tr><td>110319180029</td><td class="left-align">HERNANDEZ, SOFIA HANNAH</td><td>F</td><td>07-09-2013</td><td>5</td><td>Tagalog</td><td></td><td>Christianity</td><td></td><td>BAYANAN</td><td>BACO</td><td>OR. MINDORO</td><td class="left-align">HERNANDEZ, HENRY</td><td class="left-align">TANADA, MIRALUNA</td><td></td><td></td><td></td><td>T/I DATE: 2019-12-05</td></tr>
+            <tr><td>409792190014</td><td class="left-align">MARASIGAN, PRINCESS SANTE</td><td>F</td><td>02-06-2012</td><td>7</td><td>Tagalog</td><td></td><td>Christianity</td><td></td><td>PARANG</td><td>CITY OF CALAPAN</td><td>OR. MINDORO</td><td class="left-align">MARASIGAN, REY</td><td class="left-align">OSTONAL, MARIA</td><td></td><td></td><td></td><td>T/I DATE: 2019-06-10</td></tr>
+            <tr><td>111544180034</td><td class="left-align">MORALES, ALLIAH RAINE</td><td>F</td><td>09-11-2013</td><td>5</td><td>Tagalog</td><td></td><td>Christianity</td><td></td><td>PARANG</td><td>CITY OF CALAPAN</td><td>OR. MINDORO</td><td class="left-align">MORALES, REOBEN</td><td class="left-align">ABO, EMALYN</td><td></td><td></td><td></td><td>T/I DATE: 2019-06-10</td></tr>
+            <tr class="total-row"><td>6</td><td colspan="17" class="left-align"><=== TOTAL FEMALE</td></tr>
+            <tr class="total-row"><td>12</td><td colspan="17" class="left-align"><=== COMBINED</td></tr>
+        </tbody>
+    </table>
+
+    <div class="footer-container">
+        <div class="indicator-box">
+            <div class="footer-title">List and Code of Indicators under REMARKS column</div>
+            <table class="footer-table">
+                <thead>
+                    <tr>
+                        <th>Indicator</th><th>Code</th><th>Required Information</th>
+                        <th>Indicator</th><th>Code</th><th>Required Information</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Transferred Out</td><td>T/O</td><td>Name of Public (P) Private (PR) School & Date</td>
+                        <td>CCT Recipient</td><td>CCT</td><td>Control Number & Effectivity Date</td>
+                    </tr>
+                    <tr>
+                        <td>Transferred In</td><td>T/I</td><td>Name of Public (P) Private (PR) School & Date</td>
+                        <td>Balik Aral</td><td>B/A</td><td>Name of school last attended & Year</td>
+                    </tr>
+                    <tr>
+                        <td>Dropped</td><td>DRP</td><td>Reason and Effectivity Date</td>
+                        <td>Learner With Disability</td><td>LWD</td><td>Specify Category</td>
+                    </tr>
+                    <tr>
+                        <td>Late Enrollment</td><td>LE</td><td>Reason (Enrollment beyond 1st Friday)</td>
+                        <td>Accelerated</td><td>ACL</td><td>Specify Level & Effectivity Data</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="summary-box">
+            <table class="footer-table summary-table">
+                <tr>
+                    <th style="height: 35px;">REGISTERED</th>
+                    <th>BoSY</th>
+                    <th>EoSY</th>
+                </tr>
+                <tr><td>MALE</td><td>5</td><td>6</td></tr>
+                <tr><td>FEMALE</td><td>4</td><td>6</td></tr>
+                <tr style="font-weight: bold;"><td>TOTAL</td><td>9</td><td>12</td></tr>
+            </table>
+        </div>
+
+        <div class="signature-section">
+            <div class="sig-wrapper">
+                <span class="sig-label">Prepared by:</span>
+                <div class="sig-line">JENIEFER LYN P. BAROLA</div>
+                <p class="sig-caption">(Signature of Adviser over Printed Name)</p>
+                <div class="sig-dates">
+                    <span>BoSY Date: _________</span>
+                    <span>EoSY Date: _________</span>
+                </div>
+            </div>
+
+            <div class="sig-wrapper">
+                <span class="sig-label">Certified Correct:</span>
+                <div class="sig-line">CHARLENE GWYN CHAPIN</div>
+                <p class="sig-caption">(Signature of School Head over Printed Name)</p>
+                <div class="sig-dates">
+                    <span>BoSY Date: _________</span>
+                    <span>EoSY Date: _________</span>
+                </div>
+                <div class="lis-tag">Generated thru LIS</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="gen-date">Generated on: Friday, May 15, 2020</div>
+</div>
+
+</body>
+</html>

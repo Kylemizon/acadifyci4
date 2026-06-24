@@ -1,0 +1,165 @@
+<?php
+
+use CodeIgniter\Router\RouteCollection;
+
+/**
+ * @var RouteCollection $routes
+ */
+$routes->get('test-db', 'Test::index');
+
+$routes->get('login', 'Auth::login');
+$routes->get('portal', 'Auth::portal', ['filter' => 'auth']);
+$routes->get('teacher/dashboard', 'Teacher_Controller\\Home::index', ['filter' => 'role:Teacher']);
+$routes->get('teacher/class-list', 'Teacher_Controller\\ClassList::index', ['filter' => 'role:Teacher']);
+$routes->get('teacher/class-list/(:num)', 'Teacher_Controller\\ClassList::show/$1', ['filter' => 'role:Teacher']);
+$routes->get('teacher/class-assignment/(:num)', 'Teacher_Controller\\ClassList::showAssignment/$1', ['filter' => 'role:Teacher']);
+$routes->post('teacher/class-list/attendance/save', 'Teacher_Controller\\ClassList::saveAttendance', ['filter' => 'role:Teacher']);
+$routes->post('teacher/class-list/grades/save', 'Teacher_Controller\\ClassList::saveGrades', ['filter' => 'role:Teacher']);
+$routes->post('teacher/class-list/grades/submit', 'Teacher_Controller\\ClassList::submitGrades', ['filter' => 'role:Teacher']);
+$routes->post('teacher/class-list/grades/lock', 'Teacher_Controller\\ClassList::lockGrades', ['filter' => 'role:Teacher']);
+$routes->post('teacher/class-list/students/store', 'Teacher_Controller\\ClassList::storeStudent', ['filter' => 'role:Teacher']);
+$routes->post('teacher/class-list/students/update', 'Teacher_Controller\\ClassList::updateStudent', ['filter' => 'role:Teacher']);
+$routes->post('teacher/class-list/students/delete', 'Teacher_Controller\\ClassList::deleteStudent', ['filter' => 'role:Teacher']);
+$routes->get('teacher/class-list/reports/register-csv', 'Teacher_Controller\\ClassList::exportRegisterCsv', ['filter' => 'role:Teacher']);
+$routes->get('teacher/class-list/reports/attendance-csv', 'Teacher_Controller\\ClassList::exportAttendanceCsv', ['filter' => 'role:Teacher']);
+$routes->get('teacher/class-list/reports/grades-csv', 'Teacher_Controller\\ClassList::exportGradesCsv', ['filter' => 'role:Teacher']);
+$routes->get('teacher/class/(:num)', 'Teacher_Controller\\ClassList::show/$1', ['filter' => 'role:Teacher']);
+$routes->get('teacher/grades', 'Teacher_Controller\\Grades::index', ['filter' => 'role:Teacher']);
+$routes->get('teacher/grades/gradebook', 'Teacher_Controller\\Grades::gradebook', ['filter' => 'role:Teacher']);
+$routes->get('teacher/grades/gradebook/index', 'Teacher_Controller\\Grades::gradebook', ['filter' => 'role:Teacher']);
+$routes->get('teacher/attendance', 'Teacher_Controller\\Attendance::index', ['filter' => 'role:Teacher']);
+$routes->post('teacher/attendance/save', 'Teacher_Controller\\Attendance::saveAttendance', ['filter' => 'role:Teacher']);
+$routes->get('teacher/reports', 'Teacher_Controller\\Reports::index', ['filter' => 'role:Teacher']);
+$routes->get('teacher/room-info', 'Teacher_Controller\\RoomInfo::index', ['filter' => 'role:Teacher']);
+$routes->get('teacher/notifications', 'Teacher_Controller\\Notifications::index', ['filter' => 'role:Teacher']);
+$routes->get('teacher/account', 'Teacher_Controller\\Account::index', ['filter' => 'role:Teacher']);
+$routes->post('teacher/grades/save', 'Teacher_Controller\\Grades::saveGrades', ['filter' => 'role:Teacher']);
+$routes->post('teacher/grades/submit', 'Teacher_Controller\\Grades::submitGrades', ['filter' => 'role:Teacher']);
+$routes->post('teacher/grades/save-draft', 'Teacher_Controller\\Grades::saveDraft', ['filter' => 'role:Teacher']);
+$routes->post('teacher/grades/cancel-submission', 'Teacher_Controller\\Grades::cancelSubmission', ['filter' => 'role:Teacher']);
+$routes->post('teacher/grades/resubmit', 'Teacher_Controller\\Grades::resubmitGrades', ['filter' => 'role:Teacher']);
+$routes->post('teacher/grades/lock', 'Teacher_Controller\\Grades::lockGrades', ['filter' => 'role:Teacher']);
+// Additional friendly routes for teacher panel menu
+$routes->get('teacher/class-details/students', 'Teacher_Controller\\ClassList::index', ['filter' => 'role:Teacher']);
+$routes->get('teacher/class-details/attendance', 'Teacher_Controller\\ClassList::index', ['filter' => 'role:Teacher']);
+$routes->get('teacher/class-details/grades', 'Teacher_Controller\\ClassList::index', ['filter' => 'role:Teacher']);
+$routes->get('teacher/class-details/reports', 'Teacher_Controller\\ClassList::index', ['filter' => 'role:Teacher']);
+$routes->get('teacher/class-details', 'Teacher_Controller\\ClassList::index', ['filter' => 'role:Teacher']);
+$routes->get('teacher/class-details/(:num)', 'Teacher_Controller\\ClassList::show/$1', ['filter' => 'role:Teacher']);
+
+$routes->get('teacher/grades/encode', 'Teacher_Controller\\Grades::index', ['filter' => 'role:Teacher']);
+$routes->get('teacher/grades/gradebook', 'Teacher_Controller\\Grades::index', ['filter' => 'role:Teacher']);
+$routes->get('teacher/grades/gradebook/index', 'Teacher_Controller\\Grades::index', ['filter' => 'role:Teacher']);
+$routes->get('teacher/grades/summary', 'Teacher_Controller\\Grades::summary', ['filter' => 'role:Teacher']);
+$routes->get('teacher/grades/summary/index', 'Teacher_Controller\\Grades::summary', ['filter' => 'role:Teacher']);
+$routes->get('teacher/grades/submission', 'Teacher_Controller\\Grades::submission', ['filter' => 'role:Teacher']);
+$routes->get('teacher/grades/submission/index', 'Teacher_Controller\\Grades::submission', ['filter' => 'role:Teacher']);
+$routes->get('teacher/grades/report-cards', 'Teacher_Controller\\Grades::index', ['filter' => 'role:Teacher']);
+
+$routes->get('teacher/attendance/take', 'Teacher_Controller\\Attendance::index', ['filter' => 'role:Teacher']);
+$routes->get('teacher/attendance/sheet', 'Teacher_Controller\\Attendance::index', ['filter' => 'role:Teacher']);
+$routes->get('teacher/attendance/summary', 'Teacher_Controller\\Attendance::index', ['filter' => 'role:Teacher']);
+$routes->get('teacher/attendance/reports', 'Teacher_Controller\\Attendance::index', ['filter' => 'role:Teacher']);
+$routes->get('teacher/attendance/alerts', 'Teacher_Controller\\Attendance::index', ['filter' => 'role:Teacher']);
+
+$routes->get('teacher/reports/school-register', 'Teacher_Controller\\Reports::index', ['filter' => 'role:Teacher']);
+$routes->get('teacher/reports/daily-attendance', 'Teacher_Controller\\Reports::index', ['filter' => 'role:Teacher']);
+$routes->get('teacher/reports/promotion', 'Teacher_Controller\\Reports::index', ['filter' => 'role:Teacher']);
+$routes->get('teacher/reports/learner-progress', 'Teacher_Controller\\Reports::index', ['filter' => 'role:Teacher']);
+
+$routes->get('teacher/notifications/announcements', 'Teacher_Controller\\Notifications::index', ['filter' => 'role:Teacher']);
+$routes->get('teacher/notifications/alerts', 'Teacher_Controller\\Notifications::index', ['filter' => 'role:Teacher']);
+
+$routes->get('teacher/account/profile', 'Teacher_Controller\\Account::index', ['filter' => 'role:Teacher']);
+$routes->get('teacher/account/change-password', 'Teacher_Controller\\Account::index', ['filter' => 'role:Teacher']);
+$routes->get('teacher/account/activity-logs', 'Teacher_Controller\\Account::index', ['filter' => 'role:Teacher']);
+$routes->get('parent/dashboard', 'Parent_Controller\\Home::index', ['filter' => 'role:Parent']);
+$routes->get('parent/child-information', 'Parent_Controller\\Home::childInformation', ['filter' => 'role:Parent']);
+$routes->get('parent/enrollment', 'Parent_Controller\\Home::enrollment', ['filter' => 'role:Parent']);
+$routes->get('parent/attendance', 'Parent_Controller\\Home::attendance', ['filter' => 'role:Parent']);
+$routes->get('parent/grades', 'Parent_Controller\\Home::grades', ['filter' => 'role:Parent']);
+$routes->get('parent/book-reservation', 'Parent_Controller\\Home::bookReservation', ['filter' => 'role:Parent']);
+$routes->get('parent/announcements', 'Parent_Controller\\Home::announcements', ['filter' => 'role:Parent']);
+$routes->get('student/dashboard', 'Student_Controller\\Home::index', ['filter' => 'role:Student']);
+$routes->get('student/profile', 'Student_Controller\\Home::profile', ['filter' => 'role:Student']);
+$routes->post('student/profile/update', 'Student_Controller\\Home::updateProfile', ['filter' => 'role:Student']);
+$routes->get('student/enrollment', 'Student_Controller\\Home::enrollment', ['filter' => 'role:Student']);
+$routes->get('student/grades', 'Student_Controller\\Home::grades', ['filter' => 'role:Student']);
+$routes->get('student/attendance', 'Student_Controller\\Home::attendance', ['filter' => 'role:Student']);
+$routes->get('student/book-reservation', 'Student_Controller\\Home::bookReservation', ['filter' => 'role:Student']);
+$routes->get('student/announcements', 'Student_Controller\\Home::announcements', ['filter' => 'role:Student']);
+$routes->post('auth/authenticate', 'Auth::authenticate');
+$routes->get('auth/test-admin', 'Auth::testAdminAccess');
+$routes->get('auth/logout', 'Auth::logout', ['filter' => 'auth']);
+$routes->get('auth/forgot-password', 'Auth::forgotPassword');
+$routes->get('auth/register', 'Auth::register');
+
+$routes->get('admin', 'Admin_Controller\\Home::index', ['filter' => 'role:Administrator']);
+$routes->get('/', 'Admin_Controller\\Home::index', ['filter' => 'role:Administrator']);
+$routes->get('admin/enrollment', 'Admin_Controller\\Enrollment::index', ['filter' => 'role:Administrator']);
+$routes->get('admin/enrollment/ready/(:num)', 'Admin_Controller\\Enrollment::ready/$1', ['filter' => 'role:Administrator']);
+$routes->get('admin/enrollment/photo/(:segment)', 'Admin_Controller\\Enrollment::photo/$1', ['filter' => 'role:Administrator']);
+$routes->get('admin/enrollment/history', 'Admin_Controller\\Enrollment::history', ['filter' => 'role:Administrator']);
+$routes->post('admin/enrollment/store', 'Admin_Controller\\Enrollment::store', ['filter' => 'role:Administrator']);
+$routes->get('admin/student-management', 'Admin_Controller\\StudentManagement::index', ['filter' => 'role:Administrator']);
+$routes->get('admin/student-management/graduates', 'Admin_Controller\\StudentManagement::graduates', ['filter' => 'role:Administrator']);
+$routes->get('admin/student-management/view/(:num)', 'Admin_Controller\\StudentManagement::profile/$1', ['filter' => 'role:Administrator']);
+$routes->post('admin/student-management/store', 'Admin_Controller\\StudentManagement::store', ['filter' => 'role:Administrator']);
+$routes->post('admin/student-management/update/(:num)', 'Admin_Controller\\StudentManagement::update/$1', ['filter' => 'role:Administrator']);
+$routes->post('admin/student-management/delete/(:num)', 'Admin_Controller\\StudentManagement::delete/$1', ['filter' => 'role:Administrator']);
+$routes->post('admin/student-management/promote/(:num)', 'Admin_Controller\\StudentManagement::promote/$1', ['filter' => 'role:Administrator']);
+$routes->post('admin/student-management/graduate/(:num)', 'Admin_Controller\\StudentManagement::graduate/$1', ['filter' => 'role:Administrator']);
+$routes->get('admin/student-management/print/(:num)', 'Admin_Controller\\StudentManagement::print/$1', ['filter' => 'role:Administrator']);
+$routes->get('admin/academic-management', 'Admin_Controller\\AcademicManagement::index', ['filter' => 'role:Administrator']);
+$routes->get('admin/academic-management/rooms', 'Admin_Controller\\Rooms::index', ['filter' => 'role:Administrator']);
+$routes->post('admin/academic-management/rooms/store', 'Admin_Controller\\Rooms::store', ['filter' => 'role:Administrator']);
+$routes->post('admin/academic-management/rooms/update/(:num)', 'Admin_Controller\\Rooms::update/$1', ['filter' => 'role:Administrator']);
+$routes->post('admin/academic-management/rooms/delete/(:num)', 'Admin_Controller\\Rooms::delete/$1', ['filter' => 'role:Administrator']);
+$routes->post('admin/academic-management/grade-levels/store', 'Admin_Controller\\AcademicManagement::storeGradeLevel', ['filter' => 'role:Administrator']);
+$routes->post('admin/academic-management/grade-levels/update/(:num)', 'Admin_Controller\\AcademicManagement::updateGradeLevel/$1', ['filter' => 'role:Administrator']);
+$routes->post('admin/academic-management/grade-levels/delete/(:num)', 'Admin_Controller\\AcademicManagement::deleteGradeLevel/$1', ['filter' => 'role:Administrator']);
+$routes->post('admin/academic-management/sections/store', 'Admin_Controller\\AcademicManagement::storeSection', ['filter' => 'role:Administrator']);
+$routes->post('admin/academic-management/sections/update/(:num)', 'Admin_Controller\\AcademicManagement::updateSection/$1', ['filter' => 'role:Administrator']);
+$routes->post('admin/academic-management/sections/delete/(:num)', 'Admin_Controller\\AcademicManagement::deleteSection/$1', ['filter' => 'role:Administrator']);
+$routes->post('admin/academic-management/subjects/store', 'Admin_Controller\\AcademicManagement::storeSubject', ['filter' => 'role:Administrator']);
+$routes->post('admin/academic-management/subjects/update/(:num)', 'Admin_Controller\\AcademicManagement::updateSubject/$1', ['filter' => 'role:Administrator']);
+$routes->post('admin/academic-management/subjects/delete/(:num)', 'Admin_Controller\\AcademicManagement::deleteSubject/$1', ['filter' => 'role:Administrator']);
+$routes->post('admin/academic-management/schedules/store', 'Admin_Controller\\AcademicManagement::storeSchedule', ['filter' => 'role:Administrator']);
+$routes->post('admin/academic-management/schedules/update/(:num)', 'Admin_Controller\\AcademicManagement::updateSchedule/$1', ['filter' => 'role:Administrator']);
+$routes->post('admin/academic-management/schedules/delete/(:num)', 'Admin_Controller\\AcademicManagement::deleteSchedule/$1', ['filter' => 'role:Administrator']);
+$routes->get('admin/teacher-management', 'Admin_Controller\\TeacherManagement::index', ['filter' => 'role:Administrator']);
+$routes->post('admin/teacher-management/store', 'Admin_Controller\\TeacherManagement::store', ['filter' => 'role:Administrator']);
+$routes->post('admin/teacher-management/update/(:num)', 'Admin_Controller\\TeacherManagement::update/$1', ['filter' => 'role:Administrator']);
+$routes->post('admin/teacher-management/delete/(:num)', 'Admin_Controller\\TeacherManagement::delete/$1', ['filter' => 'role:Administrator']);
+$routes->post('admin/teacher-management/destroy/(:num)', 'Admin_Controller\\TeacherManagement::destroy/$1', ['filter' => 'role:Administrator']);
+$routes->post('admin/teacher-management/submissions/lock/(:num)', 'Admin_Controller\\TeacherManagement::lockSubmission/$1', ['filter' => 'role:Administrator']);
+$routes->post('admin/teacher-management/submissions/unlock/(:num)', 'Admin_Controller\\TeacherManagement::unlockSubmission/$1', ['filter' => 'role:Administrator']);
+$routes->get('admin/view-student-grades', 'Admin_Controller\StudentGrades::index', ['filter' => 'role:Administrator']);
+$routes->get('admin/view-student-grades/review/(:num)', 'Admin_Controller\StudentGrades::review/$1', ['filter' => 'role:Administrator']);
+$routes->post('admin/view-student-grades/approve/(:num)', 'Admin_Controller\StudentGrades::approve/$1', ['filter' => 'role:Administrator']);
+$routes->post('admin/view-student-grades/reject/(:num)', 'Admin_Controller\StudentGrades::reject/$1', ['filter' => 'role:Administrator']);
+$routes->post('admin/view-student-grades/return/(:num)', 'Admin_Controller\StudentGrades::returnToTeacher/$1', ['filter' => 'role:Administrator']);
+$routes->get('admin/attendance-monitoring', 'Admin_Controller\AttendanceMonitoring::index', ['filter' => 'role:Administrator']);
+$routes->get('admin/attendance-monitoring/review/(:num)', 'Admin_Controller\AttendanceMonitoring::review/$1', ['filter' => 'role:Administrator']);
+$routes->post('admin/attendance-monitoring/approve/(:num)', 'Admin_Controller\AttendanceMonitoring::approve/$1', ['filter' => 'role:Administrator']);
+$routes->post('admin/attendance-monitoring/reject/(:num)', 'Admin_Controller\AttendanceMonitoring::reject/$1', ['filter' => 'role:Administrator']);
+$routes->post('admin/attendance-monitoring/return/(:num)', 'Admin_Controller\AttendanceMonitoring::returnToTeacher/$1', ['filter' => 'role:Administrator']);
+$routes->get('admin/book-reservation', 'Admin_Controller\\BookReservation::index', ['filter' => 'role:Administrator']);
+$routes->post('admin/book-reservation/books/store', 'Admin_Controller\\BookReservation::storeBook', ['filter' => 'role:Administrator']);
+$routes->post('admin/book-reservation/books/update/(:num)', 'Admin_Controller\\BookReservation::updateBook/$1', ['filter' => 'role:Administrator']);
+$routes->post('admin/book-reservation/books/archive/(:num)', 'Admin_Controller\\BookReservation::archiveBook/$1', ['filter' => 'role:Administrator']);
+$routes->post('admin/book-reservation/approve/(:num)', 'Admin_Controller\\BookReservation::approve/$1', ['filter' => 'role:Administrator']);
+$routes->post('admin/book-reservation/reject/(:num)', 'Admin_Controller\\BookReservation::reject/$1', ['filter' => 'role:Administrator']);
+$routes->post('admin/book-reservation/release/(:num)', 'Admin_Controller\\BookReservation::release/$1', ['filter' => 'role:Administrator']);
+$routes->get('admin/announcement', 'Admin_Controller\\Announcement::index', ['filter' => 'role:Administrator']);
+$routes->post('admin/announcement/store', 'Admin_Controller\\Announcement::store', ['filter' => 'role:Administrator']);
+$routes->post('admin/announcement/update/(:num)', 'Admin_Controller\\Announcement::update/$1', ['filter' => 'role:Administrator']);
+$routes->post('admin/announcement/delete/(:num)', 'Admin_Controller\\Announcement::delete/$1', ['filter' => 'role:Administrator']);
+$routes->get('admin/announcement/view-attachment', 'Admin_Controller\Announcement::viewAttachment', ['filter' => 'role:Administrator']);
+$routes->get('admin/notifications', 'Admin_Controller\Notifications::index', ['filter' => 'role:Administrator']);
+$routes->get('admin/payments-billing', 'Admin_Controller\\PaymentsBilling::index', ['filter' => 'role:Administrator']);
+$routes->post('admin/payments-billing/store-billing', 'Admin_Controller\\PaymentsBilling::storeBilling', ['filter' => 'role:Administrator']);
+$routes->post('admin/payments-billing/record-payment', 'Admin_Controller\\PaymentsBilling::recordPayment', ['filter' => 'role:Administrator']);
+$routes->get('admin/system-management', 'Admin_Controller\\SystemManagement::index', ['filter' => 'role:Administrator']);
+$routes->post('admin/system-management/users/store', 'Admin_Controller\\SystemManagement::storeUser', ['filter' => 'role:Administrator']);
+

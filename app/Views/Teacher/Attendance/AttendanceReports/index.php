@@ -1,0 +1,1 @@
+<div class="container"><div class="page-inner"><div class="card"><div class="card-body"><h4 class="fw-bold mb-2">Attendance Reports</h4><p class="text-muted mb-0">Reports view will be available here.</p></div></div></div></div>

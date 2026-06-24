@@ -1,0 +1,13 @@
+ERROR - 2026-04-24 02:17:38 --> Unknown column 'grade_level_id' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('INSERT INTO `students_tbl` (`user_id`, `student_no`, `first_name`, `mid_name`, `last_name`, `grade_level_id`, `section_id`, `status`) VALUES (NULL, NULL, \'Smoke\', \'Test\', \'Student20260424021738977\', 1, 1, \'Active\')', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('INSERT INTO `students_tbl` (`user_id`, `student_no`, `first_name`, `mid_name`, `last_name`, `grade_level_id`, `section_id`, `status`) VALUES (NULL, NULL, \'Smoke\', \'Test\', \'Student20260424021738977\', 1, 1, \'Active\')')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO `students_tbl` (`user_id`, `student_no`, `first_name`, `mid_name`, `last_name`, `grade_level_id`, `section_id`, `status`) VALUES (NULL, NULL, \'Smoke\', \'Test\', \'Student20260424021738977\', 1, 1, \'Active\')')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(2345): CodeIgniter\Database\BaseConnection->query('INSERT INTO `students_tbl` (`user_id`, `student_no`, `first_name`, `mid_name`, `last_name`, `grade_level_id`, `section_id`, `status`) VALUES (:user_id:, :student_no:, :first_name:, :mid_name:, :last_name:, :grade_level_id:, :section_id:, :status:)', [...], false)
+ 5 APPPATH\Models\Admin_Models\Enrollemt_Models.php(69): CodeIgniter\Database\BaseBuilder->insert([...])
+ 6 APPPATH\Commands\EnrollmentSmokeTest.php(129): App\Models\Admin_Models\Enrollemt_Models->createEnrollmentRecord([...], [...], [...], [...], [...])
+ 7 SYSTEMPATH\CLI\Commands.php(74): App\Commands\EnrollmentSmokeTest->run([])
+ 8 SYSTEMPATH\CLI\Console.php(47): CodeIgniter\CLI\Commands->run('enrollment:smoke', [])
+ 9 SYSTEMPATH\Boot.php(442): CodeIgniter\CLI\Console->run()
+10 SYSTEMPATH\Boot.php(166): CodeIgniter\Boot::runCommand(Object(CodeIgniter\CLI\Console))
+11 ROOTPATH\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))

@@ -1,0 +1,219 @@
+ERROR - 2026-06-17 11:01:44 --> Unknown column 'sch.room' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `sch`.`schedule_id`, `sch`.`day_pattern`, `sch`.`start_time`, `sch`.`end_time`, `sch`.`room`, `sub`.`subject_name`, `sec`.`section_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `subjects_tbl` `sub` ON `sub`.`subject_id` = `sch`.`subject_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `sch`.`section_id`
+WHERE `sch`.`teacher_id` = 2
+AND  `sch`.`day_pattern` LIKE \'%W%\' ESCAPE \'!\'
+ORDER BY `sch`.`start_time` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `sch`.`schedule_id`, `sch`.`day_pattern`, `sch`.`start_time`, `sch`.`end_time`, `sch`.`room`, `sub`.`subject_name`, `sec`.`section_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `subjects_tbl` `sub` ON `sub`.`subject_id` = `sch`.`subject_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `sch`.`section_id`
+WHERE `sch`.`teacher_id` = 2
+AND  `sch`.`day_pattern` LIKE \'%W%\' ESCAPE \'!\'
+ORDER BY `sch`.`start_time` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `sch`.`schedule_id`, `sch`.`day_pattern`, `sch`.`start_time`, `sch`.`end_time`, `sch`.`room`, `sub`.`subject_name`, `sec`.`section_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `subjects_tbl` `sub` ON `sub`.`subject_id` = `sch`.`subject_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `sch`.`section_id`
+WHERE `sch`.`teacher_id` = 2
+AND  `sch`.`day_pattern` LIKE \'%W%\' ESCAPE \'!\'
+ORDER BY `sch`.`start_time` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `sch`.`schedule_id`, `sch`.`day_pattern`, `sch`.`start_time`, `sch`.`end_time`, `sch`.`room`, `sub`.`subject_name`, `sec`.`section_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `subjects_tbl` `sub` ON `sub`.`subject_id` = `sch`.`subject_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `sch`.`section_id`
+WHERE `sch`.`teacher_id` = :sch.teacher_id:
+AND  `sch`.`day_pattern` LIKE :sch.day_pattern: ESCAPE \'!\'
+ORDER BY `sch`.`start_time` ASC', [...], false)
+ 5 APPPATH\Models\Teacher_Models\DashboardModel.php(294): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Teacher_Controller\Home.php(29): App\Models\Teacher_Models\DashboardModel->getTodaySchedule(2)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Teacher_Controller\Home->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Teacher_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-06-17 11:01:44 --> Unknown column 'sch.room' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT sch.schedule_id, sch.subject_id, sch.grade_level_id, sch.section_id, sch.day_pattern, sch.start_time, sch.end_time, sch.room, sub.subject_name, g.grade_name, sec.section_name, COUNT(DISTINCT s.student_id) AS student_count
+FROM `schedule_tbl` `sch`
+LEFT JOIN `subjects_tbl` `sub` ON `sub`.`subject_id` = `sch`.`subject_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `sch`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `sch`.`section_id`
+LEFT JOIN `students_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `sch`.`teacher_id` = 2
+GROUP BY `sch`.`schedule_id`, `sch`.`subject_id`, `sch`.`grade_level_id`, `sch`.`section_id`, `sch`.`day_pattern`, `sch`.`start_time`, `sch`.`end_time`, `sch`.`room`, `sub`.`subject_name`, `g`.`grade_name`, `sec`.`section_name`
+ORDER BY `g`.`grade_name` ASC, `sec`.`section_name` ASC, `sch`.`start_time` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT sch.schedule_id, sch.subject_id, sch.grade_level_id, sch.section_id, sch.day_pattern, sch.start_time, sch.end_time, sch.room, sub.subject_name, g.grade_name, sec.section_name, COUNT(DISTINCT s.student_id) AS student_count
+FROM `schedule_tbl` `sch`
+LEFT JOIN `subjects_tbl` `sub` ON `sub`.`subject_id` = `sch`.`subject_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `sch`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `sch`.`section_id`
+LEFT JOIN `students_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `sch`.`teacher_id` = 2
+GROUP BY `sch`.`schedule_id`, `sch`.`subject_id`, `sch`.`grade_level_id`, `sch`.`section_id`, `sch`.`day_pattern`, `sch`.`start_time`, `sch`.`end_time`, `sch`.`room`, `sub`.`subject_name`, `g`.`grade_name`, `sec`.`section_name`
+ORDER BY `g`.`grade_name` ASC, `sec`.`section_name` ASC, `sch`.`start_time` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT sch.schedule_id, sch.subject_id, sch.grade_level_id, sch.section_id, sch.day_pattern, sch.start_time, sch.end_time, sch.room, sub.subject_name, g.grade_name, sec.section_name, COUNT(DISTINCT s.student_id) AS student_count
+FROM `schedule_tbl` `sch`
+LEFT JOIN `subjects_tbl` `sub` ON `sub`.`subject_id` = `sch`.`subject_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `sch`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `sch`.`section_id`
+LEFT JOIN `students_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `sch`.`teacher_id` = 2
+GROUP BY `sch`.`schedule_id`, `sch`.`subject_id`, `sch`.`grade_level_id`, `sch`.`section_id`, `sch`.`day_pattern`, `sch`.`start_time`, `sch`.`end_time`, `sch`.`room`, `sub`.`subject_name`, `g`.`grade_name`, `sec`.`section_name`
+ORDER BY `g`.`grade_name` ASC, `sec`.`section_name` ASC, `sch`.`start_time` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT sch.schedule_id, sch.subject_id, sch.grade_level_id, sch.section_id, sch.day_pattern, sch.start_time, sch.end_time, sch.room, sub.subject_name, g.grade_name, sec.section_name, COUNT(DISTINCT s.student_id) AS student_count
+FROM `schedule_tbl` `sch`
+LEFT JOIN `subjects_tbl` `sub` ON `sub`.`subject_id` = `sch`.`subject_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `sch`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `sch`.`section_id`
+LEFT JOIN `students_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `sch`.`teacher_id` = :sch.teacher_id:
+GROUP BY `sch`.`schedule_id`, `sch`.`subject_id`, `sch`.`grade_level_id`, `sch`.`section_id`, `sch`.`day_pattern`, `sch`.`start_time`, `sch`.`end_time`, `sch`.`room`, `sub`.`subject_name`, `g`.`grade_name`, `sec`.`section_name`
+ORDER BY `g`.`grade_name` ASC, `sec`.`section_name` ASC, `sch`.`start_time` ASC', [...], false)
+ 5 APPPATH\Models\Teacher_Models\DashboardModel.php(168): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Models\Teacher_Models\DashboardModel.php(303): App\Models\Teacher_Models\DashboardModel->getClassList(2)
+ 7 APPPATH\Controllers\Teacher_Controller\Home.php(30): App\Models\Teacher_Models\DashboardModel->getDashboardStats(2)
+ 8 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Teacher_Controller\Home->index()
+ 9 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Teacher_Controller\Home))
+10 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-06-17 11:01:44 --> Unknown column 'sch.room' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `sch`.`schedule_id`, `sch`.`day_pattern`, `sch`.`start_time`, `sch`.`end_time`, `sch`.`room`, `sub`.`subject_name`, `sec`.`section_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `subjects_tbl` `sub` ON `sub`.`subject_id` = `sch`.`subject_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `sch`.`section_id`
+WHERE `sch`.`teacher_id` = 2
+AND  `sch`.`day_pattern` LIKE \'%W%\' ESCAPE \'!\'
+ORDER BY `sch`.`start_time` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `sch`.`schedule_id`, `sch`.`day_pattern`, `sch`.`start_time`, `sch`.`end_time`, `sch`.`room`, `sub`.`subject_name`, `sec`.`section_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `subjects_tbl` `sub` ON `sub`.`subject_id` = `sch`.`subject_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `sch`.`section_id`
+WHERE `sch`.`teacher_id` = 2
+AND  `sch`.`day_pattern` LIKE \'%W%\' ESCAPE \'!\'
+ORDER BY `sch`.`start_time` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `sch`.`schedule_id`, `sch`.`day_pattern`, `sch`.`start_time`, `sch`.`end_time`, `sch`.`room`, `sub`.`subject_name`, `sec`.`section_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `subjects_tbl` `sub` ON `sub`.`subject_id` = `sch`.`subject_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `sch`.`section_id`
+WHERE `sch`.`teacher_id` = 2
+AND  `sch`.`day_pattern` LIKE \'%W%\' ESCAPE \'!\'
+ORDER BY `sch`.`start_time` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `sch`.`schedule_id`, `sch`.`day_pattern`, `sch`.`start_time`, `sch`.`end_time`, `sch`.`room`, `sub`.`subject_name`, `sec`.`section_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `subjects_tbl` `sub` ON `sub`.`subject_id` = `sch`.`subject_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `sch`.`section_id`
+WHERE `sch`.`teacher_id` = :sch.teacher_id:
+AND  `sch`.`day_pattern` LIKE :sch.day_pattern: ESCAPE \'!\'
+ORDER BY `sch`.`start_time` ASC', [...], false)
+ 5 APPPATH\Models\Teacher_Models\DashboardModel.php(294): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Models\Teacher_Models\DashboardModel.php(304): App\Models\Teacher_Models\DashboardModel->getTodaySchedule(2)
+ 7 APPPATH\Controllers\Teacher_Controller\Home.php(30): App\Models\Teacher_Models\DashboardModel->getDashboardStats(2)
+ 8 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Teacher_Controller\Home->index()
+ 9 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Teacher_Controller\Home))
+10 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-06-17 11:01:44 --> Unknown column 'sch.room' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT sch.schedule_id, sch.subject_id, sch.grade_level_id, sch.section_id, sch.day_pattern, sch.start_time, sch.end_time, sch.room, sub.subject_name, g.grade_name, sec.section_name, COUNT(DISTINCT s.student_id) AS student_count
+FROM `schedule_tbl` `sch`
+LEFT JOIN `subjects_tbl` `sub` ON `sub`.`subject_id` = `sch`.`subject_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `sch`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `sch`.`section_id`
+LEFT JOIN `students_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `sch`.`teacher_id` = 2
+GROUP BY `sch`.`schedule_id`, `sch`.`subject_id`, `sch`.`grade_level_id`, `sch`.`section_id`, `sch`.`day_pattern`, `sch`.`start_time`, `sch`.`end_time`, `sch`.`room`, `sub`.`subject_name`, `g`.`grade_name`, `sec`.`section_name`
+ORDER BY `g`.`grade_name` ASC, `sec`.`section_name` ASC, `sch`.`start_time` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT sch.schedule_id, sch.subject_id, sch.grade_level_id, sch.section_id, sch.day_pattern, sch.start_time, sch.end_time, sch.room, sub.subject_name, g.grade_name, sec.section_name, COUNT(DISTINCT s.student_id) AS student_count
+FROM `schedule_tbl` `sch`
+LEFT JOIN `subjects_tbl` `sub` ON `sub`.`subject_id` = `sch`.`subject_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `sch`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `sch`.`section_id`
+LEFT JOIN `students_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `sch`.`teacher_id` = 2
+GROUP BY `sch`.`schedule_id`, `sch`.`subject_id`, `sch`.`grade_level_id`, `sch`.`section_id`, `sch`.`day_pattern`, `sch`.`start_time`, `sch`.`end_time`, `sch`.`room`, `sub`.`subject_name`, `g`.`grade_name`, `sec`.`section_name`
+ORDER BY `g`.`grade_name` ASC, `sec`.`section_name` ASC, `sch`.`start_time` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT sch.schedule_id, sch.subject_id, sch.grade_level_id, sch.section_id, sch.day_pattern, sch.start_time, sch.end_time, sch.room, sub.subject_name, g.grade_name, sec.section_name, COUNT(DISTINCT s.student_id) AS student_count
+FROM `schedule_tbl` `sch`
+LEFT JOIN `subjects_tbl` `sub` ON `sub`.`subject_id` = `sch`.`subject_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `sch`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `sch`.`section_id`
+LEFT JOIN `students_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `sch`.`teacher_id` = 2
+GROUP BY `sch`.`schedule_id`, `sch`.`subject_id`, `sch`.`grade_level_id`, `sch`.`section_id`, `sch`.`day_pattern`, `sch`.`start_time`, `sch`.`end_time`, `sch`.`room`, `sub`.`subject_name`, `g`.`grade_name`, `sec`.`section_name`
+ORDER BY `g`.`grade_name` ASC, `sec`.`section_name` ASC, `sch`.`start_time` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT sch.schedule_id, sch.subject_id, sch.grade_level_id, sch.section_id, sch.day_pattern, sch.start_time, sch.end_time, sch.room, sub.subject_name, g.grade_name, sec.section_name, COUNT(DISTINCT s.student_id) AS student_count
+FROM `schedule_tbl` `sch`
+LEFT JOIN `subjects_tbl` `sub` ON `sub`.`subject_id` = `sch`.`subject_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `sch`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `sch`.`section_id`
+LEFT JOIN `students_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `sch`.`teacher_id` = :sch.teacher_id:
+GROUP BY `sch`.`schedule_id`, `sch`.`subject_id`, `sch`.`grade_level_id`, `sch`.`section_id`, `sch`.`day_pattern`, `sch`.`start_time`, `sch`.`end_time`, `sch`.`room`, `sub`.`subject_name`, `g`.`grade_name`, `sec`.`section_name`
+ORDER BY `g`.`grade_name` ASC, `sec`.`section_name` ASC, `sch`.`start_time` ASC', [...], false)
+ 5 APPPATH\Models\Teacher_Models\DashboardModel.php(168): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Models\Teacher_Models\DashboardModel.php(761): App\Models\Teacher_Models\DashboardModel->getClassList(2)
+ 7 APPPATH\Models\Teacher_Models\DashboardModel.php(311): App\Models\Teacher_Models\DashboardModel->getNotifications(2)
+ 8 APPPATH\Controllers\Teacher_Controller\Home.php(30): App\Models\Teacher_Models\DashboardModel->getDashboardStats(2)
+ 9 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Teacher_Controller\Home->index()
+10 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Teacher_Controller\Home))
+11 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+12 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+13 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+14 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-06-17 11:01:44 --> Unknown column 'sch.room' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT sch.schedule_id, sch.subject_id, sch.grade_level_id, sch.section_id, sch.day_pattern, sch.start_time, sch.end_time, sch.room, sub.subject_name, g.grade_name, sec.section_name, COUNT(DISTINCT s.student_id) AS student_count
+FROM `schedule_tbl` `sch`
+LEFT JOIN `subjects_tbl` `sub` ON `sub`.`subject_id` = `sch`.`subject_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `sch`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `sch`.`section_id`
+LEFT JOIN `students_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `sch`.`teacher_id` = 2
+GROUP BY `sch`.`schedule_id`, `sch`.`subject_id`, `sch`.`grade_level_id`, `sch`.`section_id`, `sch`.`day_pattern`, `sch`.`start_time`, `sch`.`end_time`, `sch`.`room`, `sub`.`subject_name`, `g`.`grade_name`, `sec`.`section_name`
+ORDER BY `g`.`grade_name` ASC, `sec`.`section_name` ASC, `sch`.`start_time` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT sch.schedule_id, sch.subject_id, sch.grade_level_id, sch.section_id, sch.day_pattern, sch.start_time, sch.end_time, sch.room, sub.subject_name, g.grade_name, sec.section_name, COUNT(DISTINCT s.student_id) AS student_count
+FROM `schedule_tbl` `sch`
+LEFT JOIN `subjects_tbl` `sub` ON `sub`.`subject_id` = `sch`.`subject_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `sch`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `sch`.`section_id`
+LEFT JOIN `students_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `sch`.`teacher_id` = 2
+GROUP BY `sch`.`schedule_id`, `sch`.`subject_id`, `sch`.`grade_level_id`, `sch`.`section_id`, `sch`.`day_pattern`, `sch`.`start_time`, `sch`.`end_time`, `sch`.`room`, `sub`.`subject_name`, `g`.`grade_name`, `sec`.`section_name`
+ORDER BY `g`.`grade_name` ASC, `sec`.`section_name` ASC, `sch`.`start_time` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT sch.schedule_id, sch.subject_id, sch.grade_level_id, sch.section_id, sch.day_pattern, sch.start_time, sch.end_time, sch.room, sub.subject_name, g.grade_name, sec.section_name, COUNT(DISTINCT s.student_id) AS student_count
+FROM `schedule_tbl` `sch`
+LEFT JOIN `subjects_tbl` `sub` ON `sub`.`subject_id` = `sch`.`subject_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `sch`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `sch`.`section_id`
+LEFT JOIN `students_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `sch`.`teacher_id` = 2
+GROUP BY `sch`.`schedule_id`, `sch`.`subject_id`, `sch`.`grade_level_id`, `sch`.`section_id`, `sch`.`day_pattern`, `sch`.`start_time`, `sch`.`end_time`, `sch`.`room`, `sub`.`subject_name`, `g`.`grade_name`, `sec`.`section_name`
+ORDER BY `g`.`grade_name` ASC, `sec`.`section_name` ASC, `sch`.`start_time` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT sch.schedule_id, sch.subject_id, sch.grade_level_id, sch.section_id, sch.day_pattern, sch.start_time, sch.end_time, sch.room, sub.subject_name, g.grade_name, sec.section_name, COUNT(DISTINCT s.student_id) AS student_count
+FROM `schedule_tbl` `sch`
+LEFT JOIN `subjects_tbl` `sub` ON `sub`.`subject_id` = `sch`.`subject_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `sch`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `sch`.`section_id`
+LEFT JOIN `students_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `sch`.`teacher_id` = :sch.teacher_id:
+GROUP BY `sch`.`schedule_id`, `sch`.`subject_id`, `sch`.`grade_level_id`, `sch`.`section_id`, `sch`.`day_pattern`, `sch`.`start_time`, `sch`.`end_time`, `sch`.`room`, `sub`.`subject_name`, `g`.`grade_name`, `sec`.`section_name`
+ORDER BY `g`.`grade_name` ASC, `sec`.`section_name` ASC, `sch`.`start_time` ASC', [...], false)
+ 5 APPPATH\Models\Teacher_Models\DashboardModel.php(168): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Models\Teacher_Models\DashboardModel.php(761): App\Models\Teacher_Models\DashboardModel->getClassList(2)
+ 7 APPPATH\Controllers\Teacher_Controller\Home.php(31): App\Models\Teacher_Models\DashboardModel->getNotifications(2)
+ 8 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Teacher_Controller\Home->index()
+ 9 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Teacher_Controller\Home))
+10 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))

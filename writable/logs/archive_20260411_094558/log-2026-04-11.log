@@ -1,0 +1,245 @@
+ERROR - 2026-04-11 00:25:55 --> Unknown column 'section_id' in 'where clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = :section_id:
+AND `attendance_date` >= :attendance_date:
+AND `attendance_date` <= :attendance_date.1:
+GROUP BY `attendance_date`, `status`', [...], false)
+ 5 APPPATH\Models\Teacher_Models\DashboardModel.php(356): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Models\Teacher_Models\AttendanceModel.php(36): App\Models\Teacher_Models\DashboardModel->getAttendanceCalendarBySection(1, '2026-04')
+ 7 APPPATH\Controllers\Teacher_Controller\Attendance.php(29): App\Models\Teacher_Models\AttendanceModel->getPageData(2, [...])
+ 8 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Teacher_Controller\Attendance->index()
+ 9 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Teacher_Controller\Attendance))
+10 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-04-11 00:50:54 --> Unknown column 'section_id' in 'where clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = :section_id:
+AND `attendance_date` >= :attendance_date:
+AND `attendance_date` <= :attendance_date.1:
+GROUP BY `attendance_date`, `status`', [...], false)
+ 5 APPPATH\Models\Teacher_Models\DashboardModel.php(356): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Models\Teacher_Models\AttendanceModel.php(36): App\Models\Teacher_Models\DashboardModel->getAttendanceCalendarBySection(1, '2026-04')
+ 7 APPPATH\Controllers\Teacher_Controller\Attendance.php(29): App\Models\Teacher_Models\AttendanceModel->getPageData(2, [...])
+ 8 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Teacher_Controller\Attendance->index()
+ 9 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Teacher_Controller\Attendance))
+10 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-04-11 00:57:49 --> Unknown column 'section_id' in 'where clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = :section_id:
+AND `attendance_date` >= :attendance_date:
+AND `attendance_date` <= :attendance_date.1:
+GROUP BY `attendance_date`, `status`', [...], false)
+ 5 APPPATH\Models\Teacher_Models\DashboardModel.php(356): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Models\Teacher_Models\AttendanceModel.php(36): App\Models\Teacher_Models\DashboardModel->getAttendanceCalendarBySection(1, '2026-04')
+ 7 APPPATH\Controllers\Teacher_Controller\Attendance.php(29): App\Models\Teacher_Models\AttendanceModel->getPageData(2, [...])
+ 8 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Teacher_Controller\Attendance->index()
+ 9 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Teacher_Controller\Attendance))
+10 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-04-11 00:57:51 --> Unknown column 'section_id' in 'where clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = :section_id:
+AND `attendance_date` >= :attendance_date:
+AND `attendance_date` <= :attendance_date.1:
+GROUP BY `attendance_date`, `status`', [...], false)
+ 5 APPPATH\Models\Teacher_Models\DashboardModel.php(356): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Models\Teacher_Models\AttendanceModel.php(36): App\Models\Teacher_Models\DashboardModel->getAttendanceCalendarBySection(1, '2026-04')
+ 7 APPPATH\Controllers\Teacher_Controller\Attendance.php(29): App\Models\Teacher_Models\AttendanceModel->getPageData(2, [...])
+ 8 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Teacher_Controller\Attendance->index()
+ 9 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Teacher_Controller\Attendance))
+10 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-04-11 00:57:52 --> Unknown column 'section_id' in 'where clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = :section_id:
+AND `attendance_date` >= :attendance_date:
+AND `attendance_date` <= :attendance_date.1:
+GROUP BY `attendance_date`, `status`', [...], false)
+ 5 APPPATH\Models\Teacher_Models\DashboardModel.php(356): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Models\Teacher_Models\AttendanceModel.php(36): App\Models\Teacher_Models\DashboardModel->getAttendanceCalendarBySection(1, '2026-04')
+ 7 APPPATH\Controllers\Teacher_Controller\Attendance.php(29): App\Models\Teacher_Models\AttendanceModel->getPageData(2, [...])
+ 8 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Teacher_Controller\Attendance->index()
+ 9 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Teacher_Controller\Attendance))
+10 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-04-11 01:43:41 --> Unknown column 'section_id' in 'where clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = :section_id:
+AND `attendance_date` >= :attendance_date:
+AND `attendance_date` <= :attendance_date.1:
+GROUP BY `attendance_date`, `status`', [...], false)
+ 5 APPPATH\Models\Teacher_Models\DashboardModel.php(356): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Models\Teacher_Models\AttendanceModel.php(36): App\Models\Teacher_Models\DashboardModel->getAttendanceCalendarBySection(1, '2026-04')
+ 7 APPPATH\Controllers\Teacher_Controller\Attendance.php(29): App\Models\Teacher_Models\AttendanceModel->getPageData(2, [...])
+ 8 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Teacher_Controller\Attendance->index()
+ 9 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Teacher_Controller\Attendance))
+10 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-04-11 01:43:52 --> Unknown column 'section_id' in 'where clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-04-01\'
+AND `attendance_date` <= \'2026-04-30\'
+GROUP BY `attendance_date`, `status`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = :section_id:
+AND `attendance_date` >= :attendance_date:
+AND `attendance_date` <= :attendance_date.1:
+GROUP BY `attendance_date`, `status`', [...], false)
+ 5 APPPATH\Models\Teacher_Models\DashboardModel.php(356): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Models\Teacher_Models\AttendanceModel.php(36): App\Models\Teacher_Models\DashboardModel->getAttendanceCalendarBySection(1, '2026-04')
+ 7 APPPATH\Controllers\Teacher_Controller\Attendance.php(29): App\Models\Teacher_Models\AttendanceModel->getPageData(2, [...])
+ 8 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Teacher_Controller\Attendance->index()
+ 9 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Teacher_Controller\Attendance))
+10 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))

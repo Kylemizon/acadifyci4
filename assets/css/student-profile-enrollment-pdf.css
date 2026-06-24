@@ -1,0 +1,41 @@
+.logo-box {
+  margin-left: 160px !important;
+}
+
+.header-photo {
+  margin-right: 25px !important;
+}
+
+.form-header {
+  grid-template-columns: 126px 1fr 1.8in !important;
+  grid-template-areas: "logo main photo" !important;
+  gap: 16px !important;
+  align-items: center !important;
+  justify-items: center !important;
+}
+
+.line-row {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 14px !important;
+  margin-bottom: 6px !important;
+}
+
+.signature-row,
+.signature-line {
+  page-break-inside: avoid !important;
+  break-inside: avoid !important;
+}
+
+.signature-row {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 16px !important;
+  margin-top: 4px !important;
+}
+
+.signature-line {
+  margin-top: 10px !important;
+  padding-top: 3px !important;
+  font-size: 10px !important;
+}

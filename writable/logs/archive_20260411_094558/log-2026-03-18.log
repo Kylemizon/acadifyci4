@@ -1,0 +1,117 @@
+CRITICAL - 2026-03-18 15:43:23 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "Admin/Enrollment/ready.php"
+[Method: GET, Route: admin/enrollment/ready/5]
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(226): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('Admin/Enrollment/ready.php')
+ 2 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Admin/Enrollment/ready', [], true)
+ 3 APPPATH\Controllers\Admin_Controller\Enrollment.php(75): view('Admin/Enrollment/ready', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\Enrollment->ready(5)
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\Enrollment))
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-03-18 15:43:26 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "Admin/Enrollment/ready.php"
+[Method: GET, Route: admin/enrollment/ready/5]
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(226): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('Admin/Enrollment/ready.php')
+ 2 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Admin/Enrollment/ready', [], true)
+ 3 APPPATH\Controllers\Admin_Controller\Enrollment.php(75): view('Admin/Enrollment/ready', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\Enrollment->ready(5)
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\Enrollment))
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-03-18 15:43:27 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "Admin/Enrollment/ready.php"
+[Method: GET, Route: admin/enrollment/ready/5]
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(226): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('Admin/Enrollment/ready.php')
+ 2 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Admin/Enrollment/ready', [], true)
+ 3 APPPATH\Controllers\Admin_Controller\Enrollment.php(75): view('Admin/Enrollment/ready', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\Enrollment->ready(5)
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\Enrollment))
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-03-18 15:43:27 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "Admin/Enrollment/ready.php"
+[Method: GET, Route: admin/enrollment/ready/5]
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(226): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('Admin/Enrollment/ready.php')
+ 2 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Admin/Enrollment/ready', [], true)
+ 3 APPPATH\Controllers\Admin_Controller\Enrollment.php(75): view('Admin/Enrollment/ready', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\Enrollment->ready(5)
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\Enrollment))
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-03-18 15:48:15 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "Admin/Enrollment/ready.php"
+[Method: GET, Route: admin/enrollment/ready/6]
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(226): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('Admin/Enrollment/ready.php')
+ 2 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Admin/Enrollment/ready', [], true)
+ 3 APPPATH\Controllers\Admin_Controller\Enrollment.php(75): view('Admin/Enrollment/ready', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\Enrollment->ready(6)
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\Enrollment))
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-03-18 23:20:53 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "Admin/Enrollment/ready.php"
+[Method: GET, Route: admin/enrollment/ready/6]
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(226): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('Admin/Enrollment/ready.php')
+ 2 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Admin/Enrollment/ready', [], true)
+ 3 APPPATH\Controllers\Admin_Controller\Enrollment.php(75): view('Admin/Enrollment/ready', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\Enrollment->ready(6)
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\Enrollment))
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-03-18 23:26:20 --> Error: Call to undefined function App\Controllers\Admin_Controller\mime_content_type()
+[Method: GET, Route: admin/enrollment/photo/1773848895_d6dbd990f0f7193b595a.jpg]
+in APPPATH\Controllers\Admin_Controller\Enrollment.php on line 101.
+ 1 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\Enrollment->photo('1773848895_d6dbd990f0f7193b595a.jpg')
+ 2 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\Enrollment))
+ 3 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 6 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-03-18 23:26:24 --> Error: Call to undefined function App\Controllers\Admin_Controller\mime_content_type()
+[Method: GET, Route: admin/enrollment/photo/1773848895_d6dbd990f0f7193b595a.jpg]
+in APPPATH\Controllers\Admin_Controller\Enrollment.php on line 101.
+ 1 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\Enrollment->photo('1773848895_d6dbd990f0f7193b595a.jpg')
+ 2 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\Enrollment))
+ 3 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 6 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-03-18 23:26:37 --> Error: Call to undefined function App\Controllers\Admin_Controller\mime_content_type()
+[Method: GET, Route: admin/enrollment/photo/1773848895_d6dbd990f0f7193b595a.jpg]
+in APPPATH\Controllers\Admin_Controller\Enrollment.php on line 101.
+ 1 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\Enrollment->photo('1773848895_d6dbd990f0f7193b595a.jpg')
+ 2 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\Enrollment))
+ 3 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 6 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-03-18 23:30:58 --> Error: Call to undefined function App\Controllers\Admin_Controller\mime_content_type()
+[Method: GET, Route: admin/enrollment/photo/1773848895_d6dbd990f0f7193b595a.jpg]
+in APPPATH\Controllers\Admin_Controller\Enrollment.php on line 101.
+ 1 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\Enrollment->photo('1773848895_d6dbd990f0f7193b595a.jpg')
+ 2 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\Enrollment))
+ 3 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 6 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-03-18 23:30:59 --> Error: Call to undefined function App\Controllers\Admin_Controller\mime_content_type()
+[Method: GET, Route: admin/enrollment/photo/1773848895_d6dbd990f0f7193b595a.jpg]
+in APPPATH\Controllers\Admin_Controller\Enrollment.php on line 101.
+ 1 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\Enrollment->photo('1773848895_d6dbd990f0f7193b595a.jpg')
+ 2 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\Enrollment))
+ 3 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 6 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
