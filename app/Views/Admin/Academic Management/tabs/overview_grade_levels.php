@@ -62,6 +62,7 @@ if ($activeGradeTab === 0 && !empty($gradeLevelsWithContent)) {
             <table class="table table-hover align-middle mb-0 table-sm">
               <thead>
                 <tr>
+                  <th style="width:40px">#</th>
                   <th>Code</th>
                   <th>Subject Name</th>
                   <th>Type</th>
@@ -69,7 +70,7 @@ if ($activeGradeTab === 0 && !empty($gradeLevelsWithContent)) {
                 </tr>
               </thead>
               <tbody>
-                <?php foreach ($subjects as $subject): ?>
+                <?php foreach ($subjects as $subIdx => $subject): ?>
                   <?php
                     $subjectId = (int) ($subject['subject_id'] ?? 0);
                     $subjectName = (string) ($subject['subject_name'] ?? '');
@@ -77,6 +78,7 @@ if ($activeGradeTab === 0 && !empty($gradeLevelsWithContent)) {
                     $type = (string) ($subject['subject_type'] ?? 'Core');
                   ?>
                   <tr>
+                    <td><?= $subIdx + 1 ?></td>
                     <td><span class="badge bg-primary-subtle text-primary-emphasis"><?= esc($subjectCode !== '' ? $subjectCode : ('SUBJ' . str_pad((string) $subjectId, 3, '0', STR_PAD_LEFT))) ?></span></td>
                     <td><?= esc($subjectName) ?></td>
                     <td>
@@ -95,7 +97,7 @@ if ($activeGradeTab === 0 && !empty($gradeLevelsWithContent)) {
                 <?php endforeach; ?>
                 <?php if (empty($subjects)): ?>
                   <tr>
-                    <td colspan="4" class="text-center text-muted py-3" style="font-size: 0.9rem;">No subjects found for this grade level.</td>
+                    <td colspan="5" class="text-center text-muted py-3" style="font-size: 0.9rem;">No subjects found for this grade level.</td>
                   </tr>
                 <?php endif; ?>
               </tbody>
@@ -118,24 +120,29 @@ if ($activeGradeTab === 0 && !empty($gradeLevelsWithContent)) {
             <table class="table table-hover align-middle mb-0 table-sm">
               <thead>
                 <tr>
+                  <th style="width: 40px;">#</th>
                   <th>Section Name</th>
-                  <th>Adviser</th>
-                  <th>Capacity</th>
+                  <th>Room</th>
                   <th class="text-end">Actions</th>
                 </tr>
               </thead>
               <tbody>
-                <?php foreach ($sections as $section): ?>
+                <?php foreach ($sections as $index => $section): ?>
                   <?php
                     $sectionId = (int) ($section['section_id'] ?? 0);
                     $sectionName = (string) ($section['section_name'] ?? '');
-                    $adviser = (string) ($section['adviser'] ?? '-');
-                    $capacity = (int) ($section['capacity'] ?? 0);
+                    $roomName = (string) ($section['room_name'] ?? '');
                   ?>
                   <tr>
+                    <td><?= $index + 1 ?></td>
                     <td><?= esc($sectionName) ?></td>
-                    <td><?= esc($adviser !== '' ? $adviser : '-') ?></td>
-                    <td><?= $capacity > 0 ? $capacity : '-' ?></td>
+                    <td>
+                      <?php if ($roomName !== ''): ?>
+                        <span class="badge bg-secondary-subtle text-secondary-emphasis"><?= esc($roomName) ?></span>
+                      <?php else: ?>
+                        <span class="text-muted" style="font-size:0.8rem;">—</span>
+                      <?php endif; ?>
+                    </td>
                     <td class="text-end">
                       <button class="btn btn-xs btn-outline-primary" data-bs-toggle="modal" data-bs-target="#sectionEditModal<?= $sectionId ?>" style="font-size: 0.75rem; padding: 0.25rem 0.5rem;">Edit</button>
                       <form action="<?= base_url('admin/academic-management/sections/delete/' . $sectionId) ?>" method="post" class="d-inline">
@@ -161,4 +168,4 @@ if ($activeGradeTab === 0 && !empty($gradeLevelsWithContent)) {
 
 <!-- Include modals for subjects and sections -->
 <?= view('Admin/Academic Management/tabs/_subject_modals', ['gradeLevels' => $gradeLevelsWithContent]) ?>
-<?= view('Admin/Academic Management/tabs/_section_modals', ['gradeLevels' => $gradeLevelsWithContent, 'teachers' => $teachers]) ?>
+<?= view('Admin/Academic Management/tabs/_section_modals', ['gradeLevels' => $gradeLevelsWithContent, 'teachers' => $teachers, 'rooms' => $rooms ?? []]) ?>

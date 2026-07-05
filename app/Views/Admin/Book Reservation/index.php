@@ -12,14 +12,15 @@ $supportsBookArchive = $supportsBookArchive ?? false;
 
 <div class="container">
   <div class="page-inner">
-    <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4">
+    <div class="book-mgmt-hero mb-4">
       <div>
-        <h3 class="fw-bold mb-1">Book Reservation</h3>
-        <p class="mb-0 text-muted">Manage inventory, reservation requests, approvals, and transaction history in one page.</p>
+        <div class="text-uppercase fw-semibold small text-white-50 mb-2">Admin Book Inventory</div>
+        <h3 class="fw-bold mb-2 text-white">Book Reservation</h3>
+        <p class="mb-0 text-white-75">Manage inventory, reservation requests, approvals, and transaction history in one page.</p>
       </div>
-      <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addBookModal">
-        <i class="fas fa-plus me-1"></i>Add Book
-      </button>
+      <div class="book-mgmt-hero-chip">
+        <i class="fas fa-book me-2"></i> Admin manages inventory &amp; reservations
+      </div>
     </div>
 
     <?php if (session()->getFlashdata('success')): ?>
@@ -37,6 +38,27 @@ $supportsBookArchive = $supportsBookArchive ?? false;
     <?php endif; ?>
 
     <style>
+      .book-mgmt-hero {
+        background: linear-gradient(135deg, #1c1917 0%, #92400e 55%, #b45309 100%);
+        color: #fff;
+        border-radius: 24px;
+        padding: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        box-shadow: 0 20px 48px rgba(15, 23, 42, 0.22);
+      }
+
+      .book-mgmt-hero-chip {
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 999px;
+        padding: 0.8rem 1rem;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
       .book-tabs .nav-link {
         border-radius: 10px;
         font-weight: 600;
@@ -130,10 +152,10 @@ $supportsBookArchive = $supportsBookArchive ?? false;
   <div class="modal-dialog modal-lg modal-dialog-centered">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title">Add Book (UI Preview)</h5>
+        <h5 class="modal-title" id="addBookModalLabel">Add Book</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
-      <form method="post" action="<?= base_url('admin/book-reservation/books/store') ?>">
+      <form id="addBookForm" method="post" action="<?= base_url('admin/book-reservation/books/store') ?>">
         <?= csrf_field() ?>
         <div class="modal-body row g-3">
           <div class="col-md-6">
@@ -157,12 +179,8 @@ $supportsBookArchive = $supportsBookArchive ?? false;
           </div>
           <div class="col-md-6">
             <label class="form-label">Grade Level</label>
-            <select name="grade_level_id" class="form-select" required>
-              <option value="">Select grade level</option>
-              <?php foreach ($gradeLevels as $grade): ?>
-                <option value="<?= esc((string) ($grade['grade_level_id'] ?? 0)) ?>"><?= esc((string) ($grade['grade_name'] ?? '')) ?></option>
-              <?php endforeach; ?>
-            </select>
+            <input type="text" id="addBookGradeLevelLabel" class="form-control" disabled>
+            <input type="hidden" id="addBookGradeLevel" name="grade_level_id" value="">
           </div>
         </div>
         <div class="modal-footer">
@@ -180,6 +198,23 @@ $supportsBookArchive = $supportsBookArchive ?? false;
     const editButtons = document.querySelectorAll('.js-book-edit-btn');
     const editBookModalElement = document.getElementById('editBookModal');
     const detailButtons = document.querySelectorAll('.js-reservation-detail-btn');
+    const addBookButtons = document.querySelectorAll('.js-add-book-btn');
+    const addBookForm = document.getElementById('addBookForm');
+    const addBookGradeLevelInput = document.getElementById('addBookGradeLevel');
+    const addBookGradeLevelLabel = document.getElementById('addBookGradeLevelLabel');
+    const addBookModalLabel = document.getElementById('addBookModalLabel');
+
+    addBookButtons.forEach((button) => {
+      button.addEventListener('click', function () {
+        const gradeLevelId = this.getAttribute('data-grade-level-id') || '';
+        const gradeName = this.getAttribute('data-grade-name') || '';
+
+        if (addBookModalLabel) addBookModalLabel.textContent = gradeName ? 'Add Book — ' + gradeName : 'Add Book';
+        if (addBookForm) addBookForm.reset();
+        if (addBookGradeLevelInput) addBookGradeLevelInput.value = gradeLevelId;
+        if (addBookGradeLevelLabel) addBookGradeLevelLabel.value = gradeName;
+      });
+    });
 
     if (editBookModalElement) {
       const editBookModal = new bootstrap.Modal(editBookModalElement);

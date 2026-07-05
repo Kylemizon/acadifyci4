@@ -64,7 +64,7 @@ class StudentGradesModel extends Model
         if ($hasScheduleTable) {
             $builder->join(
                 'schedule_tbl sch',
-                'sch.teacher_id = a.teacher_id AND sch.subject_id = a.subject_id AND sch.grade_level_id = a.grade_level_id AND sch.section_id = a.section_id',
+                'sch.teacher_id = a.teacher_id AND sch.subject_id = a.subject_id AND sec.grade_level_id = a.grade_level_id AND sch.section_id = a.section_id',
                 'left'
             );
         }
@@ -289,11 +289,11 @@ class StudentGradesModel extends Model
             $builder->join('assign_teachers_tbl a', 'a.assign_id = gs.schedule_id AND a.teacher_id = gs.teacher_id', 'left')
                 ->join('subjects_tbl sub', 'sub.subject_id = COALESCE(sch.subject_id, a.subject_id)', 'left', false)
                 ->join('section_tbl sec', 'sec.section_id = COALESCE(sch.section_id, a.section_id)', 'left', false)
-                ->join('grade_level_tbl g', 'g.grade_level_id = COALESCE(sch.grade_level_id, a.grade_level_id)', 'left', false);
+                ->join('grade_level_tbl g', 'g.grade_level_id = COALESCE(sec.grade_level_id, a.grade_level_id)', 'left', false);
         } else {
             $builder->join('subjects_tbl sub', 'sub.subject_id = sch.subject_id', 'left')
                 ->join('section_tbl sec', 'sec.section_id = sch.section_id', 'left')
-                ->join('grade_level_tbl g', 'g.grade_level_id = sch.grade_level_id', 'left');
+                ->join('grade_level_tbl g', 'g.grade_level_id = sec.grade_level_id', 'left');
         }
 
         $row = $builder
@@ -328,10 +328,29 @@ class StudentGradesModel extends Model
             return [];
         }
 
-        return $this->db->table('students_tbl')
-            ->select('student_id, first_name, last_name, status')
-            ->where('section_id', $sectionId)
-            ->where('status !=', 'Graduated')
+        if ($this->tableHasColumn('students_tbl', 'section_id')) {
+            $builder = $this->db->table('students_tbl')
+                ->select('student_id, first_name, last_name, status')
+                ->where('section_id', $sectionId)
+                ->where('status !=', 'Graduated');
+        } else {
+            $latestEnrollmentSql = '(SELECT e1.student_id, e1.section_id
+                FROM enrollment_tbl e1
+                INNER JOIN (
+                    SELECT student_id, MAX(enrollment_id) AS latest_enrollment_id
+                    FROM enrollment_tbl
+                    GROUP BY student_id
+                ) latest_e ON latest_e.latest_enrollment_id = e1.enrollment_id
+            ) latest_enrollment';
+
+            $builder = $this->db->table('students_tbl s')
+                ->select('s.student_id, s.first_name, s.last_name, s.status')
+                ->join($latestEnrollmentSql, 'latest_enrollment.student_id = s.student_id', 'inner', false)
+                ->where('latest_enrollment.section_id', $sectionId)
+                ->where('s.status !=', 'Graduated');
+        }
+
+        return $builder
             ->orderBy('last_name', 'ASC')
             ->orderBy('first_name', 'ASC')
             ->get()

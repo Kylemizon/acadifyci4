@@ -6,12 +6,39 @@ $supportsAnnouncementFields = $supportsAnnouncementFields ?? false;
 
 <div class="container">
   <div class="page-inner">
-    <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4">
+    <div class="announcement-mgmt-hero mb-4">
       <div>
-        <h3 class="fw-bold mb-1">Announcement</h3>
-        <p class="mb-0 text-muted">Post school updates and manage previously published announcements.</p>
+        <div class="text-uppercase fw-semibold small text-white-50 mb-2">Admin Announcements</div>
+        <h3 class="fw-bold mb-2 text-white">Announcement</h3>
+        <p class="mb-0 text-white-75">Post school updates and manage previously published announcements.</p>
+      </div>
+      <div class="announcement-mgmt-hero-chip">
+        <i class="fas fa-bullhorn me-2"></i> Visible to students, parents, and teachers
       </div>
     </div>
+
+    <style>
+      .announcement-mgmt-hero {
+        background: linear-gradient(135deg, #0f172a 0%, #be123c 55%, #db2777 100%);
+        color: #fff;
+        border-radius: 24px;
+        padding: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        box-shadow: 0 20px 48px rgba(15, 23, 42, 0.22);
+      }
+
+      .announcement-mgmt-hero-chip {
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 999px;
+        padding: 0.8rem 1rem;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+    </style>
 
     <div class="card card-round">
       <?php if (session()->getFlashdata('success')): ?>

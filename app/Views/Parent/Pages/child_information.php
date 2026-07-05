@@ -1,0 +1,230 @@
+<?php
+$child       = $datasets['child'] ?? null;
+$profile     = $datasets['profile'] ?? null;
+$credentials = $datasets['credentials'] ?? null;
+$guardians   = $datasets['guardians'] ?? [];
+$enrollment  = $datasets['enrollment'] ?? null;
+?>
+
+<?php if (! $child && ! $profile): ?>
+  <div class="card card-soft"><div class="card-body"><p class="text-muted mb-0">No child information available.</p></div></div>
+<?php return; endif; ?>
+
+<!-- ── Child Header ───────────────────────────────────────────────── -->
+<div class="card card-soft mb-3">
+  <div class="card-body d-flex align-items-center gap-3">
+    <div class="rounded-circle bg-secondary d-flex align-items-center justify-content-center text-white fw-bold"
+         style="width:60px;height:60px;font-size:1.4rem;flex-shrink:0;">
+      <?= esc(strtoupper(substr((string)($child['first_name'] ?? 'S'), 0, 1))) ?>
+    </div>
+    <div>
+      <h5 class="mb-0 fw-semibold">
+        <?= esc(trim(($child['first_name'] ?? '') . ' ' . ($child['mid_name'] ?? '') . ' ' . ($child['last_name'] ?? ''))) ?>
+      </h5>
+      <div class="text-muted small">Student No. <?= esc((string)($child['student_no'] ?? '—')) ?></div>
+      <div class="d-flex gap-2 mt-1 flex-wrap">
+        <?php if (!empty($child['grade_name'])): ?>
+          <span class="badge bg-primary"><?= esc((string)$child['grade_name']) ?></span>
+        <?php endif; ?>
+        <?php if (!empty($child['section_name'])): ?>
+          <span class="badge bg-secondary"><?= esc((string)$child['section_name']) ?></span>
+        <?php endif; ?>
+        <?php
+          $statusColor = match((string)($child['status'] ?? '')) {
+              'Active'    => 'success',
+              'Inactive'  => 'warning',
+              'Graduated' => 'info',
+              default     => 'secondary',
+          };
+        ?>
+        <span class="badge bg-<?= $statusColor ?>"><?= esc((string)($child['status'] ?? '')) ?></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Personal Information ───────────────────────────────────────── -->
+<?php if ($profile): ?>
+<div class="card card-soft mb-3">
+  <div class="card-body">
+    <h6 class="fw-semibold mb-3">Personal Information</h6>
+    <div class="row g-3">
+      <div class="col-md-4">
+        <div class="text-muted small">LRN</div>
+        <div class="fw-semibold"><?= esc((string)($profile['lrn'] ?? '—')) ?></div>
+      </div>
+      <div class="col-md-4">
+        <div class="text-muted small">Nickname</div>
+        <div><?= esc((string)($profile['nickname'] ?? '—')) ?></div>
+      </div>
+      <div class="col-md-4">
+        <div class="text-muted small">Student Type</div>
+        <div><?= esc((string)($profile['student_type'] ?? '—')) ?></div>
+      </div>
+      <div class="col-md-4">
+        <div class="text-muted small">Birth Date</div>
+        <div><?= esc((string)($profile['birth_date'] ?? '—')) ?></div>
+      </div>
+      <div class="col-md-4">
+        <div class="text-muted small">Birth Place</div>
+        <div><?= esc((string)($profile['birth_place'] ?? '—')) ?></div>
+      </div>
+      <div class="col-md-4">
+        <div class="text-muted small">Gender</div>
+        <div><?= esc((string)($profile['gender'] ?? '—')) ?></div>
+      </div>
+      <div class="col-md-4">
+        <div class="text-muted small">Religion</div>
+        <div><?= esc((string)($profile['religion'] ?? '—')) ?></div>
+      </div>
+      <div class="col-md-4">
+        <div class="text-muted small">4Ps Member</div>
+        <div><?= esc((string)($profile['four_ps_member'] ?? '—')) ?></div>
+      </div>
+      <div class="col-md-8">
+        <div class="text-muted small">Address</div>
+        <div><?= esc((string)($profile['address'] ?? '—')) ?></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Academic Background ───────────────────────────────────────── -->
+<div class="card card-soft mb-3">
+  <div class="card-body">
+    <h6 class="fw-semibold mb-3">Academic Background</h6>
+    <div class="row g-3">
+      <div class="col-md-5">
+        <div class="text-muted small">Last School Attended</div>
+        <div><?= esc((string)($profile['last_school_attended'] ?? '—')) ?></div>
+      </div>
+      <div class="col-md-3">
+        <div class="text-muted small">Last School Year</div>
+        <div><?= esc((string)($profile['last_school_year'] ?? '—')) ?></div>
+      </div>
+      <div class="col-md-4">
+        <div class="text-muted small">General Average</div>
+        <div><?= esc((string)($profile['general_average'] ?? '—')) ?></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Parent / Guardian ─────────────────────────────────────────── -->
+<?php
+  $hasParentInfo = !empty($profile['father_name']) || !empty($profile['mother_name']);
+?>
+<?php if ($hasParentInfo || !empty($guardians)): ?>
+<div class="card card-soft mb-3">
+  <div class="card-body">
+    <h6 class="fw-semibold mb-3">Parent / Guardian</h6>
+    <?php if (!empty($guardians)): ?>
+      <div class="row g-3 mb-3">
+        <?php foreach ($guardians as $g): ?>
+          <div class="col-md-4">
+            <div class="border rounded p-3 bg-light h-100">
+              <div class="fw-semibold text-primary small mb-1"><?= esc((string)($g['guardian_type'] ?? 'Guardian')) ?></div>
+              <div class="fw-semibold"><?= esc(trim(($g['fname'] ?? '') . ' ' . ($g['mname'] ?? '') . ' ' . ($g['lname'] ?? ''))) ?></div>
+              <?php if (!empty($g['occupation'])): ?><div class="small text-muted"><?= esc((string)$g['occupation']) ?></div><?php endif; ?>
+              <?php if (!empty($g['contact_number'])): ?><div class="small"><?= esc((string)$g['contact_number']) ?></div><?php endif; ?>
+            </div>
+          </div>
+        <?php endforeach; ?>
+      </div>
+    <?php endif; ?>
+    <?php if ($hasParentInfo): ?>
+      <div class="row g-2">
+        <?php if (!empty($profile['father_name'])): ?>
+          <div class="col-md-4"><div class="text-muted small">Father</div><div><?= esc((string)$profile['father_name']) ?></div>
+            <?php if (!empty($profile['father_occupation'])): ?><div class="small text-muted"><?= esc((string)$profile['father_occupation']) ?></div><?php endif; ?>
+            <?php if (!empty($profile['father_contact'])): ?><div class="small"><?= esc((string)$profile['father_contact']) ?></div><?php endif; ?>
+          </div>
+        <?php endif; ?>
+        <?php if (!empty($profile['mother_name'])): ?>
+          <div class="col-md-4"><div class="text-muted small">Mother</div><div><?= esc((string)$profile['mother_name']) ?></div>
+            <?php if (!empty($profile['mother_occupation'])): ?><div class="small text-muted"><?= esc((string)$profile['mother_occupation']) ?></div><?php endif; ?>
+            <?php if (!empty($profile['mother_contact'])): ?><div class="small"><?= esc((string)$profile['mother_contact']) ?></div><?php endif; ?>
+          </div>
+        <?php endif; ?>
+      </div>
+    <?php endif; ?>
+  </div>
+</div>
+<?php endif; ?>
+<?php endif; ?>
+
+<!-- ── Enrollment ───────────────────────────────────────────────── -->
+<?php if ($enrollment): ?>
+<div class="card card-soft mb-3">
+  <div class="card-body">
+    <h6 class="fw-semibold mb-3">Current Enrollment</h6>
+    <div class="row g-3">
+      <div class="col-md-3">
+        <div class="text-muted small">School Year</div>
+        <div class="fw-semibold"><?= esc((string)($enrollment['school_year'] ?? '—')) ?></div>
+      </div>
+      <div class="col-md-3">
+        <div class="text-muted small">Status</div>
+        <?php
+          $eStatus = (string)($enrollment['enrollment_status'] ?? '');
+          $eColor  = match($eStatus) { 'Approved' => 'success', 'Pending' => 'warning', 'Rejected' => 'danger', default => 'secondary' };
+        ?>
+        <span class="badge bg-<?= $eColor ?>"><?= esc($eStatus ?: '—') ?></span>
+      </div>
+      <div class="col-md-3">
+        <div class="text-muted small">Grade Level</div>
+        <div class="fw-semibold"><?= esc((string)($enrollment['grade_name'] ?? '—')) ?></div>
+      </div>
+      <div class="col-md-3">
+        <div class="text-muted small">Section</div>
+        <div class="fw-semibold"><?= esc((string)($enrollment['section_name'] ?? '—')) ?></div>
+      </div>
+    </div>
+  </div>
+</div>
+<?php endif; ?>
+
+<!-- ── Credentials ───────────────────────────────────────────────── -->
+<?php if ($credentials): ?>
+<div class="card card-soft">
+  <div class="card-body">
+    <h6 class="fw-semibold mb-3">Credentials Submitted</h6>
+    <?php
+      $allCreds = [
+        'Credentials Presented' => [
+          'birth_certificate'           => 'Birth Certificate (PSA)',
+          'municipal_birth_certificate' => 'Municipal Birth Certificate',
+          'sf10'  => 'SF10 / School Form 10',
+          'sf9'   => 'SF9 / Report Card',
+          'diploma' => 'Diploma',
+        ],
+        'Transfer Credentials' => [
+          'good_moral' => 'Good Moral Certificate',
+          'form_138'   => 'Form 138',
+        ],
+        'For Incoming Grade 1' => [
+          'for_grade1_ecd'               => 'ECD Checklist',
+          'for_grade1_sf9'               => 'SF9 / Kindergarten Report Card',
+          'for_grade1_sf10'              => 'SF10 / Kindergarten School Form',
+          'for_grade1_diploma'           => 'Kindergarten Diploma',
+          'for_grade1_birth_certificate' => 'Birth Certificate (for Grade 1)',
+        ],
+      ];
+    ?>
+    <?php foreach ($allCreds as $groupLabel => $items): ?>
+      <div class="mb-3">
+        <div class="text-muted small fw-semibold mb-2"><?= esc($groupLabel) ?></div>
+        <div class="row g-1">
+          <?php foreach ($items as $key => $label): ?>
+            <?php $submitted = (int)($credentials[$key] ?? 0) === 1; ?>
+            <div class="col-md-6 d-flex align-items-center gap-2 small">
+              <i class="bi bi-<?= $submitted ? 'check-circle-fill text-success' : 'x-circle text-secondary' ?>"></i>
+              <span class="<?= $submitted ? '' : 'text-muted' ?>"><?= esc($label) ?></span>
+            </div>
+          <?php endforeach; ?>
+        </div>
+      </div>
+    <?php endforeach; ?>
+  </div>
+</div>
+<?php endif; ?>

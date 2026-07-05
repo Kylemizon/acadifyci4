@@ -94,7 +94,7 @@ class Auth extends BaseController
         $role = strtolower(trim((string) session()->get('role')));
 
         if (in_array($role, ['administrator', 'admin'], true)) {
-            return redirect()->to(base_url('/'));
+            return redirect()->to(site_url('admin'));
         }
 
         if ($role === 'teacher') {

@@ -9,6 +9,7 @@
   <table class="table table-hover align-middle mb-0">
     <thead>
       <tr>
+        <th style="width:40px">#</th>
         <th>Teacher</th>
         <th>Class</th>
         <th>Quarter</th>
@@ -18,7 +19,7 @@
       </tr>
     </thead>
     <tbody>
-      <?php foreach ($gradeSubmissions as $row): ?>
+      <?php foreach ($gradeSubmissions as $gsIdx => $row): ?>
         <?php
           $submissionId = (int) ($row['submission_id'] ?? 0);
           $status = (string) ($row['status'] ?? 'Draft');
@@ -27,6 +28,7 @@
           $badgeClass = $status === 'Locked' ? 'bg-danger' : ($status === 'Submitted' ? 'bg-success' : 'bg-secondary');
         ?>
         <tr>
+          <td><?= $gsIdx + 1 ?></td>
           <td><?= esc($teacherName !== '' ? $teacherName : 'N/A') ?></td>
           <td><?= esc($classLabel !== '' ? $classLabel : 'N/A') ?></td>
           <td><?= esc((string) ($row['quarter'] ?? 'N/A')) ?></td>
@@ -49,7 +51,7 @@
       <?php endforeach; ?>
       <?php if (empty($gradeSubmissions)): ?>
         <tr>
-          <td colspan="6" class="text-center text-muted py-4">No grade submission records found.</td>
+          <td colspan="7" class="text-center text-muted py-4">No grade submission records found.</td>
         </tr>
       <?php endif; ?>
     </tbody>

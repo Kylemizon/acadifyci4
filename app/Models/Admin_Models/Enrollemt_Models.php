@@ -41,13 +41,23 @@ class Enrollemt_Models extends Model
 
     public function getSections(): array
     {
-        return $this->db->table('section_tbl')
-            ->select('section_tbl.section_id, section_tbl.section_name, section_tbl.grade_level_id, grade_level_tbl.grade_name')
-            ->join('grade_level_tbl', 'grade_level_tbl.grade_level_id = section_tbl.grade_level_id', 'left')
-            ->orderBy('grade_level_tbl.grade_name', 'ASC')
-            ->orderBy('section_tbl.section_name', 'ASC')
-            ->get()
-            ->getResultArray();
+        $builder = $this->db->table('section_tbl s')
+            ->select('s.section_id, s.section_name, s.grade_level_id, g.grade_name, r.room_name, COALESCE(r.capacity, 0) AS room_capacity', false)
+            ->select('(SELECT COUNT(*) FROM enrollment_tbl e WHERE e.section_id = s.section_id AND e.enrollment_status = \'Approved\') AS enrolled_count', false)
+            ->join('grade_level_tbl g', 'g.grade_level_id = s.grade_level_id', 'left')
+            ->join('rooms_tbl r', 'r.room_id = s.room_id', 'left')
+            ->orderBy('g.grade_name', 'ASC')
+            ->orderBy('s.section_name', 'ASC');
+
+        if ($this->db->tableExists('adviser_assignment_tbl') && $this->db->tableExists('teachers_tbl')) {
+            $builder->select('TRIM(CONCAT_WS(\' \', at.first_name, at.last_name)) AS adviser_name', false)
+                ->join('adviser_assignment_tbl aa', 'aa.section_id = s.section_id AND aa.status = \'Active\'', 'left')
+                ->join('teachers_tbl at', 'at.teacher_id = aa.teacher_id', 'left');
+        } else {
+            $builder->select('NULL AS adviser_name', false);
+        }
+
+        return $builder->get()->getResultArray();
     }
 
     public function sectionMatchesGrade(int $sectionId, int $gradeLevelId): bool
@@ -63,7 +73,9 @@ class Enrollemt_Models extends Model
         array $profileData,
         array $guardiansData,
         array $credentialData,
-        array $enrollmentData
+        array $enrollmentData,
+        array $requirementUploads = [],
+        string $schoolYear = ''
     ): array {
         $this->db->transStart();
 
@@ -126,17 +138,57 @@ class Enrollemt_Models extends Model
         $this->db->table(self::TABLE_STUDENT_PROFILE)
             ->insert($this->filterDataByExistingColumns(self::TABLE_STUDENT_PROFILE, $profileData));
 
-        if (! $this->saveGuardiansData($studentId, $guardiansData)) {
+        $guardiansResult = $this->saveGuardiansData($studentId, $studentNo, $guardiansData);
+
+        if (! $guardiansResult['success']) {
             $this->db->transRollback();
 
             return ['success' => false];
         }
+
+        $guardianAccounts = $guardiansResult['accounts'];
 
         $this->db->table(self::TABLE_STUDENT_CREDENTIALS)
             ->insert($this->filterDataByExistingColumns(self::TABLE_STUDENT_CREDENTIALS, $credentialData));
         $this->db->table(self::TABLE_ENROLLMENT)
             ->insert($this->filterDataByExistingColumns(self::TABLE_ENROLLMENT, $enrollmentData));
         $enrollmentId = (int) $this->db->insertID();
+
+        foreach ($requirementUploads as $uploadRow) {
+            $uploadInsertData = $this->filterDataByExistingColumns('enrollment_requirement_uploads', array_merge($uploadRow, [
+                'enrollment_id' => $enrollmentId,
+            ]));
+
+            if ($uploadInsertData === [] || ! $this->db->table('enrollment_requirement_uploads')->insert($uploadInsertData)) {
+                $this->db->transRollback();
+
+                return ['success' => false];
+            }
+        }
+
+        $sectionId = (int) ($enrollmentData['section_id'] ?? 0);
+
+        if ($sectionId > 0 && $schoolYear !== '' && $this->db->tableExists('student_schedule_tbl') && $this->db->tableExists('adviser_assignment_tbl')) {
+            $adviserRow = $this->db->table('adviser_assignment_tbl')
+                ->select('adviser_assignment_id')
+                ->where('section_id', $sectionId)
+                ->where('school_year', $schoolYear)
+                ->where('status', 'Active')
+                ->get()
+                ->getRowArray();
+
+            if ($adviserRow !== null) {
+                $adviserAssignmentId = (int) ($adviserRow['adviser_assignment_id'] ?? 0);
+
+                if ($adviserAssignmentId > 0) {
+                    $this->db->table('student_schedule_tbl')->insert([
+                        'student_id' => $studentId,
+                        'adviser_assignment_id' => $adviserAssignmentId,
+                        'enrollment_id' => $enrollmentId > 0 ? $enrollmentId : null,
+                    ]);
+                }
+            }
+        }
 
         $this->db->transComplete();
 
@@ -150,6 +202,7 @@ class Enrollemt_Models extends Model
             'student_no' => $studentNo,
             'email' => $email,
             'password' => $passwordPlain,
+            'guardian_accounts' => $guardianAccounts,
         ];
     }
 
@@ -234,7 +287,7 @@ class Enrollemt_Models extends Model
         $guardianSelect = $this->buildGuardianSelectClause('s.student_id');
 
         $row = $this->db->table(self::TABLE_ENROLLMENT . ' e')
-            ->select('e.enrollment_id, e.school_year, e.enrollment_status, e.enrollment_date, s.student_no, s.first_name, s.mid_name, s.last_name, sp.lrn, sp.nickname, sp.birth_date, sp.birth_place, sp.gender, sp.religion, sp.address, sp.last_school_attended, sp.last_school_year, sp.general_average, sp.grade_level_to_enroll, sp.four_ps_member, sp.father_name, sp.father_occupation, sp.father_contact, sp.mother_name, sp.mother_occupation, sp.mother_contact, ' . $guardianSelect . ', sp.photo, sc.birth_certificate, sc.municipal_birth_certificate, sc.sf10, sc.sf9, sc.diploma, sc.good_moral, sc.form_138, sc.for_grade1_ecd, sc.for_grade1_sf9, sc.for_grade1_sf10, sc.for_grade1_diploma, sc.for_grade1_birth_certificate, sc.remarks, g.grade_name, sec.section_name, u.username AS account_email')
+            ->select('e.enrollment_id, e.school_year, e.enrollment_status, e.enrollment_date, s.student_id, s.student_no, s.first_name, s.mid_name, s.last_name, sp.lrn, sp.nickname, sp.birth_date, sp.birth_place, sp.gender, sp.religion, sp.address, sp.last_school_attended, sp.last_school_year, sp.general_average, sp.grade_level_to_enroll, sp.four_ps_member, sp.father_name, sp.father_occupation, sp.father_contact, sp.mother_name, sp.mother_occupation, sp.mother_contact, ' . $guardianSelect . ', sp.photo, sc.birth_certificate, sc.municipal_birth_certificate, sc.sf10, sc.sf9, sc.diploma, sc.good_moral, sc.form_138, sc.for_grade1_ecd, sc.for_grade1_sf9, sc.for_grade1_sf10, sc.for_grade1_diploma, sc.for_grade1_birth_certificate, sc.remarks, g.grade_name, sec.section_name, u.username AS account_email')
             ->join(self::TABLE_STUDENTS . ' s', 's.student_id = e.student_id', 'left')
             ->join(self::TABLE_STUDENT_PROFILE . ' sp', 'sp.student_id = s.student_id', 'left')
             ->join(self::TABLE_STUDENT_CREDENTIALS . ' sc', 'sc.student_id = s.student_id', 'left')
@@ -250,6 +303,35 @@ class Enrollemt_Models extends Model
         }
 
         $row['account_password_preview'] = $this->generateStudentPassword((string) ($row['birth_date'] ?? ''), (string) ($row['student_no'] ?? ''));
+
+        // Fetch guardian accounts from DB so they persist across page reloads.
+        $row['guardian_accounts'] = [];
+        if ($this->hasGuardiansTable()) {
+            $guardianRows = $this->db->table(self::TABLE_GUARDIANS . ' g')
+                ->select('g.fname, g.mname, g.lname, g.guardian_type, g.contact_number, u.username AS guardian_username')
+                ->join(self::TABLE_USERS . ' u', 'u.user_id = g.users_id', 'left')
+                ->where('g.student_id', (int) ($row['student_id'] ?? 0))
+                ->orderBy('g.guardian_id', 'ASC')
+                ->get()
+                ->getResultArray();
+
+            foreach ($guardianRows as $g) {
+                $contactNumber = (string) ($g['contact_number'] ?? '');
+                $password = preg_replace('/\D/', '', $contactNumber);
+                if ($password === '') {
+                    $studentNo    = (string) ($row['student_no'] ?? '');
+                    $guardianType = strtolower((string) ($g['guardian_type'] ?? 'guardian'));
+                    $password     = $guardianType . '@' . strtolower($studentNo);
+                }
+
+                $row['guardian_accounts'][] = [
+                    'type'     => (string) ($g['guardian_type'] ?? ''),
+                    'name'     => trim((string) ($g['fname'] ?? '') . ' ' . (string) ($g['lname'] ?? '')),
+                    'username' => (string) ($g['guardian_username'] ?? ''),
+                    'password' => $password,
+                ];
+            }
+        }
 
         return $row;
     }
@@ -341,11 +423,13 @@ class Enrollemt_Models extends Model
         return $birthDateDigits . $studentNo;
     }
 
-    private function saveGuardiansData(int $studentId, array $guardiansData): bool
+    private function saveGuardiansData(int $studentId, string $studentNo, array $guardiansData): array
     {
         if (! $this->hasGuardiansTable()) {
-            return true;
+            return ['success' => true, 'accounts' => []];
         }
+
+        $guardianAccounts = [];
 
         foreach ($guardiansData as $guardianRow) {
             $guardianType = (string) ($guardianRow['guardian_type'] ?? '');
@@ -359,31 +443,63 @@ class Enrollemt_Models extends Model
             $lastName = $this->normalizeNullableString($guardianRow['lname'] ?? null);
             $occupation = $this->normalizeNullableString($guardianRow['occupation'] ?? null);
             $contactNumber = $this->normalizeNullableString($guardianRow['contact_number'] ?? null);
-            $relationship = $this->normalizeNullableString($guardianRow['relationship'] ?? null);
 
-            if ($firstName === null && $middleName === null && $lastName === null && $occupation === null && $contactNumber === null && $relationship === null) {
+            if ($firstName === null && $lastName === null && $contactNumber === null) {
                 continue;
             }
 
+            // Username: firstname.lastname@acadify.edu.ph
+            $firstSlug = strtolower(preg_replace('/\s+/', '', (string) ($firstName ?? '')));
+            $lastSlug  = strtolower(preg_replace('/\s+/', '', (string) ($lastName ?? '')));
+            $nameSlug  = $firstSlug !== '' || $lastSlug !== '' ? $firstSlug . '.' . $lastSlug : strtolower($guardianType);
+            $guardianUsername = $nameSlug . '@acadify.edu.ph';
+            $suffix = 1;
+            while ($this->db->table(self::TABLE_USERS)->where('username', $guardianUsername)->countAllResults() > 0) {
+                $guardianUsername = $nameSlug . '.' . $suffix . '@acadify.edu.ph';
+                $suffix++;
+            }
+
+            $guardianPassword = $contactNumber !== null ? preg_replace('/\D/', '', $contactNumber) : '';
+            if ($guardianPassword === '') {
+                $guardianPassword = strtolower($guardianType) . '@' . strtolower($studentNo);
+            }
+
+            $this->db->table(self::TABLE_USERS)->insert($this->filterDataByExistingColumns(self::TABLE_USERS, [
+                'username' => $guardianUsername,
+                'password' => password_hash($guardianPassword, PASSWORD_DEFAULT),
+                'role'     => 'Parent',
+                'status'   => 'Active',
+            ]));
+            $guardianUserId = (int) $this->db->insertID();
+
+            if ($guardianUserId <= 0) {
+                return ['success' => false, 'accounts' => []];
+            }
+
             $guardianInsertData = $this->filterDataByExistingColumns(self::TABLE_GUARDIANS, [
-                'student_id' => $studentId,
-                'guardian_type' => $guardianType,
-                'fname' => $firstName,
-                'mname' => $middleName,
-                'lname' => $lastName,
-                'occupation' => $occupation,
+                'users_id'       => $guardianUserId,
+                'student_id'     => $studentId,
+                'guardian_type'  => $guardianType,
+                'fname'          => $firstName,
+                'mname'          => $middleName,
+                'lname'          => $lastName,
+                'occupation'     => $occupation,
                 'contact_number' => $contactNumber,
-                'relationship' => $relationship,
             ]);
 
-            $isInserted = $this->db->table(self::TABLE_GUARDIANS)->insert($guardianInsertData);
-
-            if (! $isInserted) {
-                return false;
+            if (! $this->db->table(self::TABLE_GUARDIANS)->insert($guardianInsertData)) {
+                return ['success' => false, 'accounts' => []];
             }
+
+            $guardianAccounts[] = [
+                'type'     => $guardianType,
+                'name'     => trim((string) ($firstName ?? '') . ' ' . (string) ($lastName ?? '')),
+                'username' => $guardianUsername,
+                'password' => $guardianPassword,
+            ];
         }
 
-        return true;
+        return ['success' => true, 'accounts' => $guardianAccounts];
     }
 
     private function buildGuardianSelectClause(string $studentIdExpression): string
@@ -394,11 +510,12 @@ class Enrollemt_Models extends Model
 
         $table = self::TABLE_GUARDIANS;
 
-        return "(SELECT TRIM(CONCAT_WS(' ', g.fname, g.mname, g.lname)) FROM {$table} g WHERE g.student_id = {$studentIdExpression} AND g.guardian_type = 'Guardian' ORDER BY g.guardian_id DESC LIMIT 1) AS guardian_name, "
-            . "(SELECT g.guardian_type FROM {$table} g WHERE g.student_id = {$studentIdExpression} AND g.guardian_type = 'Guardian' ORDER BY g.guardian_id DESC LIMIT 1) AS guardian_role, "
-            . "(SELECT g.occupation FROM {$table} g WHERE g.student_id = {$studentIdExpression} AND g.guardian_type = 'Guardian' ORDER BY g.guardian_id DESC LIMIT 1) AS guardian_occupation, "
-            . "(SELECT g.relationship FROM {$table} g WHERE g.student_id = {$studentIdExpression} AND g.guardian_type = 'Guardian' ORDER BY g.guardian_id DESC LIMIT 1) AS relationship, "
-            . "(SELECT g.contact_number FROM {$table} g WHERE g.student_id = {$studentIdExpression} AND g.guardian_type = 'Guardian' ORDER BY g.guardian_id DESC LIMIT 1) AS guardian_contact";
+        // One guardian row per student — fetch latest regardless of type
+        return "(SELECT TRIM(CONCAT_WS(' ', g.fname, g.mname, g.lname)) FROM {$table} g WHERE g.student_id = {$studentIdExpression} ORDER BY g.guardian_id DESC LIMIT 1) AS guardian_name, "
+            . "(SELECT g.guardian_type FROM {$table} g WHERE g.student_id = {$studentIdExpression} ORDER BY g.guardian_id DESC LIMIT 1) AS guardian_role, "
+            . "(SELECT g.occupation FROM {$table} g WHERE g.student_id = {$studentIdExpression} ORDER BY g.guardian_id DESC LIMIT 1) AS guardian_occupation, "
+            . "(SELECT g.relationship FROM {$table} g WHERE g.student_id = {$studentIdExpression} ORDER BY g.guardian_id DESC LIMIT 1) AS relationship, "
+            . "(SELECT g.contact_number FROM {$table} g WHERE g.student_id = {$studentIdExpression} ORDER BY g.guardian_id DESC LIMIT 1) AS guardian_contact";
     }
 
     private function normalizeNullableString(mixed $value): ?string
@@ -411,6 +528,21 @@ class Enrollemt_Models extends Model
     private function hasGuardiansTable(): bool
     {
         return $this->db->tableExists(self::TABLE_GUARDIANS);
+    }
+
+    private function reserveRoomSeat(int $roomId): bool
+    {
+        if ($roomId <= 0 || ! $this->db->tableExists('rooms_tbl')) {
+            return false;
+        }
+
+        $this->db->table('rooms_tbl')
+            ->set('capacity', 'capacity - 1', false)
+            ->where('room_id', $roomId)
+            ->where('capacity >', 0)
+            ->update();
+
+        return $this->db->affectedRows() > 0;
     }
 
     private function filterDataByExistingColumns(string $table, array $data): array

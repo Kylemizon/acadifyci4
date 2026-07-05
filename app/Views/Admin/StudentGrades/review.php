@@ -176,14 +176,16 @@ $isRejected = $statusLabel === 'Rejected';
               <table class="table table-hover align-middle student-grade-table mb-0">
                 <thead>
                   <tr>
+                    <th style="width:40px">#</th>
                     <th>Student Name</th>
                     <th>Final Grade</th>
                     <th>Remarks</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <?php foreach ($studentRows as $row): ?>
+                  <?php foreach ($studentRows as $reviewIdx => $row): ?>
                     <tr>
+                      <td><?= $reviewIdx + 1 ?></td>
                       <td><?= esc((string) ($row['student_name'] ?? 'N/A')) ?></td>
                       <?php $finalGrade = (string) ($row['final_grade'] ?? ''); ?>
                       <td class="fw-semibold <?= $finalGrade === '' || $finalGrade === '—' ? 'text-muted' : '' ?>"><?= esc($finalGrade !== '' ? $finalGrade : 'No Record') ?></td>
@@ -195,7 +197,7 @@ $isRejected = $statusLabel === 'Rejected';
                   <?php endforeach; ?>
                   <?php if (empty($studentRows)): ?>
                     <tr class="empty-row">
-                      <td colspan="3">No student grade records found.</td>
+                      <td colspan="4">No student grade records found.</td>
                     </tr>
                   <?php endif; ?>
                 </tbody>

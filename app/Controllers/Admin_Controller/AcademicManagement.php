@@ -27,6 +27,10 @@ class AcademicManagement extends BaseController
             'sections' => $this->model->getSections(),
             'schedules' => $this->model->getSchedules(),
             'rooms' => $this->model->getRooms(),
+            'adviserAssignments' => $this->model->getAdviserAssignments(),
+            'adviserAssignedKeys' => $this->model->getActiveAdviserAssignmentKeys(),
+            'supportsAdviserAssignment' => $this->model->supportsAdviserAssignment(),
+            'defaultSchoolYear' => $this->getDefaultSchoolYear(),
         ];
 
         return view('Admin/Templates/header')
@@ -78,15 +82,13 @@ class AcademicManagement extends BaseController
     {
         $sectionName = trim((string) $this->request->getPost('section_name'));
         $gradeLevelId = (int) $this->request->getPost('grade_level_id');
-        $adviser = trim((string) $this->request->getPost('adviser'));
-        $capacity = (int) ($this->request->getPost('capacity') ?? 0);
-        $capacity = $capacity > 0 ? $capacity : null;
+        $roomId = (int) $this->request->getPost('room_id');
 
         if ($sectionName === '' || $gradeLevelId <= 0) {
             return $this->redirectWithError('overview', 'Section name and grade level are required.');
         }
 
-        if (! $this->model->createSection($sectionName, $gradeLevelId, $adviser !== '' ? $adviser : null, $capacity)) {
+        if (! $this->model->createSection($sectionName, $gradeLevelId, $roomId > 0 ? $roomId : null)) {
             return $this->redirectWithError('overview', 'Unable to create section.');
         }
 
@@ -97,15 +99,13 @@ class AcademicManagement extends BaseController
     {
         $sectionName = trim((string) $this->request->getPost('section_name'));
         $gradeLevelId = (int) $this->request->getPost('grade_level_id');
-        $adviser = trim((string) $this->request->getPost('adviser'));
-        $capacity = (int) ($this->request->getPost('capacity') ?? 0);
-        $capacity = $capacity > 0 ? $capacity : null;
+        $roomId = (int) $this->request->getPost('room_id');
 
         if ($sectionId <= 0 || $sectionName === '' || $gradeLevelId <= 0) {
             return $this->redirectWithError('overview', 'Invalid section update request.');
         }
 
-        if (! $this->model->updateSection($sectionId, $sectionName, $gradeLevelId, $adviser !== '' ? $adviser : null, $capacity)) {
+        if (! $this->model->updateSection($sectionId, $sectionName, $gradeLevelId, $roomId > 0 ? $roomId : null)) {
             return $this->redirectWithError('overview', 'Unable to update section.');
         }
 
@@ -181,6 +181,10 @@ class AcademicManagement extends BaseController
             return $this->redirectWithError('overview', 'All schedule fields are required.');
         }
 
+        if (! $this->model->sectionHasRoom($payload['section_id'])) {
+            return $this->redirectWithError('overview', 'The selected section has no room assigned. Assign a room to the section first.');
+        }
+
         if (! $this->isScheduleTimeValid($payload['start_time'], $payload['end_time'])) {
             return $this->redirectWithError('overview', 'End time must be after start time.');
         }
@@ -210,6 +214,10 @@ class AcademicManagement extends BaseController
         $payload = $this->buildSchedulePayload();
         if ($scheduleId <= 0 || $payload === null) {
             return $this->redirectWithError('overview', 'Invalid schedule update request.');
+        }
+
+        if (! $this->model->sectionHasRoom($payload['section_id'])) {
+            return $this->redirectWithError('overview', 'The selected section has no room assigned. Assign a room to the section first.');
         }
 
         if (! $this->isScheduleTimeValid($payload['start_time'], $payload['end_time'])) {
@@ -246,11 +254,92 @@ class AcademicManagement extends BaseController
         return $this->redirectWithSuccess('overview', 'Schedule entry deleted successfully.');
     }
 
+    public function assignAdviser()
+    {
+        $teacherId = (int) $this->request->getPost('teacher_id');
+        $sectionId = (int) $this->request->getPost('section_id');
+        $schoolYear = trim((string) $this->request->getPost('school_year'));
+        $term = trim((string) ($this->request->getPost('term') ?? ''));
+        $isAjax = $this->request->isAJAX();
+
+        if ($teacherId <= 0 || $sectionId <= 0 || $schoolYear === '') {
+            $message = 'All adviser assignment fields are required.';
+
+            return $isAjax
+                ? $this->response->setJSON(['success' => false, 'message' => $message])
+                : $this->redirectWithError('overview', $message);
+        }
+
+        if ($this->model->isAdviserAssigned($sectionId)) {
+            $message = 'This section already has an assigned adviser. Unassign the current adviser first.';
+
+            return $isAjax
+                ? $this->response->setJSON(['success' => false, 'message' => $message])
+                : $this->redirectWithError('overview', $message);
+        }
+
+        if ($this->model->isTeacherAlreadyAdviser($teacherId)) {
+            $message = 'This teacher is already assigned as an adviser for another section.';
+
+            return $isAjax
+                ? $this->response->setJSON(['success' => false, 'message' => $message])
+                : $this->redirectWithError('overview', $message);
+        }
+
+        $payload = [
+            'teacher_id' => $teacherId,
+            'section_id' => $sectionId,
+            'school_year' => $schoolYear,
+            'term' => $term !== '' ? $term : 'Whole Year',
+            'status' => 'Active',
+        ];
+
+        if (! $this->model->assignAdviser($payload)) {
+            $message = 'Unable to assign adviser.';
+
+            return $isAjax
+                ? $this->response->setJSON(['success' => false, 'message' => $message])
+                : $this->redirectWithError('overview', $message);
+        }
+
+        if ($isAjax) {
+            return $this->response->setJSON([
+                'success' => true,
+                'message' => 'Adviser assigned successfully.',
+                'teacher_name' => $this->model->getTeacherName($teacherId),
+            ]);
+        }
+
+        return $this->redirectWithSuccess('overview', 'Adviser assigned successfully.');
+    }
+
+    public function teachersByGrade(int $gradeLevelId)
+    {
+        return $this->response->setJSON([
+            'teachers' => $this->model->getTeacherOptionsByGrade($gradeLevelId),
+        ]);
+    }
+
+    public function unassignAdviser(int $adviserAssignmentId)
+    {
+        if ($adviserAssignmentId <= 0 || ! $this->model->deleteAdviserAssignment($adviserAssignmentId)) {
+            return $this->redirectWithError('overview', 'Unable to remove adviser assignment.');
+        }
+
+        return $this->redirectWithSuccess('overview', 'Adviser assignment removed.');
+    }
+
+    private function getDefaultSchoolYear(): string
+    {
+        $year = (int) date('Y');
+
+        return $year . '-' . ($year + 1);
+    }
+
     private function buildSchedulePayload(): ?array
     {
         $teacherId = (int) $this->request->getPost('teacher_id');
         $subjectId = (int) $this->request->getPost('subject_id');
-        $gradeLevelId = (int) $this->request->getPost('grade_level_id');
         $sectionId = (int) $this->request->getPost('section_id');
         $dayPattern = trim((string) $this->request->getPost('day_pattern'));
         $startTime = trim((string) $this->request->getPost('start_time'));
@@ -258,14 +347,13 @@ class AcademicManagement extends BaseController
         $roomId = (int) $this->request->getPost('room_id');
         $roomId = $roomId > 0 ? $roomId : null;
 
-        if ($teacherId <= 0 || $subjectId <= 0 || $gradeLevelId <= 0 || $sectionId <= 0 || $dayPattern === '' || $startTime === '' || $endTime === '') {
+        if ($teacherId <= 0 || $subjectId <= 0 || $sectionId <= 0 || $dayPattern === '' || $startTime === '' || $endTime === '') {
             return null;
         }
 
         return [
             'teacher_id' => $teacherId,
             'subject_id' => $subjectId,
-            'grade_level_id' => $gradeLevelId,
             'section_id' => $sectionId,
             'day_pattern' => $dayPattern,
             'start_time' => $startTime,

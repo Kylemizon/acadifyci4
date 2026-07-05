@@ -8,6 +8,22 @@ use App\Models\Admin_Models\StudentManagementModel;
 class StudentManagement extends BaseController
 {
     private const ALLOWED_PHOTO_EXTENSIONS = ['jpg', 'jpeg', 'png', 'webp'];
+    private const ALLOWED_REQUIREMENT_EXTENSIONS = ['jpg', 'jpeg', 'png', 'webp', 'pdf'];
+    private const REQUIREMENT_CODES = [
+        'birth_certificate',
+        'municipal_birth_certificate',
+        'sf10',
+        'sf9',
+        'diploma',
+        'good_moral',
+        'form_138',
+        'for_grade1_ecd',
+        'for_grade1_sf9',
+        'for_grade1_sf10',
+        'for_grade1_diploma',
+        'for_grade1_birth_certificate',
+        'id_picture',
+    ];
 
     public function index()
     {
@@ -99,7 +115,7 @@ class StudentManagement extends BaseController
         }
 
         $model = new StudentManagementModel();
-        [$studentData, $profileData, $email] = $this->mapRequestToData();
+        [$studentData, $profileData, $email, , $guardianData] = $this->mapRequestToData();
 
         if ($model->studentNoExistsForOther((string) $studentData['student_no'], 0)) {
             return redirect()->to(base_url('admin/student-management'))
@@ -113,7 +129,7 @@ class StudentManagement extends BaseController
                 ->with('error', 'Selected section does not belong to the selected grade level.');
         }
 
-        if (! $model->createStudentRecord($studentData, $profileData, $email)) {
+        if (! $model->createStudentRecord($studentData, $profileData, $email, $guardianData)) {
             return redirect()->to(base_url('admin/student-management'))
                 ->withInput()
                 ->with('error', 'Unable to add student. Please try again.');
@@ -142,7 +158,7 @@ class StudentManagement extends BaseController
             return redirect()->to(base_url('admin/student-management'))->with('error', 'Student profile not found.');
         }
 
-        [$studentData, $profileData, $email, $credentialData] = $this->mapRequestToData();
+        [$studentData, $profileData, $email, $credentialData, $guardianData] = $this->mapRequestToData();
 
         [$photoPath, $photoError] = $this->handleStudentPhotoUpload((string) ($existingProfile['photo'] ?? ''));
 
@@ -174,7 +190,7 @@ class StudentManagement extends BaseController
                 ->with('error', 'Selected section does not belong to the selected grade level.');
         }
 
-        if (! $model->updateStudentRecord($studentId, $studentData, $profileData, $email, $credentialData)) {
+        if (! $model->updateStudentRecord($studentId, $studentData, $profileData, $email, $credentialData, $guardianData)) {
             return redirect()->to(base_url('admin/student-management/view/' . $studentId))
                 ->withInput()
                 ->with('error', 'Unable to update student. Please try again.');
@@ -235,6 +251,73 @@ class StudentManagement extends BaseController
 
         return redirect()->to(base_url('admin/student-management/view/' . $studentId))
             ->with('success', (string) ($result['message'] ?? 'Student marked as Graduated.'));
+    }
+
+    public function uploadRequirement(int $studentId)
+    {
+        $redirectTo = base_url('admin/student-management/view/' . $studentId . '#studentTabDocuments');
+
+        if ($studentId <= 0) {
+            return redirect()->to(base_url('admin/student-management'))->with('error', 'Invalid student selected.');
+        }
+
+        $requirementCode = trim((string) $this->request->getPost('requirement_code'));
+
+        if (! in_array($requirementCode, self::REQUIREMENT_CODES, true)) {
+            return redirect()->to($redirectTo)->with('error', 'Invalid requirement selected.');
+        }
+
+        $file = $this->request->getFile('requirement_file');
+
+        if (! $file || $file->getError() === UPLOAD_ERR_NO_FILE) {
+            return redirect()->to($redirectTo)->with('error', 'Please choose a file to upload.');
+        }
+
+        if (! $file->isValid() || $file->hasMoved()) {
+            return redirect()->to($redirectTo)->with('error', 'Unable to upload file. Please try again.');
+        }
+
+        $extension = strtolower((string) $file->getExtension());
+        $model = new StudentManagementModel();
+
+        if ($requirementCode === 'id_picture') {
+            if (! in_array($extension, self::ALLOWED_PHOTO_EXTENSIONS, true)) {
+                return redirect()->to($redirectTo)->with('error', 'ID Picture must be a JPG, JPEG, PNG, or WEBP file.');
+            }
+
+            $existingProfile = $model->getStudentProfile($studentId);
+            $newName = $file->getRandomName();
+            $file->move(WRITEPATH . 'uploads/students', $newName);
+
+            $this->deleteStudentPhotoIfExists((string) ($existingProfile['photo'] ?? ''));
+
+            if (! $model->updateStudentPhoto($studentId, 'writable/uploads/students/' . $newName)) {
+                return redirect()->to($redirectTo)->with('error', 'Unable to save the uploaded photo. Please try again.');
+            }
+
+            return redirect()->to($redirectTo)->with('success', 'Photo uploaded successfully.');
+        }
+
+        if (! in_array($extension, self::ALLOWED_REQUIREMENT_EXTENSIONS, true)) {
+            return redirect()->to($redirectTo)->with('error', 'File must be JPG, JPEG, PNG, WEBP, or PDF.');
+        }
+
+        $newName = $requirementCode . '_' . $file->getRandomName();
+        $file->move(WRITEPATH . 'uploads/enrollment_requirements', $newName);
+
+        $uploadedBy = session()->get('isLoggedIn') ? (int) (session()->get('user_id') ?? 0) : 0;
+
+        if (! $model->saveRequirementUpload($studentId, $requirementCode, $newName, $uploadedBy)) {
+            $absolutePath = WRITEPATH . 'uploads/enrollment_requirements/' . $newName;
+
+            if (is_file($absolutePath)) {
+                unlink($absolutePath);
+            }
+
+            return redirect()->to($redirectTo)->with('error', 'Unable to save the uploaded file. Please try again.');
+        }
+
+        return redirect()->to($redirectTo)->with('success', 'File uploaded successfully.');
     }
 
     public function print(int $studentId)
@@ -346,11 +429,14 @@ class StudentManagement extends BaseController
             'mother_name' => $motherName,
             'mother_occupation' => $motherOccupation,
             'mother_contact' => $motherContact,
-            'guardian_name' => $guardianName,
-            'guardian_occupation' => $guardianOccupation,
-            'relationship' => $relationship,
-            'guardian_contact' => $guardianContact !== '' ? $guardianContact : $contact,
             'enrollment_date' => date('Y-m-d'),
+        ];
+
+        $guardianData = [
+            'name' => $guardianName,
+            'occupation' => $guardianOccupation,
+            'relationship' => $relationship,
+            'contact' => $guardianContact !== '' ? $guardianContact : $contact,
         ];
 
         $credentialData = [
@@ -369,7 +455,7 @@ class StudentManagement extends BaseController
             'remarks' => trim((string) $this->request->getPost('remarks')),
         ];
 
-        return [$studentData, $profileData, $email, $credentialData];
+        return [$studentData, $profileData, $email, $credentialData, $guardianData];
     }
 
     private function checkbox(string $key): int

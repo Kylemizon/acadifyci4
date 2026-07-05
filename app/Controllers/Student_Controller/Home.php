@@ -31,10 +31,13 @@ class Home extends BaseController
                 'announcement_tbl',
             ],
             [
-                'student' => $student,
-                'enrollment' => $studentId > 0 ? $model->getLatestEnrollment($studentId) : null,
-                'attendanceSummary' => $studentId > 0 ? $model->getAttendanceSummary($studentId) : [],
-                'announcements' => $model->getAnnouncements(),
+                'student'          => $student,
+                'profile'          => $studentId > 0 ? $model->getStudentProfile($studentId) : [],
+                'credentials'      => $studentId > 0 ? $model->getCredentialStatus($studentId) : null,
+                'credentialFiles'  => $studentId > 0 ? $model->getCredentialFiles($studentId) : [],
+                'enrollment'       => $studentId > 0 ? $model->getLatestEnrollment($studentId) : null,
+                'attendanceSummary'=> $studentId > 0 ? $model->getAttendanceSummary($studentId) : [],
+                'announcements'    => $model->getAnnouncements(),
             ]
         );
     }
@@ -63,9 +66,10 @@ class Home extends BaseController
                 'parents_tbl',
             ],
             [
-                'student' => $student,
-                'profile' => $studentId > 0 ? $model->getStudentProfile($studentId) : null,
-                'credentials' => $studentId > 0 ? $model->getCredentialStatus($studentId) : null,
+                'student'      => $student,
+                'profile'      => $studentId > 0 ? $model->getStudentProfile($studentId) : null,
+                'credentials'  => $studentId > 0 ? $model->getCredentialStatus($studentId) : null,
+                'guardians'    => $studentId > 0 ? $model->getGuardians($studentId) : [],
                 'profileErrors' => session()->getFlashdata('profileErrors') ?? [],
             ]
         );
@@ -74,19 +78,27 @@ class Home extends BaseController
     public function updateProfile()
     {
         $rules = [
-            'first_name' => 'required|min_length[2]|max_length[50]',
-            'mid_name' => 'permit_empty|max_length[255]',
-            'last_name' => 'required|min_length[2]|max_length[50]',
-            'lrn' => 'permit_empty|max_length[20]',
-            'nickname' => 'permit_empty|max_length[50]',
-            'birth_date' => 'permit_empty|valid_date[Y-m-d]',
-            'birth_place' => 'permit_empty|max_length[100]',
-            'gender' => 'permit_empty|in_list[Male,Female]',
-            'religion' => 'permit_empty|max_length[50]',
-            'address' => 'permit_empty|max_length[255]',
-            'father_name' => 'permit_empty|max_length[100]',
-            'mother_name' => 'permit_empty|max_length[100]',
-            'guardian_name' => 'permit_empty|max_length[100]',
+            'first_name'         => 'required|min_length[2]|max_length[50]',
+            'mid_name'           => 'permit_empty|max_length[255]',
+            'last_name'          => 'required|min_length[2]|max_length[50]',
+            'lrn'                => 'permit_empty|max_length[20]',
+            'nickname'           => 'permit_empty|max_length[50]',
+            'student_type'       => 'permit_empty|in_list[New,Old]',
+            'four_ps_member'     => 'permit_empty|in_list[Yes,No]',
+            'birth_date'         => 'permit_empty|valid_date[Y-m-d]',
+            'birth_place'        => 'permit_empty|max_length[100]',
+            'gender'             => 'permit_empty|in_list[Male,Female]',
+            'religion'           => 'permit_empty|max_length[50]',
+            'address'            => 'permit_empty|max_length[255]',
+            'last_school_attended' => 'permit_empty|max_length[150]',
+            'last_school_year'   => 'permit_empty|max_length[20]',
+            'general_average'    => 'permit_empty|decimal',
+            'father_name'        => 'permit_empty|max_length[100]',
+            'father_occupation'  => 'permit_empty|max_length[100]',
+            'father_contact'     => 'permit_empty|max_length[20]',
+            'mother_name'        => 'permit_empty|max_length[100]',
+            'mother_occupation'  => 'permit_empty|max_length[100]',
+            'mother_contact'     => 'permit_empty|max_length[20]',
         ];
 
         if (! $this->validate($rules)) {
@@ -96,29 +108,49 @@ class Home extends BaseController
                 ->with('error', 'Please fix the highlighted profile fields.');
         }
 
+        $p = fn(string $k) => trim((string) $this->request->getPost($k));
+
         $studentData = [
-            'first_name' => trim((string) $this->request->getPost('first_name')),
-            'mid_name' => trim((string) $this->request->getPost('mid_name')),
-            'last_name' => trim((string) $this->request->getPost('last_name')),
+            'first_name' => $p('first_name'),
+            'mid_name'   => $p('mid_name'),
+            'last_name'  => $p('last_name'),
         ];
 
         $profileData = [
-            'lrn' => trim((string) $this->request->getPost('lrn')),
-            'nickname' => trim((string) $this->request->getPost('nickname')),
-            'birth_date' => trim((string) $this->request->getPost('birth_date')),
-            'birth_place' => trim((string) $this->request->getPost('birth_place')),
-            'gender' => trim((string) $this->request->getPost('gender')),
-            'religion' => trim((string) $this->request->getPost('religion')),
-            'address' => trim((string) $this->request->getPost('address')),
-            'father_name' => trim((string) $this->request->getPost('father_name')),
-            'mother_name' => trim((string) $this->request->getPost('mother_name')),
-            'guardian_name' => trim((string) $this->request->getPost('guardian_name')),
+            'lrn'                  => $p('lrn'),
+            'nickname'             => $p('nickname'),
+            'student_type'         => $p('student_type') ?: null,
+            'four_ps_member'       => $p('four_ps_member') ?: null,
+            'birth_date'           => $p('birth_date') ?: null,
+            'birth_place'          => $p('birth_place'),
+            'gender'               => $p('gender') ?: null,
+            'religion'             => $p('religion'),
+            'address'              => $p('address'),
+            'last_school_attended' => $p('last_school_attended'),
+            'last_school_year'     => $p('last_school_year'),
+            'general_average'      => $p('general_average') !== '' ? (float) $p('general_average') : null,
+            'father_name'          => $p('father_name'),
+            'father_occupation'    => $p('father_occupation'),
+            'father_contact'       => $p('father_contact'),
+            'mother_name'          => $p('mother_name'),
+            'mother_occupation'    => $p('mother_occupation'),
+            'mother_contact'       => $p('mother_contact'),
         ];
 
+        $chk = fn(string $k) => $this->request->getPost($k) ? 1 : 0;
         $credentialsData = [
-            'birth_certificate' => $this->request->getPost('birth_certificate') ? 1 : 0,
-            'sf10' => $this->request->getPost('sf10') ? 1 : 0,
-            'sf9' => $this->request->getPost('sf9') ? 1 : 0,
+            'birth_certificate'           => $chk('birth_certificate'),
+            'municipal_birth_certificate' => $chk('municipal_birth_certificate'),
+            'sf10'                        => $chk('sf10'),
+            'sf9'                         => $chk('sf9'),
+            'diploma'                     => $chk('diploma'),
+            'good_moral'                  => $chk('good_moral'),
+            'form_138'                    => $chk('form_138'),
+            'for_grade1_ecd'              => $chk('for_grade1_ecd'),
+            'for_grade1_sf9'              => $chk('for_grade1_sf9'),
+            'for_grade1_sf10'             => $chk('for_grade1_sf10'),
+            'for_grade1_diploma'          => $chk('for_grade1_diploma'),
+            'for_grade1_birth_certificate' => $chk('for_grade1_birth_certificate'),
         ];
 
         $model = new DashboardModel();
@@ -261,6 +293,165 @@ class Home extends BaseController
                 'announcements' => $model->getAnnouncements(20),
             ]
         );
+    }
+
+    public function uploadPhoto()
+    {
+        $model     = new DashboardModel();
+        $student   = $model->getStudentByUserId((int) session()->get('user_id'));
+        $studentId = (int) ($student['student_id'] ?? 0);
+
+        if ($studentId <= 0) {
+            return redirect()->to(site_url('student/dashboard'))->with('error', 'Student record not found.');
+        }
+
+        $file = $this->request->getFile('photo');
+
+        if (! $file || ! $file->isValid() || $file->hasMoved()) {
+            return redirect()->to(site_url('student/dashboard'))->with('error', 'No valid file uploaded.');
+        }
+
+        $allowed = ['jpg', 'jpeg', 'png', 'webp'];
+        $ext     = strtolower($file->getClientExtension());
+
+        if (! in_array($ext, $allowed, true)) {
+            return redirect()->to(site_url('student/dashboard'))->with('error', 'Only JPG, PNG, and WEBP images are allowed.');
+        }
+
+        if ($file->getSize() > 2 * 1024 * 1024) {
+            return redirect()->to(site_url('student/dashboard'))->with('error', 'Photo must be 2 MB or smaller.');
+        }
+
+        $newName = time() . '_' . bin2hex(random_bytes(8)) . '.' . $ext;
+        $dest    = WRITEPATH . 'uploads/students/';
+
+        if (! is_dir($dest)) {
+            mkdir($dest, 0755, true);
+        }
+
+        $file->move($dest, $newName);
+
+        $model->updateStudentPhoto($studentId, 'writable/uploads/students/' . $newName);
+
+        return redirect()->to(site_url('student/dashboard'))->with('success', 'Photo updated successfully.');
+    }
+
+    public function uploadCredential()
+    {
+        $model     = new DashboardModel();
+        $student   = $model->getStudentByUserId((int) session()->get('user_id'));
+        $studentId = (int) ($student['student_id'] ?? 0);
+
+        if ($studentId <= 0) {
+            return redirect()->to(site_url('student/dashboard'))->with('error', 'Student record not found.');
+        }
+
+        $validKeys = [
+            'birth_certificate', 'municipal_birth_certificate', 'sf10', 'sf9', 'diploma',
+            'good_moral', 'form_138', 'for_grade1_ecd', 'for_grade1_sf9', 'for_grade1_sf10',
+            'for_grade1_diploma', 'for_grade1_birth_certificate',
+        ];
+
+        $key = (string) $this->request->getPost('credential_key');
+        if (! in_array($key, $validKeys, true)) {
+            return redirect()->to(site_url('student/dashboard'))->with('error', 'Invalid credential type.');
+        }
+
+        $file = $this->request->getFile('credential_file');
+        if (! $file || ! $file->isValid() || $file->hasMoved()) {
+            return redirect()->to(site_url('student/dashboard'))->with('error', 'No valid file uploaded.');
+        }
+
+        $allowed = ['jpg', 'jpeg', 'png', 'webp', 'pdf'];
+        $ext     = strtolower($file->getClientExtension());
+        if (! in_array($ext, $allowed, true)) {
+            return redirect()->to(site_url('student/dashboard'))->with('error', 'Only JPG, PNG, WEBP, or PDF files are allowed.');
+        }
+
+        if ($file->getSize() > 5 * 1024 * 1024) {
+            return redirect()->to(site_url('student/dashboard'))->with('error', 'File must be 5 MB or smaller.');
+        }
+
+        $dest = WRITEPATH . 'uploads/credentials/' . $studentId . '/';
+        if (! is_dir($dest)) {
+            mkdir($dest, 0755, true);
+        }
+
+        // Remove old file for this credential key (any extension)
+        foreach ((array) glob($dest . $key . '.*') as $old) {
+            @unlink((string) $old);
+        }
+
+        $file->move($dest, $key . '.' . $ext);
+
+        $model->setCredential($studentId, $key, 1);
+
+        return redirect()->to(site_url('student/dashboard'))->with('success', 'Document uploaded successfully.');
+    }
+
+    public function credentialFile(string $key)
+    {
+        $safeName  = basename($key);
+        $model     = new DashboardModel();
+        $student   = $model->getStudentByUserId((int) session()->get('user_id'));
+        $studentId = (int) ($student['student_id'] ?? 0);
+
+        if ($studentId <= 0) {
+            return $this->response->setStatusCode(403);
+        }
+
+        $dir     = WRITEPATH . 'uploads/credentials/' . $studentId . '/';
+        $matches = (array) glob($dir . $safeName . '.*');
+
+        if (empty($matches)) {
+            return $this->response->setStatusCode(404);
+        }
+
+        $path = (string) $matches[0];
+        $ext  = strtolower((string) pathinfo($path, PATHINFO_EXTENSION));
+        $mimes = [
+            'jpg'  => 'image/jpeg',
+            'jpeg' => 'image/jpeg',
+            'png'  => 'image/png',
+            'webp' => 'image/webp',
+            'pdf'  => 'application/pdf',
+        ];
+
+        if (! isset($mimes[$ext])) {
+            return $this->response->setStatusCode(404);
+        }
+
+        return $this->response
+            ->setHeader('Cache-Control', 'private, max-age=3600')
+            ->setContentType($mimes[$ext])
+            ->setBody((string) file_get_contents($path));
+    }
+
+    public function photo(string $fileName)
+    {
+        $safeName = basename($fileName);
+
+        if ($safeName !== $fileName) {
+            return $this->response->setStatusCode(404);
+        }
+
+        $ext = strtolower((string) pathinfo($safeName, PATHINFO_EXTENSION));
+        $allowed = ['jpg' => 'image/jpeg', 'jpeg' => 'image/jpeg', 'png' => 'image/png', 'webp' => 'image/webp'];
+
+        if (! isset($allowed[$ext])) {
+            return $this->response->setStatusCode(404);
+        }
+
+        $path = WRITEPATH . 'uploads/students/' . $safeName;
+
+        if (! is_file($path)) {
+            return $this->response->setStatusCode(404);
+        }
+
+        return $this->response
+            ->setHeader('Cache-Control', 'public, max-age=86400')
+            ->setContentType($allowed[$ext])
+            ->setBody((string) file_get_contents($path));
     }
 
     private function renderPage(

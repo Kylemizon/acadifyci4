@@ -508,8 +508,7 @@ class ClassList extends BaseController
             return redirect()->to($this->buildClassListUrl($context + ['class_tab' => 'reports']))->with('error', 'Class not found for export.');
         }
 
-        $sectionId = (int) ($class['section_id'] ?? 0);
-        $attendanceCalendar = $sectionId > 0 ? $model->getAttendanceCalendarBySection($sectionId, $context['month']) : [];
+        $attendanceCalendar = $model->getAttendanceCalendarBySchedule((int) $context['schedule_id'], $context['month']);
         ksort($attendanceCalendar);
 
         $rows = [[

@@ -40,6 +40,27 @@ $formatDateTime = static function (?string $value): string {
 ?>
 
 <style>
+  .system-mgmt-hero {
+    background: linear-gradient(135deg, #0f172a 0%, #334155 55%, #0891b2 100%);
+    color: #fff;
+    border-radius: 24px;
+    padding: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    box-shadow: 0 20px 48px rgba(15, 23, 42, 0.22);
+  }
+
+  .system-mgmt-hero-chip {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    padding: 0.8rem 1rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
   .system-kpi-card {
     border: 0;
     border-radius: 18px;
@@ -69,10 +90,14 @@ $formatDateTime = static function (?string $value): string {
 
 <div class="container">
   <div class="page-inner">
-    <div class="page-header mb-3">
+    <div class="system-mgmt-hero mb-4">
       <div>
-        <h3 class="fw-bold mb-1"><?= esc($title) ?></h3>
-        <p class="mb-0 text-muted"><?= esc($subtitle) ?></p>
+        <div class="text-uppercase fw-semibold small text-white-50 mb-2">Admin System Console</div>
+        <h3 class="fw-bold mb-2 text-white"><?= esc($title) ?></h3>
+        <p class="mb-0 text-white-75"><?= esc($subtitle) ?></p>
+      </div>
+      <div class="system-mgmt-hero-chip">
+        <i class="fas fa-shield-alt me-2"></i> Admin has full system access
       </div>
     </div>
 
@@ -150,6 +175,7 @@ $formatDateTime = static function (?string $value): string {
             <table id="systemUsersTable" class="table table-hover align-middle">
               <thead>
                 <tr>
+                  <th style="width:40px">#</th>
                   <th>ID</th>
                   <th>Username</th>
                   <th>Role</th>
@@ -160,11 +186,12 @@ $formatDateTime = static function (?string $value): string {
               <tbody>
                 <?php if (empty($accounts)): ?>
                   <tr>
-                    <td colspan="5" class="text-center text-muted py-4">No user accounts found.</td>
+                    <td colspan="6" class="text-center text-muted py-4">No user accounts found.</td>
                   </tr>
                 <?php endif; ?>
-                <?php foreach ($accounts as $account): ?>
+                <?php foreach ($accounts as $accIdx => $account): ?>
                   <tr>
+                    <td><?= $accIdx + 1 ?></td>
                     <td><?= esc((string) ($account['user_id'] ?? '')) ?></td>
                     <td><?= esc((string) ($account['username'] ?? '')) ?></td>
                     <td><?= esc((string) ($account['role'] ?? '')) ?></td>
@@ -184,6 +211,7 @@ $formatDateTime = static function (?string $value): string {
             <table class="table table-hover align-middle">
               <thead>
                 <tr>
+                  <th style="width:40px">#</th>
                   <th>Time</th>
                   <th>Actor</th>
                   <th>Type</th>
@@ -193,11 +221,12 @@ $formatDateTime = static function (?string $value): string {
               <tbody>
                 <?php if (empty($logs)): ?>
                   <tr>
-                    <td colspan="4" class="text-center text-muted py-4">No recent activity found.</td>
+                    <td colspan="5" class="text-center text-muted py-4">No recent activity found.</td>
                   </tr>
                 <?php endif; ?>
-                <?php foreach ($logs as $log): ?>
+                <?php foreach ($logs as $logIdx => $log): ?>
                   <tr>
+                    <td><?= $logIdx + 1 ?></td>
                     <td><?= esc($formatDateTime($log['event_time'] ?? null)) ?></td>
                     <td><?= esc((string) ($log['actor'] ?? 'System')) ?></td>
                     <td><?= esc((string) ($log['type'] ?? '')) ?></td>

@@ -8,14 +8,20 @@ $gradeSubmissions = $gradeSubmissions ?? [];
 
 <div class="container">
   <div class="page-inner">
-    <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4">
+    <div class="teacher-mgmt-hero mb-4">
       <div>
-        <h3 class="fw-bold mb-1">Teacher Management</h3>
-        <p class="mb-0 text-muted">Manage teacher profiles, directory list, and class schedules in one page.</p>
+        <div class="text-uppercase fw-semibold small text-white-50 mb-2">Admin Faculty Directory</div>
+        <h3 class="fw-bold mb-2 text-white">Teacher Management</h3>
+        <p class="mb-0 text-white-75">Manage teacher profiles, directory list, and class schedules in one page.</p>
       </div>
-      <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addTeacherModal">
-        <i class="fas fa-plus me-1"></i>Add Teacher
-      </button>
+      <div class="d-flex flex-column align-items-end gap-2">
+        <div class="teacher-mgmt-hero-chip">
+          <i class="fas fa-chalkboard-teacher me-2"></i> Admin has full faculty management access
+        </div>
+        <button class="btn btn-light fw-semibold" data-bs-toggle="modal" data-bs-target="#addTeacherModal">
+          <i class="fas fa-plus me-1"></i>Add Teacher
+        </button>
+      </div>
     </div>
 
     <?php if (session()->getFlashdata('success')): ?>
@@ -26,6 +32,27 @@ $gradeSubmissions = $gradeSubmissions ?? [];
     <?php endif; ?>
 
     <style>
+      .teacher-mgmt-hero {
+        background: linear-gradient(135deg, #0f172a 0%, #b45309 55%, #ea580c 100%);
+        color: #fff;
+        border-radius: 24px;
+        padding: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        box-shadow: 0 20px 48px rgba(15, 23, 42, 0.22);
+      }
+
+      .teacher-mgmt-hero-chip {
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 999px;
+        padding: 0.8rem 1rem;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
       .teacher-tabs .nav-link {
         border-radius: 10px;
         font-weight: 600;

@@ -1,0 +1,75 @@
+<?php
+$adviserAssignments = $adviserAssignments ?? [];
+$supportsAdviserAssignment = $supportsAdviserAssignment ?? false;
+?>
+
+<div class="card card-round academic-card mt-4">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+      <div>
+        <h5 class="mb-1">Assigned Advisers</h5>
+        <p class="text-muted mb-0">Section advisers assigned from the teacher schedule table above.</p>
+      </div>
+      <span class="badge bg-light text-dark border"><?= esc((string) count($adviserAssignments)) ?> assignments</span>
+    </div>
+
+    <?php if (! $supportsAdviserAssignment): ?>
+      <div class="alert alert-warning mb-0" role="alert">
+        Adviser assignment requires the adviser_assignment_tbl schema. Please run the latest SQL patch first.
+      </div>
+    <?php else: ?>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead>
+            <tr>
+              <th style="width:40px">#</th>
+              <th>Adviser</th>
+              <th>Grade</th>
+              <th>Section</th>
+              <th>School Year</th>
+              <th>Term</th>
+              <th>Assigned Date</th>
+              <th class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <?php foreach ($adviserAssignments as $advIdx => $assignment): ?>
+              <?php
+                $assignmentId = (int) ($assignment['adviser_assignment_id'] ?? 0);
+                $adviserName = trim((string) (($assignment['first_name'] ?? '') . ' ' . ($assignment['last_name'] ?? '')));
+                $assignedDate = (string) ($assignment['assigned_date'] ?? '');
+                $assignedDateLabel = '-';
+                if ($assignedDate !== '') {
+                  $assignedTimestamp = strtotime($assignedDate);
+                  if ($assignedTimestamp !== false) {
+                    $assignedDateLabel = date('M d, Y', $assignedTimestamp);
+                  }
+                }
+              ?>
+              <tr>
+                <td><?= $advIdx + 1 ?></td>
+                <td><?= esc($adviserName !== '' ? $adviserName : 'N/A') ?></td>
+                <td><?= esc((string) ($assignment['grade_name'] ?? 'N/A')) ?></td>
+                <td><?= esc((string) ($assignment['section_name'] ?? 'N/A')) ?></td>
+                <td><?= esc((string) ($assignment['school_year'] ?? 'N/A')) ?></td>
+                <td><?= esc((string) ($assignment['term'] ?? 'N/A')) ?></td>
+                <td><?= esc($assignedDateLabel) ?></td>
+                <td class="text-end">
+                  <form action="<?= base_url('admin/academic-management/advisers/unassign/' . $assignmentId) ?>" method="post" class="d-inline" onsubmit="return confirm('Remove this adviser assignment?');">
+                    <?= csrf_field() ?>
+                    <button class="btn btn-sm btn-outline-danger" type="submit">Unassign</button>
+                  </form>
+                </td>
+              </tr>
+            <?php endforeach; ?>
+            <?php if (empty($adviserAssignments)): ?>
+              <tr>
+                <td colspan="8" class="text-center text-muted py-4">No advisers assigned yet.</td>
+              </tr>
+            <?php endif; ?>
+          </tbody>
+        </table>
+      </div>
+    <?php endif; ?>
+  </div>
+</div>

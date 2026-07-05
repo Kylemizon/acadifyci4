@@ -58,6 +58,7 @@
           <table class="table table-hover align-middle mb-0">
             <thead>
               <tr>
+                <th style="width:40px">#</th>
                 <th>Student</th>
                 <th>School Year</th>
                 <th>Total</th>
@@ -67,8 +68,9 @@
               </tr>
             </thead>
             <tbody>
-              <?php foreach ($billingRows as $billing): ?>
+              <?php foreach ($billingRows as $bilIdx => $billing): ?>
                 <tr>
+                  <td><?= $bilIdx + 1 ?></td>
                   <td><?= esc(trim(($billing['student_no'] ?? '') . ' - ' . ($billing['first_name'] ?? '') . ' ' . ($billing['last_name'] ?? ''))) ?></td>
                   <td><?= esc((string) ($billing['school_year'] ?? 'N/A')) ?></td>
                   <td><?= esc(number_format((float) ($billing['total_fees'] ?? 0), 2)) ?></td>
@@ -78,7 +80,7 @@
                 </tr>
               <?php endforeach; ?>
               <?php if (empty($billingRows)): ?>
-                <tr><td colspan="6" class="text-center text-muted py-4">No billing records found.</td></tr>
+                <tr><td colspan="7" class="text-center text-muted py-4">No billing records found.</td></tr>
               <?php endif; ?>
             </tbody>
           </table>

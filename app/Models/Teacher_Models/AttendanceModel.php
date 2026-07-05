@@ -42,7 +42,7 @@ class AttendanceModel extends DashboardModel
         if ($selectedScheduleId > 0) {
             $selectedClass = $this->getClassDetailsBySchedule($teacherId, $selectedScheduleId);
             if ($selectedClass) {
-                $attendanceCalendar = $this->getAttendanceCalendarBySection((int) ($selectedClass['section_id'] ?? 0), $selectedMonth);
+                $attendanceCalendar = $this->getAttendanceCalendarBySchedule($selectedScheduleId, $selectedMonth);
                 $attendanceRows = $this->buildAttendanceRows(
                     $teacherId,
                     $selectedScheduleId,
@@ -91,6 +91,9 @@ class AttendanceModel extends DashboardModel
                 ->select(implode(', ', $select))
                 ->where('attendance_date', $date);
 
+            if ($this->hasTableColumn('attendance_tbl', 'schedule_id')) {
+                $builder->where('schedule_id', $scheduleId);
+            }
             if ($this->hasTableColumn('attendance_tbl', 'section_id')) {
                 $builder->where('section_id', $sectionId);
             }

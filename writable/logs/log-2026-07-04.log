@@ -1,0 +1,60 @@
+CRITICAL - 2026-07-04 21:36:35 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "Admin/Student Management/index.php"
+[Method: GET, Route: admin/student-management]
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(226): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('Admin/Student Management/index.php')
+ 2 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Admin/Student Management/index', [], true)
+ 3 APPPATH\Controllers\Admin_Controller\StudentManagement.php(32): view('Admin/Student Management/index', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\StudentManagement->index()
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\StudentManagement))
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-04 21:37:45 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "Admin/Student Management/index.php"
+[Method: GET, Route: admin/student-management]
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(226): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('Admin/Student Management/index.php')
+ 2 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Admin/Student Management/index', [], true)
+ 3 APPPATH\Controllers\Admin_Controller\StudentManagement.php(32): view('Admin/Student Management/index', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\StudentManagement->index()
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\StudentManagement))
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-04 21:37:46 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "Admin/Student Management/index.php"
+[Method: GET, Route: admin/student-management]
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(226): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('Admin/Student Management/index.php')
+ 2 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Admin/Student Management/index', [], true)
+ 3 APPPATH\Controllers\Admin_Controller\StudentManagement.php(32): view('Admin/Student Management/index', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\StudentManagement->index()
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\StudentManagement))
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-04 21:37:51 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "Admin/Student Management/graduates.php"
+[Method: GET, Route: admin/student-management/graduates]
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(226): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('Admin/Student Management/graduates.php')
+ 2 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Admin/Student Management/graduates', [], true)
+ 3 APPPATH\Controllers\Admin_Controller\StudentManagement.php(81): view('Admin/Student Management/graduates', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\StudentManagement->graduates()
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\StudentManagement))
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-04 22:26:01 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "Admin/Student Management/index.php"
+[Method: GET, Route: admin/student-management]
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(226): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('Admin/Student Management/index.php')
+ 2 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Admin/Student Management/index', [], true)
+ 3 APPPATH\Controllers\Admin_Controller\StudentManagement.php(32): view('Admin/Student Management/index', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\StudentManagement->index()
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\StudentManagement))
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))

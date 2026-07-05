@@ -1,0 +1,478 @@
+CRITICAL - 2026-07-05 00:36:32 --> ErrorException: Undefined variable $studentRows
+[Method: GET, Route: admin/student-management]
+in APPPATH\Views\Admin\Student Management\index.php on line 312.
+ 1 APPPATH\Views\Admin\Student Management\index.php(312): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $studentRows', 'C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Admin\\Student Management\\index.php', 312)
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Admin\\Student Management\\index.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Admin/Student Management/index', [], true)
+ 5 APPPATH\Controllers\Admin_Controller\StudentManagement.php(48): view('Admin/Student Management/index', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\StudentManagement->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\StudentManagement))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-05 00:38:04 --> ErrorException: Undefined variable $studentRows
+[Method: GET, Route: admin/student-management]
+in APPPATH\Views\Admin\Student Management\index.php on line 312.
+ 1 APPPATH\Views\Admin\Student Management\index.php(312): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $studentRows', 'C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Admin\\Student Management\\index.php', 312)
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Admin\\Student Management\\index.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Admin/Student Management/index', [], true)
+ 5 APPPATH\Controllers\Admin_Controller\StudentManagement.php(48): view('Admin/Student Management/index', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\StudentManagement->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\StudentManagement))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-05 00:49:48 --> Unknown column 'sch.grade_level_id' in 'on clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT sch.schedule_id, sch.teacher_id, t.first_name, t.last_name, sub.subject_name, sec.section_name, g.grade_name, sch.day_pattern, sch.start_time, sch.end_time, \'\' AS room, sch.status
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `subjects_tbl` `sub` ON `sub`.`subject_id` = `sch`.`subject_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `sch`.`section_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `sch`.`grade_level_id`
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC, `sch`.`day_pattern` ASC, `sch`.`start_time` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT sch.schedule_id, sch.teacher_id, t.first_name, t.last_name, sub.subject_name, sec.section_name, g.grade_name, sch.day_pattern, sch.start_time, sch.end_time, \'\' AS room, sch.status
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `subjects_tbl` `sub` ON `sub`.`subject_id` = `sch`.`subject_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `sch`.`section_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `sch`.`grade_level_id`
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC, `sch`.`day_pattern` ASC, `sch`.`start_time` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT sch.schedule_id, sch.teacher_id, t.first_name, t.last_name, sub.subject_name, sec.section_name, g.grade_name, sch.day_pattern, sch.start_time, sch.end_time, \'\' AS room, sch.status
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `subjects_tbl` `sub` ON `sub`.`subject_id` = `sch`.`subject_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `sch`.`section_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `sch`.`grade_level_id`
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC, `sch`.`day_pattern` ASC, `sch`.`start_time` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT sch.schedule_id, sch.teacher_id, t.first_name, t.last_name, sub.subject_name, sec.section_name, g.grade_name, sch.day_pattern, sch.start_time, sch.end_time, \'\' AS room, sch.status
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `subjects_tbl` `sub` ON `sub`.`subject_id` = `sch`.`subject_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `sch`.`section_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `sch`.`grade_level_id`
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC, `sch`.`day_pattern` ASC, `sch`.`start_time` ASC', [], false)
+ 5 APPPATH\Models\Admin_Models\TeacherManagementModel.php(331): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Admin_Controller\TeacherManagement.php(26): App\Models\Admin_Models\TeacherManagementModel->getTeacherSchedules()
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\TeacherManagement->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\TeacherManagement))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-05 00:49:48 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'sch.grade_level_id' in 'on clause'
+[Method: GET, Route: admin/teacher-management]
+in SYSTEMPATH\Database\BaseConnection.php on line 724.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT sch.schedule_id, sch.teacher_id, t.first_name, t.last_name, sub.subject_name, sec.section_name, g.grade_name, sch.day_pattern, sch.start_time, sch.end_time, \'\' AS room, sch.status
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `subjects_tbl` `sub` ON `sub`.`subject_id` = `sch`.`subject_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `sch`.`section_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `sch`.`grade_level_id`
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC, `sch`.`day_pattern` ASC, `sch`.`start_time` ASC', [], false)
+ 2 APPPATH\Models\Admin_Models\TeacherManagementModel.php(331): CodeIgniter\Database\BaseBuilder->get()
+ 3 APPPATH\Controllers\Admin_Controller\TeacherManagement.php(26): App\Models\Admin_Models\TeacherManagementModel->getTeacherSchedules()
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\TeacherManagement->index()
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\TeacherManagement))
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-05 00:49:48 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'sch.grade_level_id' in 'on clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 310.
+ 1 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT sch.schedule_id, sch.teacher_id, t.first_name, t.last_name, sub.subject_name, sec.section_name, g.grade_name, sch.day_pattern, sch.start_time, sch.end_time, \'\' AS room, sch.status
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `subjects_tbl` `sub` ON `sub`.`subject_id` = `sch`.`subject_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `sch`.`section_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `sch`.`grade_level_id`
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC, `sch`.`day_pattern` ASC, `sch`.`start_time` ASC')
+ 2 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT sch.schedule_id, sch.teacher_id, t.first_name, t.last_name, sub.subject_name, sec.section_name, g.grade_name, sch.day_pattern, sch.start_time, sch.end_time, \'\' AS room, sch.status
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `subjects_tbl` `sub` ON `sub`.`subject_id` = `sch`.`subject_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `sch`.`section_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `sch`.`grade_level_id`
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC, `sch`.`day_pattern` ASC, `sch`.`start_time` ASC')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT sch.schedule_id, sch.teacher_id, t.first_name, t.last_name, sub.subject_name, sec.section_name, g.grade_name, sch.day_pattern, sch.start_time, sch.end_time, \'\' AS room, sch.status
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `subjects_tbl` `sub` ON `sub`.`subject_id` = `sch`.`subject_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `sch`.`section_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `sch`.`grade_level_id`
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC, `sch`.`day_pattern` ASC, `sch`.`start_time` ASC', [], false)
+ 4 APPPATH\Models\Admin_Models\TeacherManagementModel.php(331): CodeIgniter\Database\BaseBuilder->get()
+ 5 APPPATH\Controllers\Admin_Controller\TeacherManagement.php(26): App\Models\Admin_Models\TeacherManagementModel->getTeacherSchedules()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\TeacherManagement->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\TeacherManagement))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-05 00:49:48 --> [Caused by] mysqli_sql_exception: Unknown column 'sch.grade_level_id' in 'on clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT sch.schedule_id, sch.teacher_id, t.first_name, t.last_name, sub.subject_name, sec.section_name, g.grade_name, sch.day_pattern, sch.start_time, sch.end_time, \'\' AS room, sch.status
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `subjects_tbl` `sub` ON `sub`.`subject_id` = `sch`.`subject_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `sch`.`section_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `sch`.`grade_level_id`
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC, `sch`.`day_pattern` ASC, `sch`.`start_time` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT sch.schedule_id, sch.teacher_id, t.first_name, t.last_name, sub.subject_name, sec.section_name, g.grade_name, sch.day_pattern, sch.start_time, sch.end_time, \'\' AS room, sch.status
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `subjects_tbl` `sub` ON `sub`.`subject_id` = `sch`.`subject_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `sch`.`section_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `sch`.`grade_level_id`
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC, `sch`.`day_pattern` ASC, `sch`.`start_time` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT sch.schedule_id, sch.teacher_id, t.first_name, t.last_name, sub.subject_name, sec.section_name, g.grade_name, sch.day_pattern, sch.start_time, sch.end_time, \'\' AS room, sch.status
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `subjects_tbl` `sub` ON `sub`.`subject_id` = `sch`.`subject_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `sch`.`section_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `sch`.`grade_level_id`
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC, `sch`.`day_pattern` ASC, `sch`.`start_time` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT sch.schedule_id, sch.teacher_id, t.first_name, t.last_name, sub.subject_name, sec.section_name, g.grade_name, sch.day_pattern, sch.start_time, sch.end_time, \'\' AS room, sch.status
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `subjects_tbl` `sub` ON `sub`.`subject_id` = `sch`.`subject_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `sch`.`section_id`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `sch`.`grade_level_id`
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC, `sch`.`day_pattern` ASC, `sch`.`start_time` ASC', [], false)
+ 5 APPPATH\Models\Admin_Models\TeacherManagementModel.php(331): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Admin_Controller\TeacherManagement.php(26): App\Models\Admin_Models\TeacherManagementModel->getTeacherSchedules()
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\TeacherManagement->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\TeacherManagement))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-05 01:03:21 --> Unknown column 'section_id' in 'where clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `student_id`, `first_name`, `last_name`
+FROM `students_tbl`
+WHERE `section_id` = 4
+AND `status` != \'Graduated\'
+ORDER BY `last_name` ASC, `first_name` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `student_id`, `first_name`, `last_name`
+FROM `students_tbl`
+WHERE `section_id` = 4
+AND `status` != \'Graduated\'
+ORDER BY `last_name` ASC, `first_name` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `student_id`, `first_name`, `last_name`
+FROM `students_tbl`
+WHERE `section_id` = 4
+AND `status` != \'Graduated\'
+ORDER BY `last_name` ASC, `first_name` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `student_id`, `first_name`, `last_name`
+FROM `students_tbl`
+WHERE `section_id` = :section_id:
+AND `status` != :status:
+ORDER BY `last_name` ASC, `first_name` ASC', [...], false)
+ 5 APPPATH\Models\Admin_Models\AttendanceMonitoringModel.php(224): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Models\Admin_Models\AttendanceMonitoringModel.php(106): App\Models\Admin_Models\AttendanceMonitoringModel->getAttendanceRows(4, '2026-04-10')
+ 7 APPPATH\Controllers\Admin_Controller\AttendanceMonitoring.php(38): App\Models\Admin_Models\AttendanceMonitoringModel->getReviewData(1)
+ 8 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\AttendanceMonitoring->review(1)
+ 9 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\AttendanceMonitoring))
+10 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-05 01:03:21 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'section_id' in 'where clause'
+[Method: GET, Route: admin/attendance-monitoring/review/1]
+in SYSTEMPATH\Database\BaseConnection.php on line 724.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `student_id`, `first_name`, `last_name`
+FROM `students_tbl`
+WHERE `section_id` = :section_id:
+AND `status` != :status:
+ORDER BY `last_name` ASC, `first_name` ASC', [...], false)
+ 2 APPPATH\Models\Admin_Models\AttendanceMonitoringModel.php(224): CodeIgniter\Database\BaseBuilder->get()
+ 3 APPPATH\Models\Admin_Models\AttendanceMonitoringModel.php(106): App\Models\Admin_Models\AttendanceMonitoringModel->getAttendanceRows(4, '2026-04-10')
+ 4 APPPATH\Controllers\Admin_Controller\AttendanceMonitoring.php(38): App\Models\Admin_Models\AttendanceMonitoringModel->getReviewData(1)
+ 5 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\AttendanceMonitoring->review(1)
+ 6 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\AttendanceMonitoring))
+ 7 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-05 01:03:21 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'section_id' in 'where clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 310.
+ 1 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `student_id`, `first_name`, `last_name`
+FROM `students_tbl`
+WHERE `section_id` = 4
+AND `status` != \'Graduated\'
+ORDER BY `last_name` ASC, `first_name` ASC')
+ 2 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `student_id`, `first_name`, `last_name`
+FROM `students_tbl`
+WHERE `section_id` = 4
+AND `status` != \'Graduated\'
+ORDER BY `last_name` ASC, `first_name` ASC')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `student_id`, `first_name`, `last_name`
+FROM `students_tbl`
+WHERE `section_id` = :section_id:
+AND `status` != :status:
+ORDER BY `last_name` ASC, `first_name` ASC', [...], false)
+ 4 APPPATH\Models\Admin_Models\AttendanceMonitoringModel.php(224): CodeIgniter\Database\BaseBuilder->get()
+ 5 APPPATH\Models\Admin_Models\AttendanceMonitoringModel.php(106): App\Models\Admin_Models\AttendanceMonitoringModel->getAttendanceRows(4, '2026-04-10')
+ 6 APPPATH\Controllers\Admin_Controller\AttendanceMonitoring.php(38): App\Models\Admin_Models\AttendanceMonitoringModel->getReviewData(1)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\AttendanceMonitoring->review(1)
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\AttendanceMonitoring))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-05 01:03:21 --> [Caused by] mysqli_sql_exception: Unknown column 'section_id' in 'where clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `student_id`, `first_name`, `last_name`
+FROM `students_tbl`
+WHERE `section_id` = 4
+AND `status` != \'Graduated\'
+ORDER BY `last_name` ASC, `first_name` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `student_id`, `first_name`, `last_name`
+FROM `students_tbl`
+WHERE `section_id` = 4
+AND `status` != \'Graduated\'
+ORDER BY `last_name` ASC, `first_name` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `student_id`, `first_name`, `last_name`
+FROM `students_tbl`
+WHERE `section_id` = 4
+AND `status` != \'Graduated\'
+ORDER BY `last_name` ASC, `first_name` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `student_id`, `first_name`, `last_name`
+FROM `students_tbl`
+WHERE `section_id` = :section_id:
+AND `status` != :status:
+ORDER BY `last_name` ASC, `first_name` ASC', [...], false)
+ 5 APPPATH\Models\Admin_Models\AttendanceMonitoringModel.php(224): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Models\Admin_Models\AttendanceMonitoringModel.php(106): App\Models\Admin_Models\AttendanceMonitoringModel->getAttendanceRows(4, '2026-04-10')
+ 7 APPPATH\Controllers\Admin_Controller\AttendanceMonitoring.php(38): App\Models\Admin_Models\AttendanceMonitoringModel->getReviewData(1)
+ 8 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\AttendanceMonitoring->review(1)
+ 9 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\AttendanceMonitoring))
+10 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-05 01:32:56 --> Unknown column 'section_id' in 'where clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `student_id`, `status`
+FROM `attendance_tbl`
+WHERE `attendance_date` = \'2026-07-05\'
+AND `section_id` = 1', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `student_id`, `status`
+FROM `attendance_tbl`
+WHERE `attendance_date` = \'2026-07-05\'
+AND `section_id` = 1')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `student_id`, `status`
+FROM `attendance_tbl`
+WHERE `attendance_date` = \'2026-07-05\'
+AND `section_id` = 1')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `student_id`, `status`
+FROM `attendance_tbl`
+WHERE `attendance_date` = :attendance_date:
+AND `section_id` = :section_id:', [...], false)
+ 5 APPPATH\Models\Teacher_Models\DashboardModel.php(364): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Models\Teacher_Models\ClassListModel.php(116): App\Models\Teacher_Models\DashboardModel->getAttendanceByDateAndSection(1, '2026-07-05')
+ 7 APPPATH\Controllers\Teacher_Controller\ClassList.php(84): App\Models\Teacher_Models\ClassListModel->getPageData(5, [...])
+ 8 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Teacher_Controller\ClassList->show(8)
+ 9 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Teacher_Controller\ClassList))
+10 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-05 01:32:56 --> Unknown column 'section_id' in 'where clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-07-01\'
+AND `attendance_date` <= \'2026-07-31\'
+GROUP BY `attendance_date`, `status`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-07-01\'
+AND `attendance_date` <= \'2026-07-31\'
+GROUP BY `attendance_date`, `status`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-07-01\'
+AND `attendance_date` <= \'2026-07-31\'
+GROUP BY `attendance_date`, `status`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = :section_id:
+AND `attendance_date` >= :attendance_date:
+AND `attendance_date` <= :attendance_date.1:
+GROUP BY `attendance_date`, `status`', [...], false)
+ 5 APPPATH\Models\Teacher_Models\DashboardModel.php(399): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Models\Teacher_Models\ClassListModel.php(117): App\Models\Teacher_Models\DashboardModel->getAttendanceCalendarBySection(1, '2026-07')
+ 7 APPPATH\Controllers\Teacher_Controller\ClassList.php(84): App\Models\Teacher_Models\ClassListModel->getPageData(5, [...])
+ 8 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Teacher_Controller\ClassList->show(8)
+ 9 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Teacher_Controller\ClassList))
+10 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-05 01:32:56 --> Unknown column 'remarks' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `student_id`, `grade`, `remarks`
+FROM `students_grade_tbl`
+WHERE `subject_id` = 1
+AND `quarter` = \'Q1\'', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `student_id`, `grade`, `remarks`
+FROM `students_grade_tbl`
+WHERE `subject_id` = 1
+AND `quarter` = \'Q1\'')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `student_id`, `grade`, `remarks`
+FROM `students_grade_tbl`
+WHERE `subject_id` = 1
+AND `quarter` = \'Q1\'')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `student_id`, `grade`, `remarks`
+FROM `students_grade_tbl`
+WHERE `subject_id` = :subject_id:
+AND `quarter` = :quarter:', [...], false)
+ 5 APPPATH\Models\Teacher_Models\DashboardModel.php(565): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Models\Teacher_Models\ClassListModel.php(118): App\Models\Teacher_Models\DashboardModel->getGradesForClass(1, 1, 'Q1')
+ 7 APPPATH\Controllers\Teacher_Controller\ClassList.php(84): App\Models\Teacher_Models\ClassListModel->getPageData(5, [...])
+ 8 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Teacher_Controller\ClassList->show(8)
+ 9 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Teacher_Controller\ClassList))
+10 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-05 01:33:44 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "Teacher/RoomInfo/AssignedRoomsSchedule/index.php"
+[Method: GET, Route: teacher/room-info]
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(226): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('Teacher/RoomInfo/AssignedRoomsSchedule/index.php')
+ 2 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Teacher/RoomInfo/AssignedRoomsSchedule/index', [], true)
+ 3 APPPATH\Controllers\Teacher_Controller\RoomInfo.php(27): view('Teacher/RoomInfo/AssignedRoomsSchedule/index', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Teacher_Controller\RoomInfo->index()
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Teacher_Controller\RoomInfo))
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-05 01:33:44 --> Unknown column 'section_id' in 'where clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `student_id`, `status`
+FROM `attendance_tbl`
+WHERE `attendance_date` = \'2026-07-05\'
+AND `section_id` = 1', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `student_id`, `status`
+FROM `attendance_tbl`
+WHERE `attendance_date` = \'2026-07-05\'
+AND `section_id` = 1')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `student_id`, `status`
+FROM `attendance_tbl`
+WHERE `attendance_date` = \'2026-07-05\'
+AND `section_id` = 1')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `student_id`, `status`
+FROM `attendance_tbl`
+WHERE `attendance_date` = :attendance_date:
+AND `section_id` = :section_id:', [...], false)
+ 5 APPPATH\Models\Teacher_Models\DashboardModel.php(364): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Models\Teacher_Models\ClassListModel.php(116): App\Models\Teacher_Models\DashboardModel->getAttendanceByDateAndSection(1, '2026-07-05')
+ 7 APPPATH\Controllers\Teacher_Controller\ClassList.php(25): App\Models\Teacher_Models\ClassListModel->getPageData(5, [...])
+ 8 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Teacher_Controller\ClassList->index()
+ 9 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Teacher_Controller\ClassList))
+10 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-05 01:33:44 --> Unknown column 'section_id' in 'where clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-07-01\'
+AND `attendance_date` <= \'2026-07-31\'
+GROUP BY `attendance_date`, `status`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-07-01\'
+AND `attendance_date` <= \'2026-07-31\'
+GROUP BY `attendance_date`, `status`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = 1
+AND `attendance_date` >= \'2026-07-01\'
+AND `attendance_date` <= \'2026-07-31\'
+GROUP BY `attendance_date`, `status`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT attendance_date, status, COUNT(*) AS total
+FROM `attendance_tbl`
+WHERE `section_id` = :section_id:
+AND `attendance_date` >= :attendance_date:
+AND `attendance_date` <= :attendance_date.1:
+GROUP BY `attendance_date`, `status`', [...], false)
+ 5 APPPATH\Models\Teacher_Models\DashboardModel.php(399): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Models\Teacher_Models\ClassListModel.php(117): App\Models\Teacher_Models\DashboardModel->getAttendanceCalendarBySection(1, '2026-07')
+ 7 APPPATH\Controllers\Teacher_Controller\ClassList.php(25): App\Models\Teacher_Models\ClassListModel->getPageData(5, [...])
+ 8 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Teacher_Controller\ClassList->index()
+ 9 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Teacher_Controller\ClassList))
+10 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-05 01:33:44 --> Unknown column 'remarks' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `student_id`, `grade`, `remarks`
+FROM `students_grade_tbl`
+WHERE `subject_id` = 1
+AND `quarter` = \'Q1\'', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `student_id`, `grade`, `remarks`
+FROM `students_grade_tbl`
+WHERE `subject_id` = 1
+AND `quarter` = \'Q1\'')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `student_id`, `grade`, `remarks`
+FROM `students_grade_tbl`
+WHERE `subject_id` = 1
+AND `quarter` = \'Q1\'')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `student_id`, `grade`, `remarks`
+FROM `students_grade_tbl`
+WHERE `subject_id` = :subject_id:
+AND `quarter` = :quarter:', [...], false)
+ 5 APPPATH\Models\Teacher_Models\DashboardModel.php(565): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Models\Teacher_Models\ClassListModel.php(118): App\Models\Teacher_Models\DashboardModel->getGradesForClass(1, 1, 'Q1')
+ 7 APPPATH\Controllers\Teacher_Controller\ClassList.php(25): App\Models\Teacher_Models\ClassListModel->getPageData(5, [...])
+ 8 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Teacher_Controller\ClassList->index()
+ 9 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Teacher_Controller\ClassList))
+10 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-05 01:34:57 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "Teacher/RoomInfo/AssignedRoomsSchedule/index.php"
+[Method: GET, Route: teacher/room-info]
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(226): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('Teacher/RoomInfo/AssignedRoomsSchedule/index.php')
+ 2 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Teacher/RoomInfo/AssignedRoomsSchedule/index', [], true)
+ 3 APPPATH\Controllers\Teacher_Controller\RoomInfo.php(27): view('Teacher/RoomInfo/AssignedRoomsSchedule/index', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Teacher_Controller\RoomInfo->index()
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Teacher_Controller\RoomInfo))
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-05 02:03:36 --> Cannot delete or update a parent row: a foreign key constraint fails (`acadify_db`.`attendance_tbl`, CONSTRAINT `attendance_tbl_ibfk_1` FOREIGN KEY (`student_id`) REFERENCES `students_tbl` (`student_id`))
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('DELETE FROM `students_tbl`
+WHERE `student_id` = 31', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('DELETE FROM `students_tbl`
+WHERE `student_id` = 31')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('DELETE FROM `students_tbl`
+WHERE `student_id` = 31')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(2848): CodeIgniter\Database\BaseConnection->query('DELETE FROM `students_tbl`
+WHERE `student_id` = :student_id:', [...], false)
+ 5 APPPATH\Models\Teacher_Models\ClassListModel.php(396): CodeIgniter\Database\BaseBuilder->delete()
+ 6 APPPATH\Controllers\Teacher_Controller\ClassList.php(229): App\Models\Teacher_Models\ClassListModel->deleteStudentForSchedule(6, 9, 31)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Teacher_Controller\ClassList->deleteStudent()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Teacher_Controller\ClassList))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))

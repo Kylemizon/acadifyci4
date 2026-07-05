@@ -146,6 +146,7 @@ $statusMeta = [
           <table class="table table-hover align-middle grade-table mb-0">
             <thead>
               <tr>
+                <th style="width:40px">#</th>
                 <th>Teacher Name</th>
                 <th>Subject</th>
                 <th>Grade Level</th>
@@ -155,7 +156,7 @@ $statusMeta = [
               </tr>
             </thead>
             <tbody>
-              <?php foreach ($submissionRows as $row): ?>
+              <?php foreach ($submissionRows as $subIdx => $row): ?>
                 <?php
                   $submissionId = (int) ($row['submission_id'] ?? 0);
                   $canReview = (bool) ($row['can_review'] ?? false);
@@ -165,6 +166,7 @@ $statusMeta = [
                   $actionClass = $actionLabel === 'Review' ? 'btn btn-sm btn-danger' : 'btn btn-sm btn-outline-primary';
                 ?>
                 <tr>
+                  <td><?= $subIdx + 1 ?></td>
                   <td><?= esc((string) ($row['teacher_name'] ?? 'N/A')) ?></td>
                   <td><?= esc((string) ($row['subject_name'] ?? 'N/A')) ?></td>
                   <td><?= esc((string) ($row['grade_name'] ?? 'N/A')) ?></td>
@@ -181,7 +183,7 @@ $statusMeta = [
               <?php endforeach; ?>
               <?php if (empty($submissionRows)): ?>
                 <tr>
-                  <td colspan="6" class="text-center text-muted py-5">No grade submissions found.</td>
+                  <td colspan="7" class="text-center text-muted py-5">No grade submissions found.</td>
                 </tr>
               <?php endif; ?>
             </tbody>

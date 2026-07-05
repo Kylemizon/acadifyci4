@@ -9,11 +9,12 @@ class Home extends BaseController
 {
     public function index()
     {
-        $model = new DashboardModel();
-        $parent = $model->getParentByUserId((int) session()->get('user_id'));
-        $linkedChildren = $model->getLinkedStudents((int) ($parent['parent_id'] ?? 0));
-        $child = $model->getLinkedStudent((int) ($parent['parent_id'] ?? 0));
-        $childId = (int) ($child['student_id'] ?? 0);
+        $model          = new DashboardModel();
+        $parent         = $model->getParentByUserId((int) session()->get('user_id'));
+        $parentId       = (int) ($parent['parent_id'] ?? 0);
+        $linkedChildren = $model->getLinkedStudents($parentId);
+        $child          = $model->getLinkedStudent($parentId);
+        $childId        = (int) ($child['student_id'] ?? 0);
 
         return $this->renderPage(
             $model,
@@ -32,22 +33,28 @@ class Home extends BaseController
                 'announcement_tbl',
             ],
             [
-                'parent' => $parent,
-                'linkedChildren' => $linkedChildren,
-                'child' => $child,
-                'enrollment' => $childId > 0 ? $model->getLatestEnrollment($childId) : null,
-                'announcements' => $model->getAnnouncements(),
+                'parent'           => $parent,
+                'linkedChildren'   => $linkedChildren,
+                'child'            => $child,
+                'profile'          => $childId > 0 ? $model->getStudentProfile($childId) : null,
+                'enrollment'       => $childId > 0 ? $model->getLatestEnrollment($childId) : null,
+                'attendanceSummary' => $childId > 0 ? $model->getAttendanceSummary($childId) : [],
+                'attendanceRows'   => $childId > 0 ? $model->getAttendanceRows($childId, 5) : [],
+                'grades'           => $childId > 0 ? $model->getGradeRows($childId) : [],
+                'bookReservations' => $parentId > 0 ? $model->getBookReservations($parentId, 5) : [],
+                'announcements'    => $model->getAnnouncements(),
             ]
         );
     }
 
     public function childInformation()
     {
-        $model = new DashboardModel();
-        $parent = $model->getParentByUserId((int) session()->get('user_id'));
-        $linkedChildren = $model->getLinkedStudents((int) ($parent['parent_id'] ?? 0));
-        $child = $model->getLinkedStudent((int) ($parent['parent_id'] ?? 0));
-        $childId = (int) ($child['student_id'] ?? 0);
+        $model          = new DashboardModel();
+        $parent         = $model->getParentByUserId((int) session()->get('user_id'));
+        $parentId       = (int) ($parent['parent_id'] ?? 0);
+        $linkedChildren = $model->getLinkedStudents($parentId);
+        $child          = $model->getLinkedStudent($parentId);
+        $childId        = (int) ($child['student_id'] ?? 0);
 
         return $this->renderPage(
             $model,
@@ -64,10 +71,13 @@ class Home extends BaseController
                 'students_profile_tbl',
             ],
             [
-                'parent' => $parent,
+                'parent'      => $parent,
                 'linkedChildren' => $linkedChildren,
-                'child' => $child,
-                'profile' => $childId > 0 ? $model->getStudentProfile($childId) : null,
+                'child'       => $child,
+                'profile'     => $childId > 0 ? $model->getStudentProfile($childId) : null,
+                'credentials' => $childId > 0 ? $model->getCredentialStatus($childId) : null,
+                'guardians'   => $childId > 0 ? $model->getGuardians($childId) : [],
+                'enrollment'  => $childId > 0 ? $model->getLatestEnrollment($childId) : null,
             ]
         );
     }

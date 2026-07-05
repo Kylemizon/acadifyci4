@@ -26,6 +26,7 @@
   $payments = is_array($studentProfile['payment_summary'] ?? null) ? $studentProfile['payment_summary'] : [];
   $documents = is_array($studentProfile['documents'] ?? null) ? $studentProfile['documents'] : [];
   $enrollmentForm = is_array($studentProfile['enrollment_form'] ?? null) ? $studentProfile['enrollment_form'] : [];
+  $requirementUploads = is_array($studentProfile['requirement_uploads'] ?? null) ? $studentProfile['requirement_uploads'] : [];
   $gradeLevels = is_array($gradeLevels ?? null) ? $gradeLevels : [];
   $sections = is_array($sections ?? null) ? $sections : [];
   $subjectGrades = is_array($studentProfile['subject_grade_rows'] ?? null) ? $studentProfile['subject_grade_rows'] : [];
@@ -56,6 +57,14 @@
 
 <div class="container">
   <div class="page-inner">
+    <?php if (session()->getFlashdata('success')): ?>
+      <div class="alert alert-success"><?= esc((string) session()->getFlashdata('success')) ?></div>
+    <?php endif; ?>
+
+    <?php if (session()->getFlashdata('error')): ?>
+      <div class="alert alert-danger"><?= esc((string) session()->getFlashdata('error')) ?></div>
+    <?php endif; ?>
+
     <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
       <div>
         <h3 class="fw-bold mb-1"><?= esc($title) ?></h3>
@@ -188,34 +197,6 @@
         overflow-y: auto;
       }
 
-      .doc-list {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-      }
-
-      .doc-list li {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 0.45rem 0;
-        border-bottom: 1px solid #f1f3f5;
-      }
-
-      .doc-list li:last-child {
-        border-bottom: 0;
-      }
-
-      .doc-status-ok {
-        color: #198754;
-        font-weight: 600;
-      }
-
-      .doc-status-missing {
-        color: #dc3545;
-        font-weight: 600;
-      }
-
       .enrollment-ready-preview .print-paper {
         font-family: Arial, Helvetica, sans-serif;
         background: #fff;
@@ -244,7 +225,7 @@
 
       .enrollment-ready-preview .logo-box {
         grid-area: logo;
-        margin-left: 450px;
+        margin-left: 200px;
       }
 
       .enrollment-ready-preview .header-main {
@@ -254,7 +235,7 @@
 
       .enrollment-ready-preview .header-photo {
         grid-area: photo;
-        margin-right: 300px;
+        margin-right: 200px;
       }
 
       .enrollment-ready-preview .logo-box img {
@@ -718,322 +699,32 @@
     </ul>
 
     <div class="tab-content">
-      <div class="tab-pane fade show active" id="studentTabProfile" role="tabpanel">
-        <div class="row g-3">
-          <div class="col-12">
-            <div class="profile-card">
-              <h6 class="fw-bold mb-3">Personal Information</h6>
-              <div class="profile-grid">
-                <div><span class="student-modal-label">First Name</span><div class="fw-semibold"><?= esc((string) ($studentProfile['first_name'] ?? 'N/A')) ?></div></div>
-                <div><span class="student-modal-label">Middle Name</span><div class="fw-semibold"><?= esc((string) ($studentProfile['mid_name'] ?? 'N/A')) ?></div></div>
-                <div><span class="student-modal-label">Last Name</span><div class="fw-semibold"><?= esc((string) ($studentProfile['last_name'] ?? 'N/A')) ?></div></div>
-                <div><span class="student-modal-label">Address</span><div class="fw-semibold"><?= esc((string) ($studentProfile['address'] ?? 'N/A')) ?></div></div>
-                <div><span class="student-modal-label">Birthdate</span><div class="fw-semibold"><?= esc((string) ($studentProfile['birth_date'] ?? 'N/A')) ?></div></div>
-                <div><span class="student-modal-label">Birthplace</span><div class="fw-semibold"><?= esc((string) ($studentProfile['birth_place'] ?? 'N/A')) ?></div></div>
-                <div><span class="student-modal-label">Age</span><div class="fw-semibold"><?= esc($ageText) ?></div></div>
-                <div><span class="student-modal-label">Guardian Contact</span><div class="fw-semibold"><?= esc((string) ($studentProfile['guardian_contact'] ?? 'N/A')) ?></div></div>
-              </div>
-            </div>
-          </div>
+      <?= view('Admin/Student Management/tabs/profile', [
+        'studentProfile' => $studentProfile,
+        'ageText' => $ageText,
+        'enrollmentForm' => $enrollmentForm,
+        'dateOfFilling' => $dateOfFilling,
+        'schoolYearDisplay' => $schoolYearDisplay,
+        'isNew' => $isNew,
+        'isOld' => $isOld,
+        'logoUrl' => $logoUrl,
+        'enrollPhotoUrl' => $enrollPhotoUrl,
+        'checkMark' => $checkMark,
+      ]) ?>
 
-          <div class="col-12">
-            <div class="profile-card">
-              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-                <h6 class="fw-bold mb-0">Enrollment Form Preview</h6>
-                <div class="d-flex gap-2">
-                  <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#editStudentModal">
-                    <i class="fas fa-edit me-1"></i>Edit
-                  </button>
-                  <button type="button" class="btn btn-outline-primary btn-sm" onclick="printEnrollmentProfileDialog();">
-                    <i class="fas fa-print me-1"></i>Print
-                  </button>
-                  <button type="button" class="btn btn-primary btn-sm" onclick="printEnrollmentProfile();">
-                    <i class="fas fa-file-pdf me-1"></i>Download PDF
-                  </button>
-                </div>
-              </div>
-              <?php if (! empty($enrollmentForm)): ?>
-                <div class="enrollment-ready-preview">
-                  <div class="print-paper">
-                    <div class="form-header">
-                      <div class="logo-box">
-                        <img src="<?= esc($logoUrl) ?>" alt="School Logo" />
-                      </div>
-                      <div class="header-main">
-                        <div class="school-name">The Lovelace Academy</div>
-                        <div class="school-meta">
-                          Parang, Calapan City Oriental Mindoro<br>
-                          Contact Nos. 0949-3631-418 / 0977-7021-761<br>
-                          Email: thelovelaceacademy@gmail.com
-                        </div>
-                        <div class="form-title">ENROLLMENT FORM</div>
-                        <div class="form-subtitle">Talaan ng Pagpapatala</div>
-                      </div>
-                      <div class="header-photo">
-                        <?php if ($enrollPhotoUrl !== ''): ?>
-                          <img src="<?= esc($enrollPhotoUrl) ?>" alt="Student 2x2" class="photo-2x2" />
-                        <?php else: ?>
-                          <div class="photo-2x2 d-flex align-items-center justify-content-center text-muted"><i class="fas fa-user"></i></div>
-                        <?php endif; ?>
-                      </div>
-                    </div>
+      <?= view('Admin/Student Management/tabs/academic', ['studentProfile' => $studentProfile, 'subjectGrades' => $subjectGrades]) ?>
 
-                    <div class="line-row">
-                      <div>
-                        <div class="filing-row">
-                          <span class="filing-date"><span class="filing-label">DATE OF FILLING:</span><span class="result-underline"><?= esc($dateOfFilling !== '' ? $dateOfFilling : '____________________') ?></span></span>
-                          <span class="filing-sy"><span class="filing-label">For S.Y.:</span><span class="result-underline"><?= esc($schoolYearDisplay !== '' ? $schoolYearDisplay : '_________-________') ?></span></span>
-                        </div>
-                      </div>
-                    </div>
+      <?= view('Admin/Student Management/tabs/attendance', ['attendance' => $attendance]) ?>
 
-                    <div class="section-title student-info-title">Student's Information</div>
-                    <div class="line-row">
-                      <div>
-                        <div class="field no-line student-type-options">
-                          <span class="student-type-item"><span class="student-type-box"><?= $isNew ? 'X' : '' ?></span>NEW STUDENT</span>
-                          <span class="student-type-item"><span class="student-type-box"><?= $isOld ? 'X' : '' ?></span>OLD STUDENT</span>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="line-row">
-                      <div>
-                        <div class="field no-line"><strong>LRN:</strong><span class="result-underline lrn-underline"><?= esc((string) ($studentProfile['lrn'] ?? '')) ?></span></div>
-                      </div>
-                    </div>
-                    <div class="line-row">
-                      <div>
-                        <div class="field no-line"><strong>First Name:</strong><span class="result-underline firstname-underline"><?= esc((string) ($studentProfile['first_name'] ?? '')) ?></span></div>
-                      </div>
-                      <div>
-                        <div class="field no-line"><strong>Nickname:</strong><span class="result-underline nickname-underline"><?= esc((string) ($enrollmentForm['nickname'] ?? '')) ?></span></div>
-                      </div>
-                    </div>
-                    <div class="line-row">
-                      <div>
-                        <div class="field no-line"><strong>Middle Name:</strong><span class="result-underline middlename-underline"><?= esc((string) ($studentProfile['mid_name'] ?? '')) ?></span></div>
-                      </div>
-                    </div>
-                    <div class="line-row">
-                      <div>
-                        <div class="field no-line"><strong>Last Name:</strong><span class="result-underline lastname-underline"><?= esc((string) ($studentProfile['last_name'] ?? '')) ?></span></div>
-                      </div>
-                    </div>
-                    <div class="line-row">
-                      <div>
-                        <div class="field no-line inline-label-result"><strong>Address:</strong><span class="result-underline address-underline"><?= esc((string) ($studentProfile['address'] ?? '')) ?></span></div>
-                      </div>
-                    </div>
-                    <div class="line-row">
-                      <div>
-                        <div class="field no-line inline-label-result"><strong>Birthdate:</strong><span class="result-underline birthdate-underline"><?= esc((string) ($studentProfile['birth_date'] ?? '')) ?></span></div>
-                      </div>
-                      <div>
-                        <div class="field no-line"><strong>Age:</strong> <span class="result-underline age-underline"><?= esc($ageText) ?></span> &nbsp; <strong>Gender:</strong> <span class="result-underline gender-underline"><?= esc((string) ($studentProfile['gender'] ?? '')) ?></span></div>
-                      </div>
-                    </div>
-                    <div class="line-row">
-                      <div>
-                        <div class="field no-line inline-label-result"><strong>Birthplace:</strong><span class="result-underline birthplace-underline"><?= esc((string) ($studentProfile['birth_place'] ?? '')) ?></span></div>
-                      </div>
-                    </div>
-                    <div class="line-row">
-                      <div>
-                        <div class="field no-line inline-label-result"><strong>Last School Attended:</strong><span class="result-underline lastschoolattended-underline"><?= esc((string) ($enrollmentForm['last_school_attended'] ?? '')) ?></span></div>
-                      </div>
-                      <div>
-                        <div class="field no-line inline-label-result"><strong>School Year:</strong><span class="result-underline schoolyear-underline"><?= esc((string) ($enrollmentForm['last_school_year'] ?? '')) ?></span></div>
-                      </div>
-                    </div>
-                    <div class="line-row">
-                      <div>
-                        <div class="field no-line inline-label-result"><strong>General Average:</strong><span class="result-underline generalaverage-underline"><?= esc((string) ($studentProfile['general_average'] ?? '')) ?></span></div>
-                      </div>
-                    </div>
-                    <div class="line-row">
-                      <div>
-                        <div class="field no-line inline-label-result"><strong>Grade Level to Enroll:</strong><span class="result-underline gradelevel-underline"><?= esc((string) ($studentProfile['grade_name'] ?? '')) ?></span></div>
-                      </div>
-                    </div>
-                    <div class="line-row">
-                      <div>
-                        <div class="field no-line inline-label-result"><strong>4Ps Status:</strong><span class="result-underline fourps-underline"><?= esc((string) ($enrollmentForm['four_ps_member'] ?? '')) ?></span></div>
-                      </div>
-                    </div>
+      <?= view('Admin/Student Management/tabs/payments', ['payments' => $payments, 'formatMoney' => $formatMoney]) ?>
 
-                    <div class="section-title student-info-title">Parents / Guardian Information</div>
-                    <div class="line-row">
-                      <div>
-                        <div class="field no-line inline-label-result"><strong>Father Name:</strong><span class="result-underline father-name-underline"><?= esc((string) ($studentProfile['father_name'] ?? '')) ?></span></div>
-                      </div>
-                      <div>
-                        <div class="field no-line inline-label-result"><strong>Occupation:</strong><span class="result-underline father-occupation-underline"><?= esc((string) ($enrollmentForm['father_occupation'] ?? '')) ?></span></div>
-                      </div>
-                    </div>
-                    <div class="line-row">
-                      <div>
-                        <div class="field no-line inline-label-result"><strong>Contact:</strong><span class="result-underline father-contact-underline"><?= esc((string) ($studentProfile['father_contact'] ?? '')) ?></span></div>
-                      </div>
-                    </div>
-                    <div class="line-row">
-                      <div>
-                        <div class="field no-line inline-label-result"><strong>Mother Name:</strong><span class="result-underline mother-name-underline"><?= esc((string) ($studentProfile['mother_name'] ?? '')) ?></span></div>
-                      </div>
-                      <div>
-                        <div class="field no-line inline-label-result"><strong>Occupation:</strong><span class="result-underline mother-occupation-underline"><?= esc((string) ($enrollmentForm['mother_occupation'] ?? '')) ?></span></div>
-                      </div>
-                    </div>
-                    <div class="line-row">
-                      <div>
-                        <div class="field no-line inline-label-result"><strong>Contact:</strong><span class="result-underline mother-contact-underline"><?= esc((string) ($studentProfile['mother_contact'] ?? '')) ?></span></div>
-                      </div>
-                    </div>
-                    <br>
-                    <div class="line-row">
-                      <div>
-                        <div class="field no-line inline-label-result"><strong>Guardian (if any):</strong><span class="result-underline guardian-name-underline"><?= esc((string) ($studentProfile['guardian_name'] ?? '')) ?></span></div>
-                      </div>
-                      <div>
-                        <div class="field no-line inline-label-result"><strong>Occupation:</strong><span class="result-underline guardian-occupation-underline"><?= esc((string) ($enrollmentForm['guardian_occupation'] ?? '')) ?></span></div>
-                      </div>
-                    </div>
-                    <div class="line-row">
-                      <div>
-                        <div class="field no-line inline-label-result"><strong>Relationship:</strong><span class="result-underline guardian-relationship-underline"><?= esc((string) ($studentProfile['relationship'] ?? '')) ?></span></div>
-                      </div>
-                      <div>
-                        <div class="field no-line inline-label-result"><strong>Contact No.:</strong><span class="result-underline guardian-contact-underline"><?= esc((string) ($studentProfile['guardian_contact'] ?? '')) ?></span></div>
-                      </div>
-                    </div>
-
-                    <div class="section-title student-info-title">Credentials Presented</div>
-                    <div class="checks">
-                      <div class="check-item"><span class="check-mark"><?= esc($checkMark($enrollmentForm['birth_certificate'] ?? 0)) ?></span>Birth Certificate</div>
-                      <div class="check-item"><span class="check-mark"><?= esc($checkMark($enrollmentForm['municipal_birth_certificate'] ?? 0)) ?></span>Municipal Birth Certificate</div>
-                      <div class="check-item"><span class="check-mark"><?= esc($checkMark($enrollmentForm['sf10'] ?? 0)) ?></span>SF10</div>
-                      <div class="check-item"><span class="check-mark"><?= esc($checkMark($enrollmentForm['sf9'] ?? 0)) ?></span>SF9</div>
-                      <div class="check-item"><span class="check-mark"><?= esc($checkMark($enrollmentForm['diploma'] ?? 0)) ?></span>Diploma</div>
-                      <div class="check-item"><span class="check-mark"><?= esc($checkMark($enrollmentForm['good_moral'] ?? 0)) ?></span>Good Moral</div>
-                      <div class="check-item"><span class="check-mark"><?= esc($checkMark($enrollmentForm['form_138'] ?? 0)) ?></span>Form 138</div>
-                    </div>
-
-                    <div class="section-title student-info-title">For Incoming Grade 1</div>
-                    <div class="checks">
-                      <div class="check-item"><span class="check-mark"><?= esc($checkMark($enrollmentForm['for_grade1_ecd'] ?? 0)) ?></span>ECD</div>
-                      <div class="check-item"><span class="check-mark"><?= esc($checkMark($enrollmentForm['for_grade1_sf9'] ?? 0)) ?></span>SF9</div>
-                      <div class="check-item"><span class="check-mark"><?= esc($checkMark($enrollmentForm['for_grade1_sf10'] ?? 0)) ?></span>SF10</div>
-                      <div class="check-item"><span class="check-mark"><?= esc($checkMark($enrollmentForm['for_grade1_diploma'] ?? 0)) ?></span>Diploma</div>
-                      <div class="check-item"><span class="check-mark"><?= esc($checkMark($enrollmentForm['for_grade1_birth_certificate'] ?? 0)) ?></span>Birth Certificate</div>
-                    </div>
-
-                    <div class="signature-row">
-                      <div>
-                        <div class="signature-line">Signature of Enrollee/Student over Printed Name</div>
-                        <div class="signature-line">Assessed by: Assigned Teacher</div>
-                      </div>
-                      <div>
-                        <div class="signature-line">Signature of Parent/Guardian over Printed Name</div>
-                        <div class="signature-line">Approved by: School Principal</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              <?php else: ?>
-                <div class="text-muted">No enrollment form data available.</div>
-              <?php endif; ?>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="tab-pane fade" id="studentTabAcademic" role="tabpanel">
-        <div class="row g-3">
-          <div class="col-12">
-            <div class="profile-card">
-              <h6 class="fw-bold mb-3">Academic Information</h6>
-              <div class="profile-grid">
-                <div><span class="student-modal-label">Grade Level</span><div class="fw-semibold"><?= esc((string) ($studentProfile['grade_name'] ?? 'N/A')) ?></div></div>
-                <div><span class="student-modal-label">Section</span><div class="fw-semibold"><?= esc((string) ($studentProfile['section_name'] ?? 'N/A')) ?></div></div>
-                <div><span class="student-modal-label">School Year</span><div class="fw-semibold"><?= esc((string) ($studentProfile['school_year'] ?? 'N/A')) ?></div></div>
-                <div><span class="student-modal-label">Enrollment Date</span><div class="fw-semibold"><?= esc((string) ($studentProfile['enrollment_date'] ?? 'N/A')) ?></div></div>
-                <div><span class="student-modal-label">Adviser / Class Teacher</span><div class="fw-semibold"><?= esc((string) ($studentProfile['assigned_teacher'] ?? 'Not assigned')) ?></div></div>
-              </div>
-            </div>
-          </div>
-          <div class="col-12">
-            <div class="profile-card">
-              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-                <h6 class="fw-bold mb-0">Subjects & Grades</h6>
-                <div class="small text-muted">General Average: <strong><?= esc(number_format((float) ($studentProfile['general_average'] ?? 0), 2)) ?></strong></div>
-              </div>
-              <div class="table-responsive">
-                <table class="table table-sm align-middle mb-0">
-                  <thead>
-                    <tr>
-                      <th>Subject Name</th>
-                      <th>Teacher</th>
-                      <th class="text-center">Grade</th>
-                      <th class="text-center">Remarks</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <?php if (empty($subjectGrades)): ?>
-                      <tr>
-                        <td colspan="4" class="text-center text-muted py-3">No subject grades available.</td>
-                      </tr>
-                    <?php else: ?>
-                      <?php foreach ($subjectGrades as $subjectGrade): ?>
-                        <?php $remarks = (string) ($subjectGrade['remarks'] ?? 'N/A'); ?>
-                        <tr>
-                          <td><?= esc((string) ($subjectGrade['subject_name'] ?? 'N/A')) ?></td>
-                          <td><?= esc((string) ($subjectGrade['teacher_name'] ?? 'Not assigned')) ?></td>
-                          <td class="text-center"><?= esc(number_format((float) ($subjectGrade['grade'] ?? 0), 2)) ?></td>
-                          <td class="text-center">
-                            <span class="badge <?= $remarks === 'Passed' ? 'bg-success' : 'bg-danger' ?>"><?= esc($remarks) ?></span>
-                          </td>
-                        </tr>
-                      <?php endforeach; ?>
-                    <?php endif; ?>
-                  </tbody>
-                </table>
-              </div>
-              <div class="mt-2 small">
-                Honors: <strong><?= esc(trim((string) ($studentProfile['honors'] ?? '')) !== '' ? (string) $studentProfile['honors'] : 'None') ?></strong>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="tab-pane fade" id="studentTabAttendance" role="tabpanel">
-        <div class="row g-3">
-          <div class="col-sm-6 col-lg-3"><div class="profile-stat-card"><div class="student-modal-label">Total Present</div><div class="profile-stat-value"><?= (int) ($attendance['present'] ?? 0) ?></div></div></div>
-          <div class="col-sm-6 col-lg-3"><div class="profile-stat-card"><div class="student-modal-label">Total Absent</div><div class="profile-stat-value"><?= (int) ($attendance['absent'] ?? 0) ?></div></div></div>
-          <div class="col-sm-6 col-lg-3"><div class="profile-stat-card"><div class="student-modal-label">Late Count</div><div class="profile-stat-value"><?= (int) ($attendance['late'] ?? 0) ?></div></div></div>
-          <div class="col-sm-6 col-lg-3"><div class="profile-stat-card"><div class="student-modal-label">Attendance %</div><div class="profile-stat-value"><?= esc(number_format((float) ($attendance['attendance_percentage'] ?? 0), 2)) ?>%</div></div></div>
-        </div>
-      </div>
-
-      <div class="tab-pane fade" id="studentTabPayments" role="tabpanel">
-        <div class="row g-3">
-          <div class="col-sm-6 col-lg-3"><div class="profile-stat-card"><div class="student-modal-label">Total Fees</div><div class="profile-stat-value">P<?= esc($formatMoney($payments['total_fees'] ?? 0)) ?></div></div></div>
-          <div class="col-sm-6 col-lg-3"><div class="profile-stat-card"><div class="student-modal-label">Paid Amount</div><div class="profile-stat-value">P<?= esc($formatMoney($payments['paid_amount'] ?? 0)) ?></div></div></div>
-          <div class="col-sm-6 col-lg-3"><div class="profile-stat-card"><div class="student-modal-label">Remaining Balance</div><div class="profile-stat-value">P<?= esc($formatMoney($payments['remaining_balance'] ?? 0)) ?></div></div></div>
-          <div class="col-sm-6 col-lg-3"><div class="profile-stat-card"><div class="student-modal-label">Payment Status</div><div class="profile-stat-value fs-6"><?= esc((string) ($payments['payment_status'] ?? 'Not available')) ?></div></div></div>
-        </div>
-      </div>
-
-      <div class="tab-pane fade" id="studentTabDocuments" role="tabpanel">
-        <div class="profile-card">
-          <h6 class="fw-bold mb-2">Enrollment Requirements</h6>
-          <ul class="doc-list">
-            <li><span>Birth Certificate</span><span class="<?= ! empty($documents['birth_certificate']) ? 'doc-status-ok' : 'doc-status-missing' ?>"><?= ! empty($documents['birth_certificate']) ? '✔' : '❌' ?></span></li>
-            <li><span>Report Card</span><span class="<?= ! empty($documents['report_card']) ? 'doc-status-ok' : 'doc-status-missing' ?>"><?= ! empty($documents['report_card']) ? '✔' : '❌' ?></span></li>
-            <li><span>Good Moral</span><span class="<?= ! empty($documents['good_moral']) ? 'doc-status-ok' : 'doc-status-missing' ?>"><?= ! empty($documents['good_moral']) ? '✔' : '❌' ?></span></li>
-            <li><span>ID Picture</span><span class="<?= ! empty($documents['id_picture']) ? 'doc-status-ok' : 'doc-status-missing' ?>"><?= ! empty($documents['id_picture']) ? '✔' : '❌' ?></span></li>
-          </ul>
-        </div>
-      </div>
+      <?= view('Admin/Student Management/tabs/documents', [
+        'studentId' => (int) ($studentProfile['student_id'] ?? 0),
+        'documents' => $documents,
+        'enrollmentForm' => $enrollmentForm,
+        'requirementUploads' => $requirementUploads,
+        'enrollPhotoUrl' => $enrollPhotoUrl,
+      ]) ?>
     </div>
   </div>
 </div>
@@ -1244,7 +935,7 @@
             </div>
             <div class="col-md-2">
               <label class="form-label">Relationship</label>
-              <input type="text" name="relationship" class="form-control" value="<?= esc($formValue('relationship', $studentProfile['relationship'] ?? '')) ?>">
+              <input type="text" name="relationship" class="form-control" value="<?= esc($formValue('relationship', $studentProfile['relationship'] ?? ($studentProfile['guardian_role'] ?? ''))) ?>">
             </div>
             <div class="col-md-2">
               <label class="form-label">Guardian Contact</label>
@@ -1551,5 +1242,3 @@
     return { printWrapper, printHtml };
   }
 </script>
-
-

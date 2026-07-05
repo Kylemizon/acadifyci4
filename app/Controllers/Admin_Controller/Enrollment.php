@@ -4,14 +4,48 @@ namespace App\Controllers\Admin_Controller;
 
 use App\Controllers\BaseController;
 use App\Models\Admin_Models\Enrollemt_Models;
+use App\Models\Admin_Models\RoomModel;
 
 class Enrollment extends BaseController
 {
     private const ALLOWED_PHOTO_EXTENSIONS = ['jpg', 'jpeg', 'png', 'webp'];
+    private const ALLOWED_REQUIREMENT_EXTENSIONS = ['jpg', 'jpeg', 'png', 'webp', 'pdf'];
+    private const REQUIREMENT_UPLOAD_DIR = 'uploads/enrollment_requirements';
+    private const REQUIREMENT_UPLOAD_FIELD_PREFIX = 'requirement_upload_';
+    private const REQUIREMENT_GROUPS = [
+        [
+            'title' => 'Credentials Presented',
+            'items' => [
+                ['code' => 'birth_certificate', 'label' => 'Birth Certificate'],
+                ['code' => 'municipal_birth_certificate', 'label' => 'Municipal Birth Certificate'],
+                ['code' => 'sf10', 'label' => 'SF10'],
+                ['code' => 'sf9', 'label' => 'SF9'],
+                ['code' => 'diploma', 'label' => 'Diploma'],
+            ],
+        ],
+        [
+            'title' => 'Transfer Credentials',
+            'items' => [
+                ['code' => 'good_moral', 'label' => 'Good Moral Certificate'],
+                ['code' => 'form_138', 'label' => 'Form 138'],
+            ],
+        ],
+        [
+            'title' => 'For Incoming Grade 1',
+            'items' => [
+                ['code' => 'for_grade1_ecd', 'label' => 'ECD'],
+                ['code' => 'for_grade1_sf9', 'label' => 'SF9'],
+                ['code' => 'for_grade1_sf10', 'label' => 'SF10'],
+                ['code' => 'for_grade1_diploma', 'label' => 'Diploma'],
+                ['code' => 'for_grade1_birth_certificate', 'label' => 'Birth Certificate'],
+            ],
+        ],
+    ];
 
     public function index()
     {
         $model = new Enrollemt_Models();
+        $roomModel = new RoomModel();
         $studentId = (int) $this->request->getGet('student_id');
         $prefill = [];
 
@@ -25,8 +59,10 @@ class Enrollment extends BaseController
             . view('Admin/Enrollment/new_enrollment', [
                 'gradeLevels' => $model->getGradeLevels(),
                 'sections' => $model->getSections(),
+                'rooms' => $roomModel->getRooms(),
                 'defaultSchoolYear' => $this->getDefaultSchoolYear(),
                 'prefill' => $prefill,
+                'requirementGroups' => $this->getRequirementGroups(),
             ])
             . view('Admin/Templates/footer');
     }
@@ -58,16 +94,26 @@ class Enrollment extends BaseController
             return redirect()->back()->withInput()->with('error', $photoError);
         }
 
-        $studentData = $this->buildStudentData($assignedGradeLevelId, $assignedSectionId);
+        [$requirementUploads, $requirementUploadError, $requirementUploadPaths] = $this->handleRequirementUploads();
+
+        if ($requirementUploadError !== null) {
+            $this->deleteUploadedPhoto($photoPath);
+            $this->deleteUploadedRequirementFiles($requirementUploadPaths);
+
+            return redirect()->back()->withInput()->with('error', $requirementUploadError);
+        }
+
+        $studentData = $this->buildStudentData();
         $profileData = $this->buildProfileData($photoPath);
         $guardiansData = $this->buildGuardiansData();
         $credentialData = $this->buildCredentialData();
         $enrollmentData = $this->buildEnrollmentData($assignedGradeLevelId, $assignedSectionId);
 
-        $result = $model->createEnrollmentRecord($studentData, $profileData, $guardiansData, $credentialData, $enrollmentData);
+        $result = $model->createEnrollmentRecord($studentData, $profileData, $guardiansData, $credentialData, $enrollmentData, $requirementUploads, $this->post('school_year'));
 
         if (! ($result['success'] ?? false)) {
             $this->deleteUploadedPhoto($photoPath);
+            $this->deleteUploadedRequirementFiles($requirementUploadPaths);
 
             return redirect()->back()->withInput()->with('error', 'Unable to save enrollment. Please try again.');
         }
@@ -128,6 +174,42 @@ class Enrollment extends BaseController
             ->setBody((string) file_get_contents($photoAbsolutePath));
     }
 
+    public function requirementFile(string $fileName)
+    {
+        $safeName = basename($fileName);
+
+        if ($safeName !== $fileName) {
+            return $this->response->setStatusCode(404);
+        }
+
+        $extension = strtolower((string) pathinfo($safeName, PATHINFO_EXTENSION));
+
+        if (! in_array($extension, self::ALLOWED_REQUIREMENT_EXTENSIONS, true)) {
+            return $this->response->setStatusCode(404);
+        }
+
+        $absolutePath = WRITEPATH . 'uploads/enrollment_requirements/' . $safeName;
+
+        if (! is_file($absolutePath)) {
+            return $this->response->setStatusCode(404);
+        }
+
+        $mimeMap = [
+            'jpg'  => 'image/jpeg',
+            'jpeg' => 'image/jpeg',
+            'png'  => 'image/png',
+            'webp' => 'image/webp',
+            'pdf'  => 'application/pdf',
+        ];
+
+        $mimeType = $mimeMap[$extension] ?? 'application/octet-stream';
+
+        return $this->response
+            ->setHeader('Cache-Control', 'public, max-age=86400')
+            ->setContentType($mimeType)
+            ->setBody((string) file_get_contents($absolutePath));
+    }
+
     public function history()
     {
         $model = new Enrollemt_Models();
@@ -158,6 +240,11 @@ class Enrollment extends BaseController
         $year = (int) date('Y');
 
         return $year . '-' . ($year + 1);
+    }
+
+    private function getRequirementGroups(): array
+    {
+        return self::REQUIREMENT_GROUPS;
     }
 
     private function renderEnrollmentPage(string $viewName, array $data = [])
@@ -233,19 +320,19 @@ class Enrollment extends BaseController
             ],
             'father_first_name' => [
                 'label' => 'Father First Name',
-                'rules' => 'permit_empty|max_length[50]',
+                'rules' => 'required|max_length[50]|regex_match[/^[A-Za-z][A-Za-z\s\.\'\-]*$/]',
             ],
             'father_middle_name' => [
                 'label' => 'Father Middle Name',
-                'rules' => 'permit_empty|max_length[100]',
+                'rules' => 'required|max_length[100]|regex_match[/^[A-Za-z][A-Za-z\s\.\'\-]*$/]',
             ],
             'father_last_name' => [
                 'label' => 'Father Last Name',
-                'rules' => 'permit_empty|max_length[50]',
+                'rules' => 'required|max_length[50]|regex_match[/^[A-Za-z][A-Za-z\s\.\'\-]*$/]',
             ],
             'father_occupation' => [
                 'label' => 'Father Occupation',
-                'rules' => 'permit_empty|max_length[100]',
+                'rules' => 'required|max_length[100]|regex_match[/^[A-Za-z][A-Za-z\s\.\'\-]*$/]',
             ],
             'father_contact' => [
                 'label' => 'Father Contact',
@@ -253,19 +340,19 @@ class Enrollment extends BaseController
             ],
             'mother_first_name' => [
                 'label' => 'Mother First Name',
-                'rules' => 'permit_empty|max_length[50]',
+                'rules' => 'required|max_length[50]|regex_match[/^[A-Za-z][A-Za-z\s\.\'\-]*$/]',
             ],
             'mother_middle_name' => [
                 'label' => 'Mother Middle Name',
-                'rules' => 'permit_empty|max_length[100]',
+                'rules' => 'required|max_length[100]|regex_match[/^[A-Za-z][A-Za-z\s\.\'\-]*$/]',
             ],
             'mother_last_name' => [
                 'label' => 'Mother Last Name',
-                'rules' => 'permit_empty|max_length[50]',
+                'rules' => 'required|max_length[50]|regex_match[/^[A-Za-z][A-Za-z\s\.\'\-]*$/]',
             ],
             'mother_occupation' => [
                 'label' => 'Mother Occupation',
-                'rules' => 'permit_empty|max_length[100]',
+                'rules' => 'required|max_length[100]|regex_match[/^[A-Za-z][A-Za-z\s\.\'\-]*$/]',
             ],
             'mother_contact' => [
                 'label' => 'Mother Contact',
@@ -273,27 +360,23 @@ class Enrollment extends BaseController
             ],
             'guardian_first_name' => [
                 'label' => 'Guardian First Name',
-                'rules' => 'permit_empty|max_length[50]',
+                'rules' => 'required|max_length[50]|regex_match[/^[A-Za-z][A-Za-z\s\.\'\-]*$/]',
             ],
             'guardian_middle_name' => [
                 'label' => 'Guardian Middle Name',
-                'rules' => 'permit_empty|max_length[100]',
+                'rules' => 'required|max_length[100]|regex_match[/^[A-Za-z][A-Za-z\s\.\'\-]*$/]',
             ],
             'guardian_last_name' => [
                 'label' => 'Guardian Last Name',
-                'rules' => 'permit_empty|max_length[50]',
+                'rules' => 'required|max_length[50]|regex_match[/^[A-Za-z][A-Za-z\s\.\'\-]*$/]',
             ],
             'guardian_role' => [
                 'label' => 'Guardian Role',
-                'rules' => 'permit_empty|in_list[Father,Mother,Guardian,Other]',
+                'rules' => 'required|in_list[Father,Mother,Guardian,Other]',
             ],
             'guardian_occupation' => [
                 'label' => 'Guardian Occupation',
-                'rules' => 'permit_empty|max_length[100]',
-            ],
-            'relationship' => [
-                'label' => 'Relationship',
-                'rules' => 'permit_empty|max_length[100]',
+                'rules' => 'required|max_length[100]|regex_match[/^[A-Za-z][A-Za-z\s\.\'\-]*$/]',
             ],
             'guardian_contact' => [
                 'label' => 'Guardian Contact',
@@ -343,7 +426,6 @@ class Enrollment extends BaseController
             'father_first_name',
             $this->buildNameFromParts('father_first_name', 'father_middle_name', 'father_last_name'),
             $this->post('father_occupation'),
-            'father_contact',
             $this->post('father_contact')
         );
 
@@ -353,7 +435,6 @@ class Enrollment extends BaseController
             'mother_first_name',
             $this->buildNameFromParts('mother_first_name', 'mother_middle_name', 'mother_last_name'),
             $this->post('mother_occupation'),
-            'mother_contact',
             $this->post('mother_contact')
         );
 
@@ -363,21 +444,10 @@ class Enrollment extends BaseController
             'guardian_first_name',
             $this->buildNameFromParts('guardian_first_name', 'guardian_middle_name', 'guardian_last_name'),
             $this->post('guardian_occupation'),
-            'guardian_contact',
             $this->post('guardian_contact'),
-            'relationship',
-            $this->post('relationship'),
             'guardian_role',
             $this->post('guardian_role')
         );
-
-        if (! $this->hasAtLeastOneCompleteGuardianContact()) {
-            $this->setFieldError(
-                $errors,
-                '__global_guardian',
-                'Please provide at least one parent or guardian with both name and contact number.'
-            );
-        }
 
         return $errors;
     }
@@ -388,14 +458,11 @@ class Enrollment extends BaseController
         string $nameKey,
         string $fullName,
         string $occupation,
-        string $contactKey,
         string $contactNumber,
-        string $relationshipKey = '',
-        string $relationship = '',
         string $roleKey = '',
         string $role = ''
     ): void {
-        $hasAnyValue = $fullName !== '' || $occupation !== '' || $contactNumber !== '' || $relationship !== '';
+        $hasAnyValue = $fullName !== '' || $occupation !== '' || $contactNumber !== '';
 
         if (! $hasAnyValue) {
             return;
@@ -403,14 +470,6 @@ class Enrollment extends BaseController
 
         if ($fullName === '') {
             $this->setFieldError($errors, $nameKey, $label . ' Name is required when ' . $label . ' information is provided.');
-        }
-
-        if ($contactNumber === '') {
-            $this->setFieldError($errors, $contactKey, $label . ' Contact is required when ' . $label . ' information is provided.');
-        }
-
-        if ($relationshipKey !== '' && $relationship === '') {
-            $this->setFieldError($errors, $relationshipKey, 'Relationship is required when Guardian information is provided.');
         }
 
         if ($roleKey !== '' && $role === '') {
@@ -423,23 +482,6 @@ class Enrollment extends BaseController
         if (! array_key_exists($key, $errors)) {
             $errors[$key] = $message;
         }
-    }
-
-    private function hasAtLeastOneCompleteGuardianContact(): bool
-    {
-        $pairs = [
-            ['name' => $this->buildNameFromParts('father_first_name', 'father_middle_name', 'father_last_name'), 'contact' => $this->post('father_contact')],
-            ['name' => $this->buildNameFromParts('mother_first_name', 'mother_middle_name', 'mother_last_name'), 'contact' => $this->post('mother_contact')],
-            ['name' => $this->buildNameFromParts('guardian_first_name', 'guardian_middle_name', 'guardian_last_name'), 'contact' => $this->post('guardian_contact')],
-        ];
-
-        foreach ($pairs as $pair) {
-            if ($pair['name'] !== '' && $pair['contact'] !== '') {
-                return true;
-            }
-        }
-
-        return false;
     }
 
     private function getAssignmentData(): array
@@ -487,7 +529,66 @@ class Enrollment extends BaseController
         return ['writable/uploads/students/' . $newName, null];
     }
 
-    private function buildStudentData(int $assignedGradeLevelId, int $assignedSectionId): array
+    private function handleRequirementUploads(): array
+    {
+        $uploads = [];
+        $storedPaths = [];
+        $uploadDirectory = WRITEPATH . self::REQUIREMENT_UPLOAD_DIR;
+
+        if (! is_dir($uploadDirectory)) {
+            mkdir($uploadDirectory, 0775, true);
+        }
+
+        foreach ($this->getRequirementGroups() as $group) {
+            foreach ($group['items'] as $item) {
+                $code = (string) ($item['code'] ?? '');
+                $label = (string) ($item['label'] ?? $code);
+
+                if ($code === '' || $this->checkbox($code) !== 1) {
+                    continue;
+                }
+
+                $fieldName = self::REQUIREMENT_UPLOAD_FIELD_PREFIX . $code;
+                $file = $this->request->getFile($fieldName);
+
+                if (! $file || $file->getError() === UPLOAD_ERR_NO_FILE) {
+                    continue;
+                }
+
+                if (! $file->isValid() || $file->hasMoved()) {
+                    return [[], 'Uploaded file for ' . $label . ' is invalid. Please try again.', $storedPaths];
+                }
+
+                $sizeInMb = (float) $file->getSizeByUnit('mb');
+                if ($sizeInMb > 5) {
+                    return [[], $label . ' file must not exceed 5 MB.', $storedPaths];
+                }
+
+                $extension = strtolower((string) $file->getExtension());
+
+                if (! in_array($extension, self::ALLOWED_REQUIREMENT_EXTENSIONS, true)) {
+                    return [[], $label . ' file must be a JPG, JPEG, PNG, WEBP, or PDF file.', $storedPaths];
+                }
+
+                $newName = $code . '_' . $file->getRandomName();
+                $file->move($uploadDirectory, $newName);
+
+                $relativePath = 'writable/' . self::REQUIREMENT_UPLOAD_DIR . '/' . $newName;
+
+                $storedPaths[] = $relativePath;
+                $uploads[] = [
+                    'requirement_code' => $code,
+                    'stored_file_name' => $newName,
+                    'file_path' => $relativePath,
+                    'uploaded_by' => (int) (session()->get('user_id') ?? 0),
+                ];
+            }
+        }
+
+        return [$uploads, null, $storedPaths];
+    }
+
+    private function buildStudentData(): array
     {
         return [
             'user_id' => null,
@@ -495,8 +596,6 @@ class Enrollment extends BaseController
             'first_name' => $this->post('first_name'),
             'mid_name' => $this->post('middle_name'),
             'last_name' => $this->post('last_name'),
-            'grade_level_id' => $assignedGradeLevelId,
-            'section_id' => $assignedSectionId,
             'status' => 'Active',
         ];
     }
@@ -532,6 +631,8 @@ class Enrollment extends BaseController
     {
         $rows = [];
 
+        // Father and Mother info is saved to students_profile_tbl, not guardians_tbl.
+        // Only the designated Guardian goes here; guardian_type is selected by the user.
         $this->appendGuardianRow(
             $rows,
             $this->post('guardian_role'),
@@ -539,8 +640,7 @@ class Enrollment extends BaseController
             $this->post('guardian_middle_name'),
             $this->post('guardian_last_name'),
             $this->post('guardian_occupation'),
-            $this->post('guardian_contact'),
-            $this->post('relationship')
+            $this->post('guardian_contact')
         );
 
         return $rows;
@@ -553,12 +653,11 @@ class Enrollment extends BaseController
         string $middleName,
         string $lastName,
         string $occupation,
-        string $contactNumber,
-        ?string $relationship = null
+        string $contactNumber
     ): void {
         $guardianType = $this->normalizeGuardianType($guardianType);
 
-        if ($firstName === '' && $middleName === '' && $lastName === '' && $occupation === '' && $contactNumber === '' && ($relationship ?? '') === '') {
+        if ($firstName === '' && $middleName === '' && $lastName === '' && $occupation === '' && $contactNumber === '') {
             return;
         }
 
@@ -569,7 +668,6 @@ class Enrollment extends BaseController
             'lname' => $lastName,
             'occupation' => $occupation,
             'contact_number' => $contactNumber,
-            'relationship' => $relationship,
         ];
     }
 
@@ -613,6 +711,23 @@ class Enrollment extends BaseController
 
         if (is_file($absolutePhotoPath)) {
             unlink($absolutePhotoPath);
+        }
+    }
+
+    private function deleteUploadedRequirementFiles(array $filePaths): void
+    {
+        foreach ($filePaths as $filePath) {
+            $relativePath = (string) $filePath;
+
+            if ($relativePath === '') {
+                continue;
+            }
+
+            $absolutePath = ROOTPATH . $relativePath;
+
+            if (is_file($absolutePath)) {
+                unlink($absolutePath);
+            }
         }
     }
 

@@ -12,6 +12,7 @@ $teacherDependencyCounts = $teacherDependencyCounts ?? [];
   <table class="table table-hover align-middle mb-0">
     <thead>
       <tr>
+        <th style="width:40px">#</th>
         <th>Teacher</th>
         <th>Email</th>
         <th>Contact</th>
@@ -21,7 +22,7 @@ $teacherDependencyCounts = $teacherDependencyCounts ?? [];
       </tr>
     </thead>
     <tbody>
-      <?php foreach ($teachers as $teacher): ?>
+      <?php foreach ($teachers as $tchIdx => $teacher): ?>
         <?php
           $teacherId = (int) ($teacher['teacher_id'] ?? 0);
           $userId = (int) ($teacher['user_id'] ?? 0);
@@ -32,6 +33,7 @@ $teacherDependencyCounts = $teacherDependencyCounts ?? [];
           $hasDependencies = (int) ($dependency['total'] ?? 0) > 0;
         ?>
         <tr>
+          <td><?= $tchIdx + 1 ?></td>
           <td><?= esc($teacherName !== '' ? $teacherName : 'N/A') ?></td>
           <td><?= esc((string) ($teacher['email'] ?? $teacher['username'] ?? 'N/A')) ?></td>
           <td><?= esc((string) ($teacher['contact_number'] ?? 'N/A')) ?></td>
@@ -58,7 +60,7 @@ $teacherDependencyCounts = $teacherDependencyCounts ?? [];
       <?php endforeach; ?>
       <?php if (empty($teachers)): ?>
         <tr>
-          <td colspan="6" class="text-center text-muted py-4">No teachers found.</td>
+          <td colspan="7" class="text-center text-muted py-4">No teachers found.</td>
         </tr>
       <?php endif; ?>
     </tbody>

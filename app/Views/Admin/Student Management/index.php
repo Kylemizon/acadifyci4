@@ -19,14 +19,25 @@
       'Inactive' => 'bg-secondary',
   ];
 
+  $studentRows = array_map(static function (array $student): array {
+    $middle = trim((string) ($student['mid_name'] ?? ''));
+    $middleInitial = $middle !== '' ? ' ' . strtoupper(substr($middle, 0, 1)) . '.' : '';
+    $student['full_name'] = trim(trim((string) ($student['first_name'] ?? '')) . $middleInitial . ' ' . trim((string) ($student['last_name'] ?? '')));
+
+    return $student;
+  }, $students);
 ?>
 
 <div class="container">
   <div class="page-inner">
-    <div class="page-header mb-3">
+    <div class="student-mgmt-hero mb-4">
       <div>
-        <h3 class="fw-bold mb-1"><?= esc($title) ?></h3>
-        <p class="mb-0 text-muted"><?= esc($subtitle) ?></p>
+        <div class="text-uppercase fw-semibold small text-white-50 mb-2">Admin Student Directory</div>
+        <h3 class="fw-bold mb-2 text-white"><?= esc($title) ?></h3>
+        <p class="mb-0 text-white-75"><?= esc($subtitle) ?></p>
+      </div>
+      <div class="student-mgmt-hero-chip">
+        <i class="fas fa-user-graduate me-2"></i> Admin has full student record access
       </div>
     </div>
 
@@ -50,6 +61,27 @@
     <?php endif; ?>
 
     <style>
+      .student-mgmt-hero {
+        background: linear-gradient(135deg, #0f172a 0%, #6d28d9 55%, #be185d 100%);
+        color: #fff;
+        border-radius: 24px;
+        padding: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        box-shadow: 0 20px 48px rgba(15, 23, 42, 0.22);
+      }
+
+      .student-mgmt-hero-chip {
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 999px;
+        padding: 0.8rem 1rem;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
       .student-card {
         border: 0;
         border-radius: 14px;
@@ -268,6 +300,7 @@
           <table class="table table-hover a ign-middle" id="studentListTable">
             <thead>
               <tr>
+                <th style="width:40px">#</th>
                 <th>Student ID</th>
                 <th>Full Name</th>
                 <th>Grade</th>
@@ -277,23 +310,17 @@
               </tr>
             </thead>
             <tbody>
-              <?php if (empty($students)): ?>
+              <?php if (empty($studentRows)): ?>
                 <tr>
-                  <td colspan="6" class="text-center text-muted py-4">No student records found.</td>
+                  <td colspan="7" class="text-center text-muted py-4">No student records found.</td>
                 </tr>
               <?php endif; ?>
 
-              <?php foreach ($students as $student): ?>
-                <?php
-                  $middle = trim((string) ($student['mid_name'] ?? ''));
-                  $middleInitial = $middle !== '' ? ' ' . strtoupper(substr($middle, 0, 1)) . '.' : '';
-                  $fullName = trim((string) ($student['first_name'] ?? '')) . $middleInitial . ' ' . trim((string) ($student['last_name'] ?? ''));
-                  $status = (string) ($student['status'] ?? 'Inactive');
-                  $statusClass = $statusClassMap[$status] ?? 'bg-secondary';
-                ?>
+              <?php foreach ($studentRows as $rowIndex => $student): ?>
                 <tr>
+                  <td><?= $rowIndex + 1 ?></td>
                   <td><?= esc((string) ($student['student_no'] ?? 'N/A')) ?></td>
-                  <td><?= esc(trim($fullName)) ?></td>
+                  <td><?= esc($student['full_name']) ?></td>
                   <td><?= esc((string) ($student['grade_name'] ?? 'N/A')) ?></td>
                   <td><?= esc((string) ($student['section_name'] ?? 'N/A')) ?></td>
                   <td><?= esc((string) ($student['gender'] ?? 'N/A')) ?></td>
@@ -322,20 +349,13 @@
 
         <div class="student-cards-mobile">
           <div class="row g-3">
-            <?php if (empty($students)): ?>
+            <?php if (empty($studentRows)): ?>
               <div class="col-12">
                 <div class="alert alert-light border text-muted mb-0">No student records found.</div>
               </div>
             <?php endif; ?>
 
-            <?php foreach ($students as $student): ?>
-              <?php
-                $middle = trim((string) ($student['mid_name'] ?? ''));
-                $middleInitial = $middle !== '' ? ' ' . strtoupper(substr($middle, 0, 1)) . '.' : '';
-                $fullName = trim((string) ($student['first_name'] ?? '')) . $middleInitial . ' ' . trim((string) ($student['last_name'] ?? ''));
-                $status = (string) ($student['status'] ?? 'Inactive');
-                $statusClass = $statusClassMap[$status] ?? 'bg-secondary';
-              ?>
+            <?php foreach ($studentRows as $student): ?>
               <div class="col-12">
                 <div class="card student-mobile-card">
                   <div class="card-body">
@@ -348,7 +368,7 @@
                         <?php endif; ?>
                       </div>
                       <div class="flex-grow-1">
-                        <h6 class="mb-1"><?= esc(trim($fullName)) ?></h6>
+                        <h6 class="mb-1"><?= esc($student['full_name']) ?></h6>
                         <div class="small text-muted mb-2">Grade <?= esc((string) ($student['grade_name'] ?? 'N/A')) ?> - Section <?= esc((string) ($student['section_name'] ?? 'N/A')) ?></div>
                         <div class="d-flex flex-wrap gap-2">
                           <a href="<?= base_url('admin/student-management/view/' . (int) ($student['student_id'] ?? 0)) ?>" class="btn btn-sm btn-info text-white"><i class="fas fa-eye me-1"></i>View</a>
@@ -804,7 +824,7 @@
       new DataTable('#studentListTable', {
         pageLength: 10,
         lengthMenu: [10, 25],
-        order: [[1, 'asc']],
+        order: [[2, 'asc']],
         language: {
           search: 'Search:',
           searchPlaceholder: 'By name, grade, section',
@@ -812,7 +832,15 @@
         },
         columnDefs: [
           {
-            targets: 5,
+            targets: 0,
+            orderable: false,
+            searchable: false,
+            render: function (data, type, row, meta) {
+              return type === 'display' ? meta.row + meta.settings._iDisplayStart + 1 : data;
+            },
+          },
+          {
+            targets: 6,
             orderable: false,
             searchable: false,
           },

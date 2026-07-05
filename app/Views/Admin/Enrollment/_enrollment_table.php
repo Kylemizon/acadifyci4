@@ -1,6 +1,6 @@
 <?php
   $enrollments = $enrollments ?? [];
-  $colSpan = 7;
+  $colSpan = 8;
 ?>
 
 <div class="card card-round">
@@ -65,6 +65,7 @@
       <table class="table table-hover align-middle" id="enrollmentListTable">
         <thead>
           <tr>
+            <th style="width:40px">#</th>
             <th>Student No</th>
             <th>Student Name</th>
             <th>School Year</th>
@@ -81,7 +82,7 @@
             </tr>
           <?php endif; ?>
 
-          <?php foreach ($enrollments as $row): ?>
+          <?php foreach ($enrollments as $enrIdx => $row): ?>
             <?php
               $middle = trim((string) ($row['mid_name'] ?? ''));
               $middleInitial = $middle !== '' ? ' ' . strtoupper(substr($middle, 0, 1)) . '.' : '';
@@ -100,6 +101,7 @@
               }
             ?>
             <tr>
+              <td><?= $enrIdx + 1 ?></td>
               <td><?= esc((string) ($row['student_no'] ?? 'N/A')) ?></td>
               <td><?= esc($studentName) ?></td>
               <td><?= esc((string) ($row['school_year'] ?? 'N/A')) ?></td>

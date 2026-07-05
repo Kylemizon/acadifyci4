@@ -7,14 +7,22 @@ $sections = $sections ?? [];
 $schedules = $schedules ?? [];
 $gradeLevels = $gradeLevels ?? [];
 $rooms = $rooms ?? [];
+$adviserAssignments = $adviserAssignments ?? [];
+$adviserAssignedKeys = $adviserAssignedKeys ?? [];
+$supportsAdviserAssignment = $supportsAdviserAssignment ?? false;
+$defaultSchoolYear = $defaultSchoolYear ?? '';
 ?>
 
 <div class="container">
   <div class="page-inner">
-    <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4">
+    <div class="academic-mgmt-hero mb-4">
       <div>
-        <h3 class="fw-bold mb-1">Academic Management</h3>
-        <p class="mb-0 text-muted">Manage subjects, sections, and teacher schedules organized by grade level.</p>
+        <div class="text-uppercase fw-semibold small text-white-50 mb-2">Admin Academic Console</div>
+        <h3 class="fw-bold mb-2 text-white">Academic Management</h3>
+        <p class="mb-0 text-white-75">Manage subjects, sections, and teacher schedules organized by grade level.</p>
+      </div>
+      <div class="academic-mgmt-hero-chip">
+        <i class="fas fa-layer-group me-2"></i> Admin has full configuration access
       </div>
     </div>
 
@@ -26,6 +34,27 @@ $rooms = $rooms ?? [];
     <?php endif; ?>
 
     <style>
+      .academic-mgmt-hero {
+        background: linear-gradient(135deg, #0f172a 0%, #047857 55%, #0ea5e9 100%);
+        color: #fff;
+        border-radius: 24px;
+        padding: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        box-shadow: 0 20px 48px rgba(15, 23, 42, 0.22);
+      }
+
+      .academic-mgmt-hero-chip {
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 999px;
+        padding: 0.8rem 1rem;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
       .grade-tabs {
         flex-wrap: nowrap;
         overflow-x: auto;
@@ -51,11 +80,13 @@ $rooms = $rooms ?? [];
 
     <div class="card card-round academic-card">
       <div class="card-body">
-        <?= view('Admin/Academic Management/tabs/overview_grade_levels', ['gradeLevelsWithContent' => $gradeLevelsWithContent, 'activeGradeTab' => $activeGradeTab, 'teachers' => $teachers]) ?>
+        <?= view('Admin/Academic Management/tabs/overview_grade_levels', ['gradeLevelsWithContent' => $gradeLevelsWithContent, 'activeGradeTab' => $activeGradeTab, 'teachers' => $teachers, 'rooms' => $rooms]) ?>
       </div>
     </div>
 
-    <?= view('Admin/Academic Management/partials/schedule_section', ['schedules' => $schedules, 'teachers' => $teachers, 'subjects' => $subjects, 'sections' => $sections, 'gradeLevels' => $gradeLevels, 'rooms' => $rooms]) ?>
+    <?= view('Admin/Academic Management/partials/schedule_section', ['schedules' => $schedules, 'teachers' => $teachers, 'subjects' => $subjects, 'sections' => $sections, 'gradeLevels' => $gradeLevels, 'rooms' => $rooms, 'adviserAssignedKeys' => $adviserAssignedKeys, 'defaultSchoolYear' => $defaultSchoolYear]) ?>
+
+    <?= view('Admin/Academic Management/partials/assigned', ['adviserAssignments' => $adviserAssignments, 'supportsAdviserAssignment' => $supportsAdviserAssignment]) ?>
   </div>
 </div>
 
@@ -110,11 +141,35 @@ $rooms = $rooms ?? [];
       return (hours * 60) + minutes;
     }
 
+    function showFieldError(field, message) {
+      clearFieldError(field);
+      field.classList.add('is-invalid');
+      const feedback = document.createElement('div');
+      feedback.className = 'invalid-feedback schedule-field-error';
+      feedback.textContent = message;
+      field.insertAdjacentElement('afterend', feedback);
+      field.focus();
+    }
+
+    function clearFieldError(field) {
+      field.classList.remove('is-invalid');
+      const existing = field.parentElement.querySelector('.schedule-field-error');
+      if (existing) {
+        existing.remove();
+      }
+    }
+
     function validateScheduleForm(form) {
-      const gradeInput = form.querySelector('[name="grade_level_id"]');
-      if (gradeInput && gradeInput.value === '') {
-        alert('Select a grade tab before scheduling.');
-        return false;
+      const sectionSelect = form.querySelector('[data-schedule-section]');
+      if (sectionSelect && sectionSelect.value !== '') {
+        const selectedOption = sectionSelect.options[sectionSelect.selectedIndex];
+        if (selectedOption && selectedOption.getAttribute('data-has-room') === '0') {
+          showFieldError(sectionSelect, 'This section has no room assigned. Go to Academic Management → Sections and assign a room first.');
+          return false;
+        }
+      }
+      if (sectionSelect) {
+        clearFieldError(sectionSelect);
       }
 
       const startInput = form.querySelector('[name="start_time"]');
@@ -123,9 +178,11 @@ $rooms = $rooms ?? [];
         const startMinutes = parseTimeToMinutes(startInput.value);
         const endMinutes = parseTimeToMinutes(endInput.value);
         if (startMinutes !== null && endMinutes !== null && startMinutes >= endMinutes) {
-          alert('End time must be after start time.');
-          endInput.focus();
+          showFieldError(endInput, 'End time must be after start time.');
           return false;
+        }
+        if (endInput) {
+          clearFieldError(endInput);
         }
       }
 

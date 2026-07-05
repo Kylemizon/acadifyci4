@@ -113,8 +113,8 @@ class ClassListModel extends DashboardModel
                 $subjectId = (int) ($selectedClass['subject_id'] ?? 0);
 
                 $classStudents = $this->getStudentsBySection($sectionId, false);
-                $attendanceMap = $this->getAttendanceByDateAndSection($sectionId, $selectedDate);
-                $attendanceCalendar = $this->getAttendanceCalendarBySection($sectionId, $selectedMonth);
+                $attendanceMap = $this->getAttendanceByDateAndSchedule($selectedScheduleId, $selectedDate);
+                $attendanceCalendar = $this->getAttendanceCalendarBySchedule($selectedScheduleId, $selectedMonth);
                 $gradeRows = $this->getGradesForClass($sectionId, $subjectId, $selectedQuarter);
                 $gradeSubmissionStatus = $this->getGradeSubmissionStatus($teacherId, $selectedScheduleId, $selectedQuarter);
             }
@@ -168,13 +168,22 @@ class ClassListModel extends DashboardModel
         }
 
         try {
+            $baseSelect = 'a.assign_id, a.subject_id, a.grade_level_id, a.section_id, sub.subject_name, g.grade_name, sec.section_name';
+
             $builder = $this->db->table('assign_teachers_tbl a')
-                ->select('a.assign_id, a.subject_id, a.grade_level_id, a.section_id, sub.subject_name, g.grade_name, sec.section_name, COUNT(DISTINCT s.student_id) AS student_count', false)
                 ->join('subjects_tbl sub', 'sub.subject_id = a.subject_id', 'left')
                 ->join('grade_level_tbl g', 'g.grade_level_id = a.grade_level_id', 'left')
-                ->join('section_tbl sec', 'sec.section_id = a.section_id', 'left')
-                ->join('students_tbl s', 's.section_id = a.section_id', 'left')
-                ->where('a.teacher_id', $teacherId)
+                ->join('section_tbl sec', 'sec.section_id = a.section_id', 'left');
+
+            if ($this->hasStudentsColumn('section_id')) {
+                $builder->join('students_tbl s', 's.section_id = a.section_id', 'left');
+                $builder->select($baseSelect . ', COUNT(DISTINCT s.student_id) AS student_count', false);
+            } else {
+                $builder->join($this->latestEnrollmentSubquery(), 'latest_enrollment.section_id = a.section_id', 'left', false);
+                $builder->select($baseSelect . ', COUNT(DISTINCT latest_enrollment.student_id) AS student_count', false);
+            }
+
+            $builder->where('a.teacher_id', $teacherId)
                 ->groupBy('a.assign_id')
                 ->groupBy('a.subject_id')
                 ->groupBy('a.grade_level_id')
@@ -256,6 +265,7 @@ class ClassListModel extends DashboardModel
         }
 
         $sectionId = (int) ($class['section_id'] ?? 0);
+        $gradeLevelId = (int) ($class['grade_level_id'] ?? 0);
         if ($sectionId <= 0) {
             return false;
         }
@@ -274,7 +284,6 @@ class ClassListModel extends DashboardModel
         $insertData = [
             'first_name' => $firstName,
             'last_name' => $lastName,
-            'section_id' => $sectionId,
         ];
 
         if ($this->hasStudentsColumn('mid_name')) {
@@ -290,11 +299,25 @@ class ClassListModel extends DashboardModel
             $insertData['student_no'] = $studentNo;
         }
 
-        try {
-            return (bool) $this->db->table('students_tbl')->insert($insertData);
-        } catch (\Throwable $e) {
-            return false;
+        $this->db->transStart();
+
+        $this->db->table('students_tbl')->insert($insertData);
+        $studentId = (int) $this->db->insertID();
+
+        if ($studentId > 0) {
+            $this->db->table('enrollment_tbl')->insert([
+                'student_id' => $studentId,
+                'school_year' => $this->resolveCurrentSchoolYear(),
+                'grade_level_id' => $gradeLevelId > 0 ? $gradeLevelId : null,
+                'section_id' => $sectionId,
+                'enrollment_status' => 'Approved',
+                'enrollment_date' => date('Y-m-d'),
+            ]);
         }
+
+        $this->db->transComplete();
+
+        return $studentId > 0 && $this->db->transStatus();
     }
 
     public function updateStudentForSchedule(int $teacherId, int $scheduleId, int $studentId, array $payload): bool
@@ -309,22 +332,7 @@ class ClassListModel extends DashboardModel
         }
 
         $sectionId = (int) ($class['section_id'] ?? 0);
-        if ($sectionId <= 0) {
-            return false;
-        }
-
-        try {
-            $existing = $this->db->table('students_tbl')
-                ->select('student_id, section_id')
-                ->where('student_id', $studentId)
-                ->where('section_id', $sectionId)
-                ->get()
-                ->getRowArray();
-        } catch (\Throwable $e) {
-            return false;
-        }
-
-        if (! $existing) {
+        if ($sectionId <= 0 || ! $this->studentBelongsToSection($studentId, $sectionId)) {
             return false;
         }
 
@@ -360,7 +368,6 @@ class ClassListModel extends DashboardModel
         try {
             return (bool) $this->db->table('students_tbl')
                 ->where('student_id', $studentId)
-                ->where('section_id', $sectionId)
                 ->update($updateData);
         } catch (\Throwable $e) {
             return false;
@@ -379,15 +386,34 @@ class ClassListModel extends DashboardModel
         }
 
         $sectionId = (int) ($class['section_id'] ?? 0);
-        if ($sectionId <= 0) {
+        if ($sectionId <= 0 || ! $this->studentBelongsToSection($studentId, $sectionId)) {
             return false;
         }
 
         try {
-            return (bool) $this->db->table('students_tbl')
+            $this->db->transStart();
+            $this->db->table('enrollment_tbl')->where('student_id', $studentId)->delete();
+            $this->db->table('students_tbl')->where('student_id', $studentId)->delete();
+            $this->db->transComplete();
+
+            return $this->db->transStatus();
+        } catch (\Throwable $e) {
+            return false;
+        }
+    }
+
+    private function studentBelongsToSection(int $studentId, int $sectionId): bool
+    {
+        try {
+            $row = $this->db->table('enrollment_tbl')
+                ->select('section_id')
                 ->where('student_id', $studentId)
-                ->where('section_id', $sectionId)
-                ->delete();
+                ->orderBy('enrollment_id', 'DESC')
+                ->limit(1)
+                ->get()
+                ->getRowArray();
+
+            return (int) ($row['section_id'] ?? 0) === $sectionId;
         } catch (\Throwable $e) {
             return false;
         }

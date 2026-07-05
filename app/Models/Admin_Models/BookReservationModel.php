@@ -23,7 +23,7 @@ class BookReservationModel extends Model
     {
         return $this->db->table('grade_level_tbl')
             ->select('grade_level_id, grade_name')
-            ->orderBy('grade_name', 'ASC')
+            ->orderBy('grade_level_id', 'ASC')
             ->get()
             ->getResultArray();
     }

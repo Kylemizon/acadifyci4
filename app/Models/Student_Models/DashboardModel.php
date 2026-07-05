@@ -30,13 +30,32 @@ class DashboardModel extends Model
     public function getStudentByUserId(int $userId): ?array
     {
         try {
-            return $this->db->table('students_tbl s')
-                ->select('s.student_id, s.student_no, s.first_name, s.mid_name, s.last_name, s.status, gl.grade_name, sec.section_name')
-                ->join('grade_level_tbl gl', 'gl.grade_level_id = s.grade_level_id', 'left')
-                ->join('section_tbl sec', 'sec.section_id = s.section_id', 'left')
-                ->where('s.user_id', $userId)
-                ->get()
-                ->getRowArray();
+            $builder = $this->db->table('students_tbl s')
+                ->select('s.student_id, s.student_no, s.first_name, s.mid_name, s.last_name, s.status')
+                ->where('s.user_id', $userId);
+
+            $hasGradeCol   = in_array('grade_level_id', $this->db->getFieldNames('students_tbl'), true);
+            $hasSectionCol = in_array('section_id',     $this->db->getFieldNames('students_tbl'), true);
+
+            if ($hasGradeCol && $hasSectionCol) {
+                $builder->select('gl.grade_name, sec.section_name')
+                    ->join('grade_level_tbl gl',  'gl.grade_level_id = s.grade_level_id', 'left')
+                    ->join('section_tbl sec',      'sec.section_id = s.section_id',        'left');
+            } else {
+                $sub = '(SELECT e1.student_id, e1.grade_level_id, e1.section_id
+                    FROM enrollment_tbl e1
+                    INNER JOIN (
+                        SELECT student_id, MAX(enrollment_id) AS latest_id
+                        FROM enrollment_tbl GROUP BY student_id
+                    ) le ON le.latest_id = e1.enrollment_id
+                ) le';
+                $builder->select('gl.grade_name, sec.section_name')
+                    ->join($sub,                   'le.student_id = s.student_id',         'left', false)
+                    ->join('grade_level_tbl gl',   'gl.grade_level_id = le.grade_level_id','left')
+                    ->join('section_tbl sec',      'sec.section_id = le.section_id',       'left');
+            }
+
+            return $builder->get()->getRowArray();
         } catch (\Throwable $e) {
             return null;
         }
@@ -132,6 +151,45 @@ class DashboardModel extends Model
         }
     }
 
+    public function updateStudentPhoto(int $studentId, string $photoPath): bool
+    {
+        try {
+            $existing = $this->db->table('students_profile_tbl')
+                ->where('student_id', $studentId)
+                ->get()->getRowArray();
+
+            if ($existing) {
+                $this->db->table('students_profile_tbl')
+                    ->where('student_id', $studentId)
+                    ->update(['photo' => $photoPath]);
+            } else {
+                $this->db->table('students_profile_tbl')
+                    ->insert(['student_id' => $studentId, 'photo' => $photoPath]);
+            }
+
+            return true;
+        } catch (\Throwable $e) {
+            return false;
+        }
+    }
+
+    public function getGuardians(int $studentId): array
+    {
+        try {
+            if (! $this->db->tableExists('guardians_tbl')) {
+                return [];
+            }
+            return $this->db->table('guardians_tbl')
+                ->select('guardian_type, fname, mname, lname, occupation, contact_number, relationship')
+                ->where('student_id', $studentId)
+                ->orderBy('guardian_id', 'ASC')
+                ->get()
+                ->getResultArray();
+        } catch (\Throwable $e) {
+            return [];
+        }
+    }
+
     public function getCredentialStatus(int $studentId): ?array
     {
         try {
@@ -141,6 +199,40 @@ class DashboardModel extends Model
                 ->getRowArray();
         } catch (\Throwable $e) {
             return null;
+        }
+    }
+
+    public function getCredentialFiles(int $studentId): array
+    {
+        $dir = WRITEPATH . 'uploads/credentials/' . $studentId . '/';
+        if (! is_dir($dir)) {
+            return [];
+        }
+
+        $files = [];
+        foreach ((array) glob($dir . '*') as $path) {
+            $key = pathinfo((string) $path, PATHINFO_FILENAME);
+            $files[$key] = basename((string) $path);
+        }
+
+        return $files;
+    }
+
+    public function setCredential(int $studentId, string $key, int $value): void
+    {
+        try {
+            $existing = $this->db->table('student_credentials_tbl')
+                ->where('student_id', $studentId)->get()->getRowArray();
+
+            if ($existing) {
+                $this->db->table('student_credentials_tbl')
+                    ->where('student_id', $studentId)
+                    ->update([$key => $value]);
+            } else {
+                $this->db->table('student_credentials_tbl')
+                    ->insert(['student_id' => $studentId, $key => $value]);
+            }
+        } catch (\Throwable $e) {
         }
     }
 

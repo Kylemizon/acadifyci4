@@ -41,19 +41,17 @@ class AcademicManagementModel extends Model
 
     public function getSections(?int $gradeLevelId = null): array
     {
-        $selectFields = ['s.section_id', 's.section_name', 's.grade_level_id', 'g.grade_name'];
-        if ($this->hasColumn('section_tbl', 'adviser')) {
-            $selectFields[] = 's.adviser';
-        }
-        if ($this->hasColumn('section_tbl', 'capacity')) {
-            $selectFields[] = 's.capacity';
-        }
+        $selectFields = ['s.section_id', 's.section_name', 's.grade_level_id', 's.room_id', 'g.grade_name'];
 
         $builder = $this->db->table('section_tbl s')
             ->select(implode(', ', $selectFields))
             ->join('grade_level_tbl g', 'g.grade_level_id = s.grade_level_id', 'left')
             ->orderBy('g.grade_name', 'ASC')
             ->orderBy('s.section_name', 'ASC');
+
+        if ($this->db->tableExists('rooms_tbl')) {
+            $builder->select('r.room_name')->join('rooms_tbl r', 'r.room_id = s.room_id', 'left');
+        }
 
         if ($gradeLevelId !== null && $gradeLevelId > 0) {
             $builder->where('s.grade_level_id', $gradeLevelId);
@@ -62,38 +60,24 @@ class AcademicManagementModel extends Model
         return $builder->get()->getResultArray();
     }
 
-    public function createSection(string $sectionName, int $gradeLevelId, ?string $adviser = null, ?int $capacity = null): bool
+    public function createSection(string $sectionName, int $gradeLevelId, ?int $roomId = null): bool
     {
         $payload = [
             'section_name' => $sectionName,
             'grade_level_id' => $gradeLevelId,
+            'room_id' => $roomId > 0 ? $roomId : null,
         ];
-
-        if ($this->hasColumn('section_tbl', 'adviser')) {
-            $payload['adviser'] = $adviser;
-        }
-
-        if ($this->hasColumn('section_tbl', 'capacity')) {
-            $payload['capacity'] = $capacity;
-        }
 
         return (bool) $this->db->table('section_tbl')->insert($payload);
     }
 
-    public function updateSection(int $sectionId, string $sectionName, int $gradeLevelId, ?string $adviser = null, ?int $capacity = null): bool
+    public function updateSection(int $sectionId, string $sectionName, int $gradeLevelId, ?int $roomId = null): bool
     {
         $payload = [
             'section_name' => $sectionName,
             'grade_level_id' => $gradeLevelId,
+            'room_id' => $roomId > 0 ? $roomId : null,
         ];
-
-        if ($this->hasColumn('section_tbl', 'adviser')) {
-            $payload['adviser'] = $adviser;
-        }
-
-        if ($this->hasColumn('section_tbl', 'capacity')) {
-            $payload['capacity'] = $capacity;
-        }
 
         return (bool) $this->db->table('section_tbl')
             ->where('section_id', $sectionId)
@@ -201,6 +185,56 @@ class AcademicManagementModel extends Model
             ->getResultArray();
     }
 
+    /**
+     * Teachers who already have a row in schedule_tbl (Teacher Scheduling) for the
+     * given grade level. Intentionally does NOT fall back to all teachers — only
+     * teachers already on the schedule are eligible to become a section adviser,
+     * so an adviser can never point at a teacher absent from Teacher Scheduling.
+     */
+    public function getTeacherOptionsByGrade(int $gradeLevelId): array
+    {
+        if ($gradeLevelId <= 0 || ! $this->db->tableExists('schedule_tbl')) {
+            return [];
+        }
+
+        $builder = $this->db->table('schedule_tbl sch')
+            ->distinct()
+            ->select('t.teacher_id, t.first_name, t.last_name')
+            ->join('teachers_tbl t', 't.teacher_id = sch.teacher_id', 'left')
+            ->join('section_tbl s', 's.section_id = sch.section_id', 'left')
+            ->where('s.grade_level_id', $gradeLevelId)
+            ->where('t.status', 'Active');
+
+        if ($this->supportsAdviserAssignment()) {
+            $builder->where(
+                't.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")',
+                null,
+                false
+            );
+        }
+
+        return $builder
+            ->orderBy('t.last_name', 'ASC')
+            ->orderBy('t.first_name', 'ASC')
+            ->get()
+            ->getResultArray();
+    }
+
+    public function getTeacherName(int $teacherId): string
+    {
+        $teacher = $this->db->table('teachers_tbl')
+            ->select('first_name, last_name')
+            ->where('teacher_id', $teacherId)
+            ->get()
+            ->getRowArray();
+
+        if (! $teacher) {
+            return '';
+        }
+
+        return trim((string) ($teacher['first_name'] ?? '') . ' ' . (string) ($teacher['last_name'] ?? ''));
+    }
+
     public function getRooms(): array
     {
         if (! $this->db->tableExists('rooms_tbl')) {
@@ -229,8 +263,8 @@ class AcademicManagementModel extends Model
             'sch.schedule_id',
             'sch.teacher_id',
             'sch.subject_id',
-            'sch.grade_level_id',
             'sch.section_id',
+            's.grade_level_id',
             't.first_name',
             't.last_name',
             'sub.subject_name',
@@ -244,7 +278,7 @@ class AcademicManagementModel extends Model
             $selectFields[] = 'NULL AS room_id';
         }
 
-        if ($this->hasColumn('schedule_tbl', 'room_id') && $this->db->tableExists('rooms_tbl')) {
+        if ($this->db->tableExists('rooms_tbl')) {
             $selectFields[] = 'r.room_name';
         }
 
@@ -269,12 +303,12 @@ class AcademicManagementModel extends Model
             ->join('teachers_tbl t', 't.teacher_id = sch.teacher_id', 'left')
             ->join('subjects_tbl sub', 'sub.subject_id = sch.subject_id', 'left')
             ->join('section_tbl s', 's.section_id = sch.section_id', 'left')
-            ->join('grade_level_tbl g', 'g.grade_level_id = sch.grade_level_id', 'left')
+            ->join('grade_level_tbl g', 'g.grade_level_id = s.grade_level_id', 'left')
             ->orderBy('g.grade_name', 'ASC')
             ->orderBy('s.section_name', 'ASC');
 
-        if ($this->hasColumn('schedule_tbl', 'room_id') && $this->db->tableExists('rooms_tbl')) {
-            $builder->join('rooms_tbl r', 'r.room_id = sch.room_id', 'left');
+        if ($this->db->tableExists('rooms_tbl')) {
+            $builder->join('rooms_tbl r', 'r.room_id = s.room_id', 'left');
         }
 
         if ($this->hasColumn('schedule_tbl', 'day_pattern')) {
@@ -398,7 +432,6 @@ class AcademicManagementModel extends Model
         $filtered = [
             'teacher_id' => $payload['teacher_id'],
             'subject_id' => $payload['subject_id'],
-            'grade_level_id' => $payload['grade_level_id'],
             'section_id' => $payload['section_id'],
         ];
 
@@ -418,6 +451,119 @@ class AcademicManagementModel extends Model
         }
 
         return $filtered;
+    }
+
+    public function sectionHasRoom(int $sectionId): bool
+    {
+        if ($sectionId <= 0) {
+            return false;
+        }
+
+        $row = $this->db->table('section_tbl')
+            ->select('room_id')
+            ->where('section_id', $sectionId)
+            ->get()
+            ->getRowArray();
+
+        return $row !== null && (int) ($row['room_id'] ?? 0) > 0;
+    }
+
+    public function supportsAdviserAssignment(): bool
+    {
+        return $this->db->tableExists('adviser_assignment_tbl');
+    }
+
+    public function getAdviserAssignments(): array
+    {
+        if (! $this->supportsAdviserAssignment()) {
+            return [];
+        }
+
+        return $this->db->table('adviser_assignment_tbl aa')
+            ->select('aa.adviser_assignment_id, aa.teacher_id, aa.section_id, aa.school_year, aa.term, aa.assigned_date, aa.status, t.first_name, t.last_name, s.section_name, s.grade_level_id, g.grade_name')
+            ->join('teachers_tbl t', 't.teacher_id = aa.teacher_id', 'left')
+            ->join('section_tbl s', 's.section_id = aa.section_id', 'left')
+            ->join('grade_level_tbl g', 'g.grade_level_id = s.grade_level_id', 'left')
+            ->where('aa.status', 'Active')
+            ->orderBy('g.grade_name', 'ASC')
+            ->orderBy('s.section_name', 'ASC')
+            ->get()
+            ->getResultArray();
+    }
+
+    /**
+     * Map of section_id => teacher_id for every active adviser assignment.
+     * Lets the view tell "this row's teacher is the adviser" apart from
+     * "someone else already advises this section" instead of collapsing
+     * both into the same disabled "Assigned" label.
+     */
+    public function getActiveAdviserAssignmentKeys(): array
+    {
+        if (! $this->supportsAdviserAssignment()) {
+            return [];
+        }
+
+        $rows = $this->db->table('adviser_assignment_tbl')
+            ->select('teacher_id, section_id')
+            ->where('status', 'Active')
+            ->get()
+            ->getResultArray();
+
+        $keys = [];
+        foreach ($rows as $row) {
+            $keys[(int) ($row['section_id'] ?? 0)] = (int) ($row['teacher_id'] ?? 0);
+        }
+
+        return $keys;
+    }
+
+    public function isAdviserAssigned(int $sectionId): bool
+    {
+        if (! $this->supportsAdviserAssignment()) {
+            return false;
+        }
+
+        return $this->db->table('adviser_assignment_tbl')
+            ->where('section_id', $sectionId)
+            ->where('status', 'Active')
+            ->countAllResults() > 0;
+    }
+
+    public function isTeacherAlreadyAdviser(int $teacherId, int $excludeSectionId = 0): bool
+    {
+        if (! $this->supportsAdviserAssignment()) {
+            return false;
+        }
+
+        $builder = $this->db->table('adviser_assignment_tbl')
+            ->where('teacher_id', $teacherId)
+            ->where('status', 'Active');
+
+        if ($excludeSectionId > 0) {
+            $builder->where('section_id !=', $excludeSectionId);
+        }
+
+        return $builder->countAllResults() > 0;
+    }
+
+    public function assignAdviser(array $payload): bool
+    {
+        if (! $this->supportsAdviserAssignment()) {
+            return false;
+        }
+
+        return (bool) $this->db->table('adviser_assignment_tbl')->insert($payload);
+    }
+
+    public function deleteAdviserAssignment(int $adviserAssignmentId): bool
+    {
+        if (! $this->supportsAdviserAssignment()) {
+            return false;
+        }
+
+        return (bool) $this->db->table('adviser_assignment_tbl')
+            ->where('adviser_assignment_id', $adviserAssignmentId)
+            ->delete();
     }
 
     /**

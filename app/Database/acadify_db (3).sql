@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3306
--- Generation Time: Jun 22, 2026 at 08:31 AM
+-- Generation Time: Jul 01, 2026 at 02:19 AM
 -- Server version: 10.4.28-MariaDB
 -- PHP Version: 8.2.30
 
@@ -20,6 +20,22 @@ SET time_zone = "+00:00";
 --
 -- Database: `acadify_db`
 --
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `adviser_assignment_tbl`
+--
+
+CREATE TABLE `adviser_assignment_tbl` (
+  `adviser_assignment_id` int(11) NOT NULL,
+  `teacher_id` int(11) NOT NULL,
+  `section_id` int(11) NOT NULL,
+  `school_year` varchar(20) NOT NULL,
+  `term` varchar(20) NOT NULL DEFAULT 'Whole Year',
+  `assigned_date` datetime DEFAULT current_timestamp(),
+  `status` enum('Active','Inactive') DEFAULT 'Active'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
 
@@ -125,7 +141,8 @@ CREATE TABLE `books_tbl` (
 
 INSERT INTO `books_tbl` (`book_id`, `book_title`, `category`, `grade_level_id`, `price`, `stock`) VALUES
 (1, 'Math Book Grade 1', 'Major', 1, 150.00, 50),
-(2, 'Tech', 'Major', 2, 300.00, 15);
+(2, 'Tech', 'Major', 2, 300.00, 15),
+(3, 'tagalog', 'Major', 3, 400.00, 6);
 
 -- --------------------------------------------------------
 
@@ -253,7 +270,8 @@ INSERT INTO `grade_level_tbl` (`grade_level_id`, `grade_name`) VALUES
 (10, 'Grade 9'),
 (11, 'Grade 10'),
 (12, 'Grade 11'),
-(13, 'Grade 12');
+(13, 'Grade 12'),
+(14, 'Kinder');
 
 -- --------------------------------------------------------
 
@@ -378,7 +396,6 @@ CREATE TABLE `schedule_tbl` (
   `schedule_id` int(11) NOT NULL,
   `teacher_id` int(11) DEFAULT NULL,
   `subject_id` int(11) DEFAULT NULL,
-  `grade_level_id` int(11) DEFAULT NULL,
   `section_id` int(11) DEFAULT NULL,
   `room_id` int(11) DEFAULT NULL,
   `day_pattern` enum('MWF','TTH') DEFAULT NULL,
@@ -391,12 +408,12 @@ CREATE TABLE `schedule_tbl` (
 -- Dumping data for table `schedule_tbl`
 --
 
-INSERT INTO `schedule_tbl` (`schedule_id`, `teacher_id`, `subject_id`, `grade_level_id`, `section_id`, `room_id`, `day_pattern`, `start_time`, `end_time`, `status`) VALUES
-(1, 1, 1, 1, 1, NULL, 'MWF', '08:00:00', '09:00:00', 'Active'),
-(2, 2, 3, 3, 1, NULL, 'MWF', '14:22:00', '17:00:00', 'Active'),
-(3, 3, 4, 3, 3, NULL, 'MWF', '09:00:00', '12:00:00', 'Active'),
-(4, 3, 5, 1, 3, NULL, 'TTH', '02:53:00', '18:54:00', 'Active'),
-(5, 2, 2, 1, 4, 3, 'MWF', '07:30:00', '08:30:00', 'Active');
+INSERT INTO `schedule_tbl` (`schedule_id`, `teacher_id`, `subject_id`, `section_id`, `room_id`, `day_pattern`, `start_time`, `end_time`, `status`) VALUES
+(1, 1, 1, 1, NULL, 'MWF', '08:00:00', '09:00:00', 'Active'),
+(2, 2, 3, 1, NULL, 'MWF', '14:22:00', '17:00:00', 'Active'),
+(3, 3, 4, 3, NULL, 'MWF', '09:00:00', '12:00:00', 'Active'),
+(4, 3, 5, 3, NULL, 'TTH', '02:53:00', '18:54:00', 'Active'),
+(5, 2, 2, 4, 3, 'MWF', '07:30:00', '08:30:00', 'Active');
 
 -- --------------------------------------------------------
 
@@ -407,18 +424,19 @@ INSERT INTO `schedule_tbl` (`schedule_id`, `teacher_id`, `subject_id`, `grade_le
 CREATE TABLE `section_tbl` (
   `section_id` int(11) NOT NULL,
   `section_name` varchar(50) DEFAULT NULL,
-  `grade_level_id` int(11) DEFAULT NULL
+  `grade_level_id` int(11) DEFAULT NULL,
+  `room_id` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `section_tbl`
 --
 
-INSERT INTO `section_tbl` (`section_id`, `section_name`, `grade_level_id`) VALUES
-(1, 'Section c', 1),
-(2, 'Section B', 2),
-(3, 'Section A', 3),
-(4, 'Section A', 1);
+INSERT INTO `section_tbl` (`section_id`, `section_name`, `grade_level_id`, `room_id`) VALUES
+(1, 'Section c', 1, NULL),
+(2, 'Section B', 2, NULL),
+(3, 'Section A', 3, NULL),
+(4, 'Section A', 1, NULL);
 
 -- --------------------------------------------------------
 
@@ -612,7 +630,8 @@ INSERT INTO `student_credentials_tbl` (`credential_id`, `student_id`, `birth_cer
 CREATE TABLE `student_schedule_tbl` (
   `id` int(11) NOT NULL,
   `student_id` int(11) NOT NULL,
-  `schedule_id` int(11) NOT NULL
+  `adviser_assignment_id` int(11) NOT NULL,
+  `enrollment_id` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
@@ -804,6 +823,14 @@ INSERT INTO `users_tbl` (`user_id`, `username`, `password`, `role`, `status`, `c
 --
 
 --
+-- Indexes for table `adviser_assignment_tbl`
+--
+ALTER TABLE `adviser_assignment_tbl`
+  ADD PRIMARY KEY (`adviser_assignment_id`),
+  ADD UNIQUE KEY `uq_section_sy` (`section_id`,`school_year`),
+  ADD KEY `fk_assignment_teacher` (`teacher_id`);
+
+--
 -- Indexes for table `announcement_tbl`
 --
 ALTER TABLE `announcement_tbl`
@@ -912,7 +939,6 @@ ALTER TABLE `schedule_tbl`
   ADD PRIMARY KEY (`schedule_id`),
   ADD KEY `teacher_id` (`teacher_id`),
   ADD KEY `subject_id` (`subject_id`),
-  ADD KEY `grade_level_id` (`grade_level_id`),
   ADD KEY `section_id` (`section_id`),
   ADD KEY `room_id` (`room_id`);
 
@@ -921,7 +947,8 @@ ALTER TABLE `schedule_tbl`
 --
 ALTER TABLE `section_tbl`
   ADD PRIMARY KEY (`section_id`),
-  ADD KEY `grade_level_id` (`grade_level_id`);
+  ADD KEY `grade_level_id` (`grade_level_id`),
+  ADD KEY `fk_section_room` (`room_id`);
 
 --
 -- Indexes for table `students_card_tbl`
@@ -966,7 +993,8 @@ ALTER TABLE `student_credentials_tbl`
 ALTER TABLE `student_schedule_tbl`
   ADD PRIMARY KEY (`id`),
   ADD KEY `student_id` (`student_id`),
-  ADD KEY `schedule_id` (`schedule_id`);
+  ADD KEY `fk_adviser` (`adviser_assignment_id`),
+  ADD KEY `fk_student_schedule_enrollment` (`enrollment_id`);
 
 --
 -- Indexes for table `subjects_tbl`
@@ -1022,6 +1050,12 @@ ALTER TABLE `users_tbl`
 --
 
 --
+-- AUTO_INCREMENT for table `adviser_assignment_tbl`
+--
+ALTER TABLE `adviser_assignment_tbl`
+  MODIFY `adviser_assignment_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
 -- AUTO_INCREMENT for table `announcement_tbl`
 --
 ALTER TABLE `announcement_tbl`
@@ -1043,7 +1077,7 @@ ALTER TABLE `books_reservation_tbl`
 -- AUTO_INCREMENT for table `books_tbl`
 --
 ALTER TABLE `books_tbl`
-  MODIFY `book_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `book_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `books_transaction_history_tbl`
@@ -1073,7 +1107,7 @@ ALTER TABLE `enrollment_tbl`
 -- AUTO_INCREMENT for table `grade_level_tbl`
 --
 ALTER TABLE `grade_level_tbl`
-  MODIFY `grade_level_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
+  MODIFY `grade_level_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
 
 --
 -- AUTO_INCREMENT for table `graduates_tbl`
@@ -1085,7 +1119,7 @@ ALTER TABLE `graduates_tbl`
 -- AUTO_INCREMENT for table `guardians_tbl`
 --
 ALTER TABLE `guardians_tbl`
-  MODIFY `guardian_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `guardian_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `migrations`
@@ -1133,13 +1167,13 @@ ALTER TABLE `students_grade_tbl`
 -- AUTO_INCREMENT for table `students_profile_tbl`
 --
 ALTER TABLE `students_profile_tbl`
-  MODIFY `profile_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
+  MODIFY `profile_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
 
 --
 -- AUTO_INCREMENT for table `students_tbl`
 --
 ALTER TABLE `students_tbl`
-  MODIFY `student_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
+  MODIFY `student_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
 
 --
 -- AUTO_INCREMENT for table `student_credentials_tbl`
@@ -1193,11 +1227,18 @@ ALTER TABLE `teacher_grade_submission_tbl`
 -- AUTO_INCREMENT for table `users_tbl`
 --
 ALTER TABLE `users_tbl`
-  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
+  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=29;
 
 --
 -- Constraints for dumped tables
 --
+
+--
+-- Constraints for table `adviser_assignment_tbl`
+--
+ALTER TABLE `adviser_assignment_tbl`
+  ADD CONSTRAINT `fk_assignment_section` FOREIGN KEY (`section_id`) REFERENCES `section_tbl` (`section_id`) ON UPDATE CASCADE,
+  ADD CONSTRAINT `fk_assignment_teacher` FOREIGN KEY (`teacher_id`) REFERENCES `teachers_tbl` (`teacher_id`) ON UPDATE CASCADE;
 
 --
 -- Constraints for table `announcement_tbl`
@@ -1262,7 +1303,6 @@ ALTER TABLE `guardians_tbl`
 -- Constraints for table `schedule_tbl`
 --
 ALTER TABLE `schedule_tbl`
-  ADD CONSTRAINT `fk_schedule_grade` FOREIGN KEY (`grade_level_id`) REFERENCES `grade_level_tbl` (`grade_level_id`) ON DELETE SET NULL ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_schedule_section` FOREIGN KEY (`section_id`) REFERENCES `section_tbl` (`section_id`) ON DELETE SET NULL ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_schedule_subject` FOREIGN KEY (`subject_id`) REFERENCES `subjects_tbl` (`subject_id`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_schedule_teacher` FOREIGN KEY (`teacher_id`) REFERENCES `teachers_tbl` (`teacher_id`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -1272,7 +1312,8 @@ ALTER TABLE `schedule_tbl`
 -- Constraints for table `section_tbl`
 --
 ALTER TABLE `section_tbl`
-  ADD CONSTRAINT `fk_section_grade` FOREIGN KEY (`grade_level_id`) REFERENCES `grade_level_tbl` (`grade_level_id`) ON DELETE CASCADE ON UPDATE CASCADE;
+  ADD CONSTRAINT `fk_section_grade` FOREIGN KEY (`grade_level_id`) REFERENCES `grade_level_tbl` (`grade_level_id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `fk_section_room` FOREIGN KEY (`room_id`) REFERENCES `rooms_tbl` (`room_id`) ON DELETE SET NULL ON UPDATE CASCADE;
 
 --
 -- Constraints for table `students_tbl`
@@ -1284,8 +1325,9 @@ ALTER TABLE `students_tbl`
 -- Constraints for table `student_schedule_tbl`
 --
 ALTER TABLE `student_schedule_tbl`
-  ADD CONSTRAINT `student_schedule_tbl_ibfk_1` FOREIGN KEY (`student_id`) REFERENCES `students_tbl` (`student_id`) ON DELETE CASCADE,
-  ADD CONSTRAINT `student_schedule_tbl_ibfk_2` FOREIGN KEY (`schedule_id`) REFERENCES `schedule_tbl` (`schedule_id`) ON DELETE CASCADE;
+  ADD CONSTRAINT `fk_adviser` FOREIGN KEY (`adviser_assignment_id`) REFERENCES `adviser_assignment_tbl` (`adviser_assignment_id`),
+  ADD CONSTRAINT `fk_student_schedule_enrollment` FOREIGN KEY (`enrollment_id`) REFERENCES `enrollment_tbl` (`enrollment_id`) ON DELETE SET NULL ON UPDATE CASCADE,
+  ADD CONSTRAINT `student_schedule_tbl_ibfk_1` FOREIGN KEY (`student_id`) REFERENCES `students_tbl` (`student_id`) ON DELETE CASCADE;
 
 --
 -- Constraints for table `subjects_tbl`

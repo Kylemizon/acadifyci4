@@ -1,0 +1,1293 @@
+ERROR - 2026-07-03 02:57:38 --> Unknown column 'grade_level_id' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('UPDATE `students_tbl` SET `student_no` = \'2026-027\', `first_name` = \'Mizonnn\', `mid_name` = \'Kyleee\', `last_name` = \'Daryllll\', `grade_level_id` = 1, `section_id` = 1, `status` = \'Active\'
+WHERE `student_id` = 27', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('UPDATE `students_tbl` SET `student_no` = \'2026-027\', `first_name` = \'Mizonnn\', `mid_name` = \'Kyleee\', `last_name` = \'Daryllll\', `grade_level_id` = 1, `section_id` = 1, `status` = \'Active\'
+WHERE `student_id` = 27')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('UPDATE `students_tbl` SET `student_no` = \'2026-027\', `first_name` = \'Mizonnn\', `mid_name` = \'Kyleee\', `last_name` = \'Daryllll\', `grade_level_id` = 1, `section_id` = 1, `status` = \'Active\'
+WHERE `student_id` = 27')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(2521): CodeIgniter\Database\BaseConnection->query('UPDATE `students_tbl` SET `student_no` = :student_no:, `first_name` = :first_name:, `mid_name` = :mid_name:, `last_name` = :last_name:, `grade_level_id` = :grade_level_id:, `section_id` = :section_id:, `status` = :status:
+WHERE `student_id` = :student_id:', [...], false)
+ 5 APPPATH\Models\Admin_Models\StudentManagementModel.php(536): CodeIgniter\Database\BaseBuilder->update([...])
+ 6 APPPATH\Controllers\Admin_Controller\StudentManagement.php(177): App\Models\Admin_Models\StudentManagementModel->updateStudentRecord(27, [...], [...], '2026-027@acadify.edu.ph', [...], [...])
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\StudentManagement->update(27)
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\StudentManagement))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-03 02:57:54 --> Unknown column 'grade_level_id' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('UPDATE `students_tbl` SET `student_no` = \'2026-027\', `first_name` = \'Mizonnn\', `mid_name` = \'Kyleee\', `last_name` = \'Daryllll\', `grade_level_id` = 1, `section_id` = 1, `status` = \'Active\'
+WHERE `student_id` = 27', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('UPDATE `students_tbl` SET `student_no` = \'2026-027\', `first_name` = \'Mizonnn\', `mid_name` = \'Kyleee\', `last_name` = \'Daryllll\', `grade_level_id` = 1, `section_id` = 1, `status` = \'Active\'
+WHERE `student_id` = 27')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('UPDATE `students_tbl` SET `student_no` = \'2026-027\', `first_name` = \'Mizonnn\', `mid_name` = \'Kyleee\', `last_name` = \'Daryllll\', `grade_level_id` = 1, `section_id` = 1, `status` = \'Active\'
+WHERE `student_id` = 27')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(2521): CodeIgniter\Database\BaseConnection->query('UPDATE `students_tbl` SET `student_no` = :student_no:, `first_name` = :first_name:, `mid_name` = :mid_name:, `last_name` = :last_name:, `grade_level_id` = :grade_level_id:, `section_id` = :section_id:, `status` = :status:
+WHERE `student_id` = :student_id:', [...], false)
+ 5 APPPATH\Models\Admin_Models\StudentManagementModel.php(536): CodeIgniter\Database\BaseBuilder->update([...])
+ 6 APPPATH\Controllers\Admin_Controller\StudentManagement.php(177): App\Models\Admin_Models\StudentManagementModel->updateStudentRecord(27, [...], [...], '2026-027@acadify.edu.ph', [...], [...])
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\StudentManagement->update(27)
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\StudentManagement))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-03 04:27:06 --> You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LE...' at line 1
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = :s.grade_level_id:
+AND `t`.`status` = :t.status:
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC', [...], false)
+ 5 APPPATH\Models\Admin_Models\AcademicManagementModel.php(208): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Admin_Controller\AcademicManagement.php(319): App\Models\Admin_Models\AcademicManagementModel->getTeacherOptionsByGrade(1)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\AcademicManagement->teachersByGrade(1)
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\AcademicManagement))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-03 04:27:06 --> CodeIgniter\Database\Exceptions\DatabaseException: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LE...' at line 1
+[Method: GET, Route: admin/academic-management/teachers-by-grade/1]
+in SYSTEMPATH\Database\BaseConnection.php on line 724.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = :s.grade_level_id:
+AND `t`.`status` = :t.status:
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC', [...], false)
+ 2 APPPATH\Models\Admin_Models\AcademicManagementModel.php(208): CodeIgniter\Database\BaseBuilder->get()
+ 3 APPPATH\Controllers\Admin_Controller\AcademicManagement.php(319): App\Models\Admin_Models\AcademicManagementModel->getTeacherOptionsByGrade(1)
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\AcademicManagement->teachersByGrade(1)
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\AcademicManagement))
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-03 04:27:06 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LE...' at line 1
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 310.
+ 1 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC')
+ 2 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = :s.grade_level_id:
+AND `t`.`status` = :t.status:
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC', [...], false)
+ 4 APPPATH\Models\Admin_Models\AcademicManagementModel.php(208): CodeIgniter\Database\BaseBuilder->get()
+ 5 APPPATH\Controllers\Admin_Controller\AcademicManagement.php(319): App\Models\Admin_Models\AcademicManagementModel->getTeacherOptionsByGrade(1)
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\AcademicManagement->teachersByGrade(1)
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\AcademicManagement))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-03 04:27:06 --> [Caused by] mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LE...' at line 1
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = :s.grade_level_id:
+AND `t`.`status` = :t.status:
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC', [...], false)
+ 5 APPPATH\Models\Admin_Models\AcademicManagementModel.php(208): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Admin_Controller\AcademicManagement.php(319): App\Models\Admin_Models\AcademicManagementModel->getTeacherOptionsByGrade(1)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\AcademicManagement->teachersByGrade(1)
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\AcademicManagement))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-03 04:31:37 --> You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LE...' at line 1
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = :s.grade_level_id:
+AND `t`.`status` = :t.status:
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC', [...], false)
+ 5 APPPATH\Models\Admin_Models\AcademicManagementModel.php(208): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Admin_Controller\AcademicManagement.php(319): App\Models\Admin_Models\AcademicManagementModel->getTeacherOptionsByGrade(1)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\AcademicManagement->teachersByGrade(1)
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\AcademicManagement))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-03 04:31:37 --> CodeIgniter\Database\Exceptions\DatabaseException: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LE...' at line 1
+[Method: GET, Route: admin/academic-management/teachers-by-grade/1]
+in SYSTEMPATH\Database\BaseConnection.php on line 724.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = :s.grade_level_id:
+AND `t`.`status` = :t.status:
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC', [...], false)
+ 2 APPPATH\Models\Admin_Models\AcademicManagementModel.php(208): CodeIgniter\Database\BaseBuilder->get()
+ 3 APPPATH\Controllers\Admin_Controller\AcademicManagement.php(319): App\Models\Admin_Models\AcademicManagementModel->getTeacherOptionsByGrade(1)
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\AcademicManagement->teachersByGrade(1)
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\AcademicManagement))
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-03 04:31:37 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LE...' at line 1
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 310.
+ 1 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC')
+ 2 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = :s.grade_level_id:
+AND `t`.`status` = :t.status:
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC', [...], false)
+ 4 APPPATH\Models\Admin_Models\AcademicManagementModel.php(208): CodeIgniter\Database\BaseBuilder->get()
+ 5 APPPATH\Controllers\Admin_Controller\AcademicManagement.php(319): App\Models\Admin_Models\AcademicManagementModel->getTeacherOptionsByGrade(1)
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\AcademicManagement->teachersByGrade(1)
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\AcademicManagement))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-03 04:31:37 --> [Caused by] mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LE...' at line 1
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = :s.grade_level_id:
+AND `t`.`status` = :t.status:
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC', [...], false)
+ 5 APPPATH\Models\Admin_Models\AcademicManagementModel.php(208): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Admin_Controller\AcademicManagement.php(319): App\Models\Admin_Models\AcademicManagementModel->getTeacherOptionsByGrade(1)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\AcademicManagement->teachersByGrade(1)
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\AcademicManagement))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-03 04:32:27 --> You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LE...' at line 1
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = :s.grade_level_id:
+AND `t`.`status` = :t.status:
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC', [...], false)
+ 5 APPPATH\Models\Admin_Models\AcademicManagementModel.php(208): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Admin_Controller\AcademicManagement.php(319): App\Models\Admin_Models\AcademicManagementModel->getTeacherOptionsByGrade(1)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\AcademicManagement->teachersByGrade(1)
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\AcademicManagement))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-03 04:32:27 --> CodeIgniter\Database\Exceptions\DatabaseException: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LE...' at line 1
+[Method: GET, Route: admin/academic-management/teachers-by-grade/1]
+in SYSTEMPATH\Database\BaseConnection.php on line 724.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = :s.grade_level_id:
+AND `t`.`status` = :t.status:
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC', [...], false)
+ 2 APPPATH\Models\Admin_Models\AcademicManagementModel.php(208): CodeIgniter\Database\BaseBuilder->get()
+ 3 APPPATH\Controllers\Admin_Controller\AcademicManagement.php(319): App\Models\Admin_Models\AcademicManagementModel->getTeacherOptionsByGrade(1)
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\AcademicManagement->teachersByGrade(1)
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\AcademicManagement))
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-03 04:32:27 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LE...' at line 1
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 310.
+ 1 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC')
+ 2 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = :s.grade_level_id:
+AND `t`.`status` = :t.status:
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC', [...], false)
+ 4 APPPATH\Models\Admin_Models\AcademicManagementModel.php(208): CodeIgniter\Database\BaseBuilder->get()
+ 5 APPPATH\Controllers\Admin_Controller\AcademicManagement.php(319): App\Models\Admin_Models\AcademicManagementModel->getTeacherOptionsByGrade(1)
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\AcademicManagement->teachersByGrade(1)
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\AcademicManagement))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-03 04:32:27 --> [Caused by] mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LE...' at line 1
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = :s.grade_level_id:
+AND `t`.`status` = :t.status:
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC', [...], false)
+ 5 APPPATH\Models\Admin_Models\AcademicManagementModel.php(208): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Admin_Controller\AcademicManagement.php(319): App\Models\Admin_Models\AcademicManagementModel->getTeacherOptionsByGrade(1)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\AcademicManagement->teachersByGrade(1)
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\AcademicManagement))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-03 04:34:17 --> You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LE...' at line 1
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = :s.grade_level_id:
+AND `t`.`status` = :t.status:
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC', [...], false)
+ 5 APPPATH\Models\Admin_Models\AcademicManagementModel.php(208): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Admin_Controller\AcademicManagement.php(319): App\Models\Admin_Models\AcademicManagementModel->getTeacherOptionsByGrade(1)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\AcademicManagement->teachersByGrade(1)
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\AcademicManagement))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-03 04:34:17 --> CodeIgniter\Database\Exceptions\DatabaseException: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LE...' at line 1
+[Method: GET, Route: admin/academic-management/teachers-by-grade/1]
+in SYSTEMPATH\Database\BaseConnection.php on line 724.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = :s.grade_level_id:
+AND `t`.`status` = :t.status:
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC', [...], false)
+ 2 APPPATH\Models\Admin_Models\AcademicManagementModel.php(208): CodeIgniter\Database\BaseBuilder->get()
+ 3 APPPATH\Controllers\Admin_Controller\AcademicManagement.php(319): App\Models\Admin_Models\AcademicManagementModel->getTeacherOptionsByGrade(1)
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\AcademicManagement->teachersByGrade(1)
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\AcademicManagement))
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-03 04:34:17 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LE...' at line 1
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 310.
+ 1 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC')
+ 2 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = :s.grade_level_id:
+AND `t`.`status` = :t.status:
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC', [...], false)
+ 4 APPPATH\Models\Admin_Models\AcademicManagementModel.php(208): CodeIgniter\Database\BaseBuilder->get()
+ 5 APPPATH\Controllers\Admin_Controller\AcademicManagement.php(319): App\Models\Admin_Models\AcademicManagementModel->getTeacherOptionsByGrade(1)
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\AcademicManagement->teachersByGrade(1)
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\AcademicManagement))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-03 04:34:17 --> [Caused by] mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LE...' at line 1
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = :s.grade_level_id:
+AND `t`.`status` = :t.status:
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC', [...], false)
+ 5 APPPATH\Models\Admin_Models\AcademicManagementModel.php(208): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Admin_Controller\AcademicManagement.php(319): App\Models\Admin_Models\AcademicManagementModel->getTeacherOptionsByGrade(1)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\AcademicManagement->teachersByGrade(1)
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\AcademicManagement))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-03 04:46:42 --> You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LE...' at line 1
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = :s.grade_level_id:
+AND `t`.`status` = :t.status:
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC', [...], false)
+ 5 APPPATH\Models\Admin_Models\AcademicManagementModel.php(218): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Admin_Controller\AcademicManagement.php(319): App\Models\Admin_Models\AcademicManagementModel->getTeacherOptionsByGrade(1)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\AcademicManagement->teachersByGrade(1)
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\AcademicManagement))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-03 04:46:42 --> CodeIgniter\Database\Exceptions\DatabaseException: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LE...' at line 1
+[Method: GET, Route: admin/academic-management/teachers-by-grade/1]
+in SYSTEMPATH\Database\BaseConnection.php on line 724.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = :s.grade_level_id:
+AND `t`.`status` = :t.status:
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC', [...], false)
+ 2 APPPATH\Models\Admin_Models\AcademicManagementModel.php(218): CodeIgniter\Database\BaseBuilder->get()
+ 3 APPPATH\Controllers\Admin_Controller\AcademicManagement.php(319): App\Models\Admin_Models\AcademicManagementModel->getTeacherOptionsByGrade(1)
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\AcademicManagement->teachersByGrade(1)
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\AcademicManagement))
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-03 04:46:42 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LE...' at line 1
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 310.
+ 1 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC')
+ 2 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = :s.grade_level_id:
+AND `t`.`status` = :t.status:
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC', [...], false)
+ 4 APPPATH\Models\Admin_Models\AcademicManagementModel.php(218): CodeIgniter\Database\BaseBuilder->get()
+ 5 APPPATH\Controllers\Admin_Controller\AcademicManagement.php(319): App\Models\Admin_Models\AcademicManagementModel->getTeacherOptionsByGrade(1)
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\AcademicManagement->teachersByGrade(1)
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\AcademicManagement))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-03 04:46:42 --> [Caused by] mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LE...' at line 1
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = :s.grade_level_id:
+AND `t`.`status` = :t.status:
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC', [...], false)
+ 5 APPPATH\Models\Admin_Models\AcademicManagementModel.php(218): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Admin_Controller\AcademicManagement.php(319): App\Models\Admin_Models\AcademicManagementModel->getTeacherOptionsByGrade(1)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\AcademicManagement->teachersByGrade(1)
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\AcademicManagement))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-03 04:48:19 --> You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LE...' at line 1
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = :s.grade_level_id:
+AND `t`.`status` = :t.status:
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC', [...], false)
+ 5 APPPATH\Models\Admin_Models\AcademicManagementModel.php(218): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Admin_Controller\AcademicManagement.php(319): App\Models\Admin_Models\AcademicManagementModel->getTeacherOptionsByGrade(1)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\AcademicManagement->teachersByGrade(1)
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\AcademicManagement))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-03 04:48:19 --> CodeIgniter\Database\Exceptions\DatabaseException: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LE...' at line 1
+[Method: GET, Route: admin/academic-management/teachers-by-grade/1]
+in SYSTEMPATH\Database\BaseConnection.php on line 724.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = :s.grade_level_id:
+AND `t`.`status` = :t.status:
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC', [...], false)
+ 2 APPPATH\Models\Admin_Models\AcademicManagementModel.php(218): CodeIgniter\Database\BaseBuilder->get()
+ 3 APPPATH\Controllers\Admin_Controller\AcademicManagement.php(319): App\Models\Admin_Models\AcademicManagementModel->getTeacherOptionsByGrade(1)
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\AcademicManagement->teachersByGrade(1)
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\AcademicManagement))
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-03 04:48:19 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LE...' at line 1
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 310.
+ 1 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC')
+ 2 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = :s.grade_level_id:
+AND `t`.`status` = :t.status:
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC', [...], false)
+ 4 APPPATH\Models\Admin_Models\AcademicManagementModel.php(218): CodeIgniter\Database\BaseBuilder->get()
+ 5 APPPATH\Controllers\Admin_Controller\AcademicManagement.php(319): App\Models\Admin_Models\AcademicManagementModel->getTeacherOptionsByGrade(1)
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\AcademicManagement->teachersByGrade(1)
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\AcademicManagement))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-03 04:48:19 --> [Caused by] mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LE...' at line 1
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = :s.grade_level_id:
+AND `t`.`status` = :t.status:
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC', [...], false)
+ 5 APPPATH\Models\Admin_Models\AcademicManagementModel.php(218): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Admin_Controller\AcademicManagement.php(319): App\Models\Admin_Models\AcademicManagementModel->getTeacherOptionsByGrade(1)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\AcademicManagement->teachersByGrade(1)
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\AcademicManagement))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-03 14:40:35 --> You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LE...' at line 1
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = :s.grade_level_id:
+AND `t`.`status` = :t.status:
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC', [...], false)
+ 5 APPPATH\Models\Admin_Models\AcademicManagementModel.php(218): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Admin_Controller\AcademicManagement.php(319): App\Models\Admin_Models\AcademicManagementModel->getTeacherOptionsByGrade(1)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\AcademicManagement->teachersByGrade(1)
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\AcademicManagement))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-03 14:40:35 --> CodeIgniter\Database\Exceptions\DatabaseException: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LE...' at line 1
+[Method: GET, Route: admin/academic-management/teachers-by-grade/1]
+in SYSTEMPATH\Database\BaseConnection.php on line 724.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = :s.grade_level_id:
+AND `t`.`status` = :t.status:
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC', [...], false)
+ 2 APPPATH\Models\Admin_Models\AcademicManagementModel.php(218): CodeIgniter\Database\BaseBuilder->get()
+ 3 APPPATH\Controllers\Admin_Controller\AcademicManagement.php(319): App\Models\Admin_Models\AcademicManagementModel->getTeacherOptionsByGrade(1)
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\AcademicManagement->teachersByGrade(1)
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\AcademicManagement))
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-03 14:40:35 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LE...' at line 1
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 310.
+ 1 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC')
+ 2 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = :s.grade_level_id:
+AND `t`.`status` = :t.status:
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC', [...], false)
+ 4 APPPATH\Models\Admin_Models\AcademicManagementModel.php(218): CodeIgniter\Database\BaseBuilder->get()
+ 5 APPPATH\Controllers\Admin_Controller\AcademicManagement.php(319): App\Models\Admin_Models\AcademicManagementModel->getTeacherOptionsByGrade(1)
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\AcademicManagement->teachersByGrade(1)
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\AcademicManagement))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-03 14:40:35 --> [Caused by] mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LE...' at line 1
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = :s.grade_level_id:
+AND `t`.`status` = :t.status:
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC', [...], false)
+ 5 APPPATH\Models\Admin_Models\AcademicManagementModel.php(218): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Admin_Controller\AcademicManagement.php(319): App\Models\Admin_Models\AcademicManagementModel->getTeacherOptionsByGrade(1)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\AcademicManagement->teachersByGrade(1)
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\AcademicManagement))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-03 22:45:30 --> You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LE...' at line 1
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = :s.grade_level_id:
+AND `t`.`status` = :t.status:
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC', [...], false)
+ 5 APPPATH\Models\Admin_Models\AcademicManagementModel.php(218): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Admin_Controller\AcademicManagement.php(319): App\Models\Admin_Models\AcademicManagementModel->getTeacherOptionsByGrade(1)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\AcademicManagement->teachersByGrade(1)
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\AcademicManagement))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-03 22:45:30 --> CodeIgniter\Database\Exceptions\DatabaseException: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LE...' at line 1
+[Method: GET, Route: admin/academic-management/teachers-by-grade/1]
+in SYSTEMPATH\Database\BaseConnection.php on line 724.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = :s.grade_level_id:
+AND `t`.`status` = :t.status:
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC', [...], false)
+ 2 APPPATH\Models\Admin_Models\AcademicManagementModel.php(218): CodeIgniter\Database\BaseBuilder->get()
+ 3 APPPATH\Controllers\Admin_Controller\AcademicManagement.php(319): App\Models\Admin_Models\AcademicManagementModel->getTeacherOptionsByGrade(1)
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\AcademicManagement->teachersByGrade(1)
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\AcademicManagement))
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-03 22:45:30 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LE...' at line 1
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 310.
+ 1 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC')
+ 2 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = :s.grade_level_id:
+AND `t`.`status` = :t.status:
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC', [...], false)
+ 4 APPPATH\Models\Admin_Models\AcademicManagementModel.php(218): CodeIgniter\Database\BaseBuilder->get()
+ 5 APPPATH\Controllers\Admin_Controller\AcademicManagement.php(319): App\Models\Admin_Models\AcademicManagementModel->getTeacherOptionsByGrade(1)
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\AcademicManagement->teachersByGrade(1)
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\AcademicManagement))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-03 22:45:30 --> [Caused by] mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LE...' at line 1
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = :s.grade_level_id:
+AND `t`.`status` = :t.status:
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC', [...], false)
+ 5 APPPATH\Models\Admin_Models\AcademicManagementModel.php(218): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Admin_Controller\AcademicManagement.php(319): App\Models\Admin_Models\AcademicManagementModel->getTeacherOptionsByGrade(1)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\AcademicManagement->teachersByGrade(1)
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\AcademicManagement))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-03 22:47:22 --> You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LE...' at line 1
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = :s.grade_level_id:
+AND `t`.`status` = :t.status:
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC', [...], false)
+ 5 APPPATH\Models\Admin_Models\AcademicManagementModel.php(218): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Admin_Controller\AcademicManagement.php(319): App\Models\Admin_Models\AcademicManagementModel->getTeacherOptionsByGrade(1)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\AcademicManagement->teachersByGrade(1)
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\AcademicManagement))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-03 22:47:22 --> CodeIgniter\Database\Exceptions\DatabaseException: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LE...' at line 1
+[Method: GET, Route: admin/academic-management/teachers-by-grade/1]
+in SYSTEMPATH\Database\BaseConnection.php on line 724.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = :s.grade_level_id:
+AND `t`.`status` = :t.status:
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC', [...], false)
+ 2 APPPATH\Models\Admin_Models\AcademicManagementModel.php(218): CodeIgniter\Database\BaseBuilder->get()
+ 3 APPPATH\Controllers\Admin_Controller\AcademicManagement.php(319): App\Models\Admin_Models\AcademicManagementModel->getTeacherOptionsByGrade(1)
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\AcademicManagement->teachersByGrade(1)
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\AcademicManagement))
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-03 22:47:22 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LE...' at line 1
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 310.
+ 1 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC')
+ 2 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = :s.grade_level_id:
+AND `t`.`status` = :t.status:
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC', [...], false)
+ 4 APPPATH\Models\Admin_Models\AcademicManagementModel.php(218): CodeIgniter\Database\BaseBuilder->get()
+ 5 APPPATH\Controllers\Admin_Controller\AcademicManagement.php(319): App\Models\Admin_Models\AcademicManagementModel->getTeacherOptionsByGrade(1)
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\AcademicManagement->teachersByGrade(1)
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\AcademicManagement))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-03 22:47:22 --> [Caused by] mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LE...' at line 1
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = 1
+AND `t`.`status` = \'Active\'
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `DISTINCT` `t`.`teacher_id`, `t`.`first_name`, `t`.`last_name`
+FROM `schedule_tbl` `sch`
+LEFT JOIN `teachers_tbl` `t` ON `t`.`teacher_id` = `sch`.`teacher_id`
+LEFT JOIN `section_tbl` `s` ON `s`.`section_id` = `sch`.`section_id`
+WHERE `s`.`grade_level_id` = :s.grade_level_id:
+AND `t`.`status` = :t.status:
+AND t.teacher_id NOT IN (SELECT teacher_id FROM adviser_assignment_tbl WHERE status = "Active")
+ORDER BY `t`.`last_name` ASC, `t`.`first_name` ASC', [...], false)
+ 5 APPPATH\Models\Admin_Models\AcademicManagementModel.php(218): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Admin_Controller\AcademicManagement.php(319): App\Models\Admin_Models\AcademicManagementModel->getTeacherOptionsByGrade(1)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\AcademicManagement->teachersByGrade(1)
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\AcademicManagement))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))

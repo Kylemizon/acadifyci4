@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(php -l \"c:/xampp/htdocs/acadify_ci4/app/Views/Admin/Student Management/index.php\")",
+      "Bash(php -l \"c:/xampp/htdocs/acadify_ci4/app/Views/Admin/Academic Management/index.php\")",
+      "Bash(php -l \"c:/xampp/htdocs/acadify_ci4/app/Views/Admin/Teacher Management/index.php\")",
+      "Bash(php -l \"c:/xampp/htdocs/acadify_ci4/app/Views/Admin/Announcement/index.php\")",
+      "Bash(php -l \"c:/xampp/htdocs/acadify_ci4/app/Views/Admin/SystemManagement/index.php\")"
+    ]
+  }
+}

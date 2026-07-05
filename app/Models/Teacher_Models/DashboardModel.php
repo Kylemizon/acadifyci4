@@ -118,21 +118,44 @@ class DashboardModel extends Model
     ): array
     {
         try {
+            $selectParts = [
+                'sch.schedule_id',
+                'sch.subject_id',
+                'sec.grade_level_id',
+                'sch.section_id',
+                'sch.day_pattern',
+                'sch.start_time',
+                'sch.end_time',
+                'r.room_name AS room',
+                'sub.subject_name',
+                'g.grade_name',
+                'sec.section_name',
+            ];
+
             $builder = $this->db->table('schedule_tbl sch')
-                ->select('sch.schedule_id, sch.subject_id, sch.grade_level_id, sch.section_id, sch.day_pattern, sch.start_time, sch.end_time, sch.room, sub.subject_name, g.grade_name, sec.section_name, COUNT(DISTINCT s.student_id) AS student_count', false)
                 ->join('subjects_tbl sub', 'sub.subject_id = sch.subject_id', 'left')
-                ->join('grade_level_tbl g', 'g.grade_level_id = sch.grade_level_id', 'left')
                 ->join('section_tbl sec', 'sec.section_id = sch.section_id', 'left')
-                ->join('students_tbl s', 's.section_id = sch.section_id', 'left')
-                ->where('sch.teacher_id', $teacherId)
+                ->join('grade_level_tbl g', 'g.grade_level_id = sec.grade_level_id', 'left')
+                ->join('rooms_tbl r', 'r.room_id = sch.room_id', 'left')
+                ->where('sch.teacher_id', $teacherId);
+
+            if ($this->hasColumn('students_tbl', 'section_id')) {
+                $selectParts[] = 'COUNT(DISTINCT s.student_id) AS student_count';
+                $builder->join('students_tbl s', 's.section_id = sch.section_id', 'left');
+            } else {
+                $selectParts[] = 'COUNT(DISTINCT latest_enrollment.student_id) AS student_count';
+                $builder->join($this->latestEnrollmentSubquery(), 'latest_enrollment.section_id = sch.section_id', 'left', false);
+            }
+
+            $builder->select(implode(', ', $selectParts), false)
                 ->groupBy('sch.schedule_id')
                 ->groupBy('sch.subject_id')
-                ->groupBy('sch.grade_level_id')
+                ->groupBy('sec.grade_level_id')
                 ->groupBy('sch.section_id')
                 ->groupBy('sch.day_pattern')
                 ->groupBy('sch.start_time')
                 ->groupBy('sch.end_time')
-                ->groupBy('sch.room')
+                ->groupBy('r.room_name')
                 ->groupBy('sub.subject_name')
                 ->groupBy('g.grade_name')
                 ->groupBy('sec.section_name')
@@ -141,7 +164,7 @@ class DashboardModel extends Model
                 ->orderBy('sch.start_time', 'ASC');
 
             if ($gradeLevelId !== null && $gradeLevelId > 0) {
-                $builder->where('sch.grade_level_id', $gradeLevelId);
+                $builder->where('sec.grade_level_id', $gradeLevelId);
             }
 
             if ($sectionId !== null && $sectionId > 0) {
@@ -183,12 +206,12 @@ class DashboardModel extends Model
             $builder = $this->db->table('schedule_tbl sch')
                 ->select('COUNT(DISTINCT sch.schedule_id) AS total', false)
                 ->join('subjects_tbl sub', 'sub.subject_id = sch.subject_id', 'left')
-                ->join('grade_level_tbl g', 'g.grade_level_id = sch.grade_level_id', 'left')
                 ->join('section_tbl sec', 'sec.section_id = sch.section_id', 'left')
+                ->join('grade_level_tbl g', 'g.grade_level_id = sec.grade_level_id', 'left')
                 ->where('sch.teacher_id', $teacherId);
 
             if ($gradeLevelId !== null && $gradeLevelId > 0) {
-                $builder->where('sch.grade_level_id', $gradeLevelId);
+                $builder->where('sec.grade_level_id', $gradeLevelId);
             }
 
             if ($sectionId !== null && $sectionId > 0) {
@@ -219,10 +242,11 @@ class DashboardModel extends Model
     {
         try {
             return $this->db->table('schedule_tbl sch')
-                ->select('sch.schedule_id, sch.subject_id, sch.grade_level_id, sch.section_id, sch.day_pattern, sch.start_time, sch.end_time, sch.room, sub.subject_name, g.grade_name, sec.section_name')
+                ->select('sch.schedule_id, sch.subject_id, sec.grade_level_id, sch.section_id, sch.day_pattern, sch.start_time, sch.end_time, r.room_name AS room, sub.subject_name, g.grade_name, sec.section_name')
                 ->join('subjects_tbl sub', 'sub.subject_id = sch.subject_id', 'left')
-                ->join('grade_level_tbl g', 'g.grade_level_id = sch.grade_level_id', 'left')
                 ->join('section_tbl sec', 'sec.section_id = sch.section_id', 'left')
+                ->join('grade_level_tbl g', 'g.grade_level_id = sec.grade_level_id', 'left')
+                ->join('rooms_tbl r', 'r.room_id = sch.room_id', 'left')
                 ->where('sch.teacher_id', $teacherId)
                 ->where('sch.schedule_id', $scheduleId)
                 ->get()
@@ -235,29 +259,36 @@ class DashboardModel extends Model
     public function getStudentsBySection(int $sectionId, bool $includeGraduated = true): array
     {
         try {
-            $select = ['student_id', 'first_name', 'last_name'];
+            $select = ['s.student_id', 's.first_name', 's.last_name'];
 
             if ($this->hasColumn('students_tbl', 'student_no')) {
-                $select[] = 'student_no';
+                $select[] = 's.student_no';
             }
             if ($this->hasColumn('students_tbl', 'mid_name')) {
-                $select[] = 'mid_name';
+                $select[] = 's.mid_name';
             }
             if ($this->hasColumn('students_tbl', 'gender')) {
-                $select[] = 'gender';
+                $select[] = 's.gender';
             }
             if ($this->hasColumn('students_tbl', 'status')) {
-                $select[] = 'status';
+                $select[] = 's.status';
             }
 
-            $builder = $this->db->table('students_tbl')
-                ->select(implode(', ', $select))
-                ->where('section_id', $sectionId)
-                ->orderBy('last_name', 'ASC')
-                ->orderBy('first_name', 'ASC');
+            $builder = $this->db->table('students_tbl s')
+                ->select(implode(', ', $select));
+
+            if ($this->hasColumn('students_tbl', 'section_id')) {
+                $builder->where('s.section_id', $sectionId);
+            } else {
+                $builder->join($this->latestEnrollmentSubquery(), 'latest_enrollment.student_id = s.student_id', 'inner', false)
+                    ->where('latest_enrollment.section_id', $sectionId);
+            }
+
+            $builder->orderBy('s.last_name', 'ASC')
+                ->orderBy('s.first_name', 'ASC');
 
             if (! $includeGraduated && $this->hasColumn('students_tbl', 'status')) {
-                $builder->where('status !=', 'Graduated');
+                $builder->where('s.status !=', 'Graduated');
             }
 
             return $builder->get()->getResultArray();
@@ -285,9 +316,10 @@ class DashboardModel extends Model
 
         try {
             return $this->db->table('schedule_tbl sch')
-                ->select('sch.schedule_id, sch.day_pattern, sch.start_time, sch.end_time, sch.room, sub.subject_name, sec.section_name')
+                ->select('sch.schedule_id, sch.day_pattern, sch.start_time, sch.end_time, r.room_name AS room, sub.subject_name, sec.section_name')
                 ->join('subjects_tbl sub', 'sub.subject_id = sch.subject_id', 'left')
                 ->join('section_tbl sec', 'sec.section_id = sch.section_id', 'left')
+                ->join('rooms_tbl r', 'r.room_id = sch.room_id', 'left')
                 ->where('sch.teacher_id', $teacherId)
                 ->like('sch.day_pattern', $dayCode)
                 ->orderBy('sch.start_time', 'ASC')
@@ -318,7 +350,7 @@ class DashboardModel extends Model
         ];
     }
 
-    public function getAttendanceByDateAndSection(int $sectionId, string $date): array
+    public function getAttendanceByDateAndSchedule(int $scheduleId, string $date): array
     {
         if (! $this->db->tableExists('attendance_tbl')) {
             return [];
@@ -328,7 +360,7 @@ class DashboardModel extends Model
             $rows = $this->db->table('attendance_tbl')
                 ->select('student_id, status')
                 ->where('attendance_date', $date)
-                ->where('section_id', $sectionId)
+                ->where('schedule_id', $scheduleId)
                 ->get()
                 ->getResultArray();
 
@@ -343,7 +375,7 @@ class DashboardModel extends Model
         }
     }
 
-    public function getAttendanceCalendarBySection(int $sectionId, string $month): array
+    public function getAttendanceCalendarBySchedule(int $scheduleId, string $month): array
     {
         if (! $this->db->tableExists('attendance_tbl')) {
             return [];
@@ -359,7 +391,7 @@ class DashboardModel extends Model
         try {
             $rows = $this->db->table('attendance_tbl')
                 ->select('attendance_date, status, COUNT(*) AS total', false)
-                ->where('section_id', $sectionId)
+                ->where('schedule_id', $scheduleId)
                 ->where('attendance_date >=', $startDate)
                 ->where('attendance_date <=', $endDate)
                 ->groupBy('attendance_date')
@@ -453,6 +485,9 @@ class DashboardModel extends Model
                     ->where('student_id', $studentId)
                     ->where('attendance_date', $date);
 
+                if ($this->hasColumn('attendance_tbl', 'schedule_id')) {
+                    $existingBuilder->where('schedule_id', $scheduleId);
+                }
                 if ($this->hasColumn('attendance_tbl', 'section_id')) {
                     $existingBuilder->where('section_id', $sectionId);
                 }
@@ -471,6 +506,9 @@ class DashboardModel extends Model
                     'status' => $status,
                 ];
 
+                if ($this->hasColumn('attendance_tbl', 'schedule_id')) {
+                    $payload['schedule_id'] = $scheduleId;
+                }
                 if ($this->hasColumn('attendance_tbl', 'section_id')) {
                     $payload['section_id'] = $sectionId;
                 }
@@ -527,9 +565,9 @@ class DashboardModel extends Model
         try {
             $students = $this->getStudentsBySection($sectionId);
             $gradeRows = $this->db->table('students_grade_tbl')
-                ->select('student_id, grade, remarks')
+                ->select('student_id, grade')
                 ->where('subject_id', $subjectId)
-                ->where('quarter', $quarter)
+                ->where('quarter', $this->normalizeQuarterForGradesTable($quarter))
                 ->get()
                 ->getResultArray();
 
@@ -537,7 +575,6 @@ class DashboardModel extends Model
             foreach ($gradeRows as $gradeRow) {
                 $gradeMap[(int) ($gradeRow['student_id'] ?? 0)] = [
                     'grade' => (float) ($gradeRow['grade'] ?? 0),
-                    'remarks' => (string) ($gradeRow['remarks'] ?? ''),
                 ];
             }
 
@@ -545,7 +582,7 @@ class DashboardModel extends Model
             foreach ($students as $student) {
                 $studentId = (int) ($student['student_id'] ?? 0);
                 $grade = (float) ($gradeMap[$studentId]['grade'] ?? 0);
-                $remarks = (string) ($gradeMap[$studentId]['remarks'] ?? ($grade >= 75 ? 'Passed' : 'Failed'));
+                $remarks = $grade >= 75 ? 'Passed' : 'Failed';
 
                 $result[] = [
                     'student_id' => $studentId,
@@ -595,22 +632,21 @@ class DashboardModel extends Model
                     $grade = 0;
                 }
 
-                $remarks = $grade >= 75 ? 'Passed' : 'Failed';
+                $gradesTableQuarter = $this->normalizeQuarterForGradesTable($quarter);
 
                 $existing = $this->db->table('students_grade_tbl')
-                    ->select('id')
+                    ->select('grade_id')
                     ->where('student_id', $studentId)
                     ->where('subject_id', $subjectId)
-                    ->where('quarter', $quarter)
+                    ->where('quarter', $gradesTableQuarter)
                     ->get()
                     ->getRowArray();
 
                 $payload = [
                     'student_id' => $studentId,
                     'subject_id' => $subjectId,
-                    'quarter' => $quarter,
+                    'quarter' => $gradesTableQuarter,
                     'grade' => $grade,
-                    'remarks' => $remarks,
                 ];
 
                 if ($this->hasColumn('students_grade_tbl', 'teacher_id')) {
@@ -619,7 +655,7 @@ class DashboardModel extends Model
 
                 if ($existing) {
                     $this->db->table('students_grade_tbl')
-                        ->where('id', (int) ($existing['id'] ?? 0))
+                        ->where('grade_id', (int) ($existing['grade_id'] ?? 0))
                         ->update($payload);
                 } else {
                     $this->db->table('students_grade_tbl')->insert($payload);
@@ -1141,5 +1177,49 @@ class DashboardModel extends Model
         }
 
         return in_array($column, $this->tableColumnsCache[$table], true);
+    }
+
+    private function normalizeQuarterForGradesTable(string $quarter): string
+    {
+        $map = [
+            'Q1' => '1st',
+            'Q2' => '2nd',
+            'Q3' => '3rd',
+            'Q4' => '4th',
+        ];
+
+        return $map[strtoupper(trim($quarter))] ?? $quarter;
+    }
+
+    protected function resolveCurrentSchoolYear(): string
+    {
+        $row = $this->db->table('enrollment_tbl')
+            ->select('school_year')
+            ->orderBy('enrollment_date', 'DESC')
+            ->orderBy('enrollment_id', 'DESC')
+            ->limit(1)
+            ->get()
+            ->getRowArray();
+
+        $schoolYear = trim((string) ($row['school_year'] ?? ''));
+        if ($schoolYear !== '') {
+            return $schoolYear;
+        }
+
+        $currentYear = (int) date('Y');
+
+        return $currentYear . '-' . ($currentYear + 1);
+    }
+
+    protected function latestEnrollmentSubquery(): string
+    {
+        return "(SELECT e1.student_id, e1.section_id
+            FROM enrollment_tbl e1
+            INNER JOIN (
+                SELECT student_id, MAX(enrollment_id) AS latest_enrollment_id
+                FROM enrollment_tbl
+                GROUP BY student_id
+            ) latest_e ON latest_e.latest_enrollment_id = e1.enrollment_id
+        ) latest_enrollment";
     }
 }

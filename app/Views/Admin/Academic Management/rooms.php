@@ -64,19 +64,21 @@ $filters = $filters ?? ['search' => '', 'min_capacity' => 0];
           <table class="table table-hover align-middle mb-0" id="roomListTable">
             <thead>
               <tr>
+                <th style="width:40px">#</th>
                 <th>Room Name</th>
                 <th>Capacity</th>
                 <th class="text-end">Actions</th>
               </tr>
             </thead>
             <tbody>
-              <?php foreach ($rooms as $room): ?>
+              <?php foreach ($rooms as $roomIdx => $room): ?>
                 <?php
                   $roomId = (int) ($room['room_id'] ?? 0);
                   $roomName = (string) ($room['room_name'] ?? '');
                   $capacity = (int) ($room['capacity'] ?? 0);
                 ?>
                 <tr>
+                  <td><?= $roomIdx + 1 ?></td>
                   <td><?= esc($roomName) ?></td>
                   <td><?= $capacity > 0 ? $capacity : '-' ?></td>
                   <td class="text-end">
@@ -113,7 +115,7 @@ $filters = $filters ?? ['search' => '', 'min_capacity' => 0];
             </script>
               <?php if (empty($rooms)): ?>
                 <tr>
-                  <td colspan="3" class="text-center text-muted py-4">No rooms found.</td>
+                  <td colspan="4" class="text-center text-muted py-4">No rooms found.</td>
                 </tr>
               <?php endif; ?>
             </tbody>

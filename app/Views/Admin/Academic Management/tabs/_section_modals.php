@@ -1,6 +1,7 @@
 <?php
 $gradeLevels = $gradeLevels ?? [];
 $teachers = $teachers ?? [];
+$rooms = $rooms ?? [];
 ?>
 
 <!-- Create Section Modal -->
@@ -24,20 +25,13 @@ $teachers = $teachers ?? [];
             <input type="text" class="form-control" id="createSectionName" name="section_name" placeholder="e.g., 10-A" required>
           </div>
           <div class="mb-3">
-            <label for="createSectionAdviser" class="form-label">Adviser</label>
-            <select class="form-select" id="createSectionAdviser" name="adviser" required>
-              <option value="">Select Adviser</option>
-              <?php foreach ($teachers as $teacher): ?>
-                <?php
-                  $teacherName = trim((string) (($teacher['first_name'] ?? '') . ' ' . ($teacher['last_name'] ?? '')));
-                ?>
-                <option value="<?= esc($teacherName) ?>"><?= esc($teacherName) ?></option>
+            <label class="form-label">Assigned Room <span class="text-muted">(Optional)</span></label>
+            <select name="room_id" class="form-select">
+              <option value="">No room assigned</option>
+              <?php foreach ($rooms as $room): ?>
+                <option value="<?= esc((string) ($room['room_id'] ?? 0)) ?>"><?= esc((string) ($room['room_name'] ?? '')) ?></option>
               <?php endforeach; ?>
             </select>
-          </div>
-          <div class="mb-3">
-            <label for="createSectionCapacity" class="form-label">Capacity (Optional)</label>
-            <input type="number" class="form-control" id="createSectionCapacity" name="capacity" placeholder="e.g., 50" min="1">
           </div>
         </div>
         <div class="modal-footer">
@@ -66,8 +60,7 @@ foreach ($gradeLevels as $gradeLevel) {
     $sectionId = (int) ($section['section_id'] ?? 0);
     $sectionName = (string) ($section['section_name'] ?? '');
     $gradeLevelId = (int) ($section['grade_level_id'] ?? 0);
-    $adviser = (string) ($section['adviser'] ?? '');
-    $capacity = (int) ($section['capacity'] ?? 0);
+    $sectionRoomId = (int) ($section['room_id'] ?? 0);
   ?>
   <div class="modal fade" id="sectionEditModal<?= $sectionId ?>" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
@@ -96,27 +89,14 @@ foreach ($gradeLevels as $gradeLevel) {
               <input type="text" class="form-control" id="editSectionName<?= $sectionId ?>" name="section_name" value="<?= esc($sectionName) ?>" required>
             </div>
             <div class="mb-3">
-              <label for="editSectionAdviser<?= $sectionId ?>" class="form-label">Adviser</label>
-              <select class="form-select" id="editSectionAdviser<?= $sectionId ?>" name="adviser" required>
-                <option value="">Select Adviser</option>
-                <?php if ($adviser !== '' && ! in_array($adviser, array_map(function ($teacher) {
-                    return trim((string) (($teacher['first_name'] ?? '') . ' ' . ($teacher['last_name'] ?? '')));
-                }, $teachers), true)): ?>
-                  <option value="<?= esc($adviser) ?>" selected><?= esc($adviser) ?></option>
-                <?php endif; ?>
-                <?php foreach ($teachers as $teacher): ?>
-                  <?php
-                    $teacherName = trim((string) (($teacher['first_name'] ?? '') . ' ' . ($teacher['last_name'] ?? '')));
-                  ?>
-                  <option value="<?= esc($teacherName) ?>" <?= $teacherName === $adviser ? 'selected' : '' ?>>
-                    <?= esc($teacherName) ?>
-                  </option>
+              <label class="form-label">Assigned Room <span class="text-muted">(Optional)</span></label>
+              <select name="room_id" class="form-select">
+                <option value="">No room assigned</option>
+                <?php foreach ($rooms as $room): ?>
+                  <?php $rId = (int) ($room['room_id'] ?? 0); ?>
+                  <option value="<?= $rId ?>" <?= $rId === $sectionRoomId ? 'selected' : '' ?>><?= esc((string) ($room['room_name'] ?? '')) ?></option>
                 <?php endforeach; ?>
               </select>
-            </div>
-            <div class="mb-3">
-              <label for="editSectionCapacity<?= $sectionId ?>" class="form-label">Capacity (Optional)</label>
-              <input type="number" class="form-control" id="editSectionCapacity<?= $sectionId ?>" name="capacity" value="<?= $capacity > 0 ? $capacity : '' ?>" min="1">
             </div>
           </div>
           <div class="modal-footer">

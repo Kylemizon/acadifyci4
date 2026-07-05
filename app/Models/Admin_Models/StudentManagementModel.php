@@ -6,6 +6,21 @@ use CodeIgniter\Model;
 
 class StudentManagementModel extends Model
 {
+    private const REQUIREMENT_CREDENTIAL_CODES = [
+        'birth_certificate',
+        'municipal_birth_certificate',
+        'sf10',
+        'sf9',
+        'diploma',
+        'good_moral',
+        'form_138',
+        'for_grade1_ecd',
+        'for_grade1_sf9',
+        'for_grade1_sf10',
+        'for_grade1_diploma',
+        'for_grade1_birth_certificate',
+    ];
+
     protected $table = 'students_tbl';
     protected $primaryKey = 'student_id';
     protected $returnType = 'array';
@@ -166,6 +181,36 @@ class StudentManagementModel extends Model
         $row['enrollment_status'] = (string) ($latestEnrollment['enrollment_status'] ?? 'N/A');
         $row['enrollment_date'] = (string) ($latestEnrollment['enrollment_date'] ?? ($row['enrollment_date'] ?? 'N/A'));
 
+        $row['guardian_name'] = null;
+        $row['guardian_role'] = null;
+        $row['guardian_occupation'] = null;
+        $row['relationship'] = null;
+        $row['guardian_contact'] = null;
+
+        if ($this->db->tableExists('guardians_tbl')) {
+            $guardian = $this->db->table('guardians_tbl')
+                ->select('fname, mname, lname, guardian_type, occupation, relationship, contact_number')
+                ->where('student_id', $studentId)
+                ->orderBy('guardian_id', 'DESC')
+                ->limit(1)
+                ->get()
+                ->getRowArray();
+
+            if ($guardian) {
+                $nameParts = array_filter([
+                    trim((string) ($guardian['fname'] ?? '')),
+                    trim((string) ($guardian['mname'] ?? '')),
+                    trim((string) ($guardian['lname'] ?? '')),
+                ], static fn (string $part): bool => $part !== '');
+
+                $row['guardian_name'] = implode(' ', $nameParts);
+                $row['guardian_role'] = $guardian['guardian_type'] ?? null;
+                $row['guardian_occupation'] = $guardian['occupation'] ?? null;
+                $row['relationship'] = $guardian['relationship'] ?? null;
+                $row['guardian_contact'] = $guardian['contact_number'] ?? null;
+            }
+        }
+
         $assignments = [];
 
         if ($this->db->tableExists('assign_teachers_tbl')) {
@@ -183,27 +228,39 @@ class StudentManagementModel extends Model
             }
         }
 
-        $teacherNames = [];
         $subjects = [];
 
         foreach ($assignments as $assignment) {
-            $teacherName = trim((string) ($assignment['teacher_first_name'] ?? '') . ' ' . (string) ($assignment['teacher_last_name'] ?? ''));
             $subjectName = trim((string) ($assignment['subject_name'] ?? ''));
-
-            if ($teacherName !== '') {
-                $teacherNames[] = $teacherName;
-            }
 
             if ($subjectName !== '') {
                 $subjects[] = $subjectName;
             }
         }
 
-        $teacherNames = array_values(array_unique($teacherNames));
         $subjects = array_values(array_unique($subjects));
-
-        $row['assigned_teacher'] = $teacherNames ? implode(', ', $teacherNames) : 'Not assigned';
         $row['current_subjects'] = $subjects ? implode(', ', $subjects) : 'Not assigned';
+
+        $adviserName = '';
+
+        if ($this->db->tableExists('adviser_assignment_tbl')) {
+            try {
+                $adviserRow = $this->db->table('adviser_assignment_tbl aa')
+                    ->select('t.first_name, t.last_name')
+                    ->join('teachers_tbl t', 't.teacher_id = aa.teacher_id', 'left')
+                    ->where('aa.section_id', (int) ($row['section_id'] ?? 0))
+                    ->where('aa.status', 'Active')
+                    ->orderBy('aa.assigned_date', 'DESC')
+                    ->get()
+                    ->getRowArray();
+
+                $adviserName = trim((string) (($adviserRow['first_name'] ?? '') . ' ' . ($adviserRow['last_name'] ?? '')));
+            } catch (\Throwable $e) {
+                $adviserName = '';
+            }
+        }
+
+        $row['assigned_teacher'] = $adviserName !== '' ? $adviserName : 'Not assigned';
 
         $subjectGradeRows = [];
         $gradeRows = $this->db->table('students_grade_tbl g')
@@ -289,6 +346,32 @@ class StudentManagementModel extends Model
             'good_moral' => (int) ($credential['good_moral'] ?? 0) === 1,
             'id_picture' => trim((string) ($row['photo'] ?? '')) !== '',
         ];
+
+        $requirementUploads = [];
+        if ($this->db->tableExists('enrollment_requirement_uploads') && $this->db->tableExists('enrollment_tbl')) {
+            $latestEnrollment = $this->db->table('enrollment_tbl')
+                ->select('enrollment_id')
+                ->where('student_id', $studentId)
+                ->orderBy('enrollment_id', 'DESC')
+                ->limit(1)
+                ->get()
+                ->getRowArray();
+
+            if ($latestEnrollment) {
+                $uploadRows = $this->db->table('enrollment_requirement_uploads')
+                    ->where('enrollment_id', (int) $latestEnrollment['enrollment_id'])
+                    ->get()
+                    ->getResultArray();
+
+                foreach ($uploadRows as $uploadRow) {
+                    $code = (string) ($uploadRow['requirement_code'] ?? '');
+                    if ($code !== '') {
+                        $requirementUploads[$code] = $uploadRow;
+                    }
+                }
+            }
+        }
+        $row['requirement_uploads'] = $requirementUploads;
 
         $row['enrollment_form'] = [
             'student_type' => (string) ($row['student_type'] ?? 'N/A'),
@@ -390,7 +473,7 @@ class StudentManagementModel extends Model
         return $builder->countAllResults() > 0;
     }
 
-    public function createStudentRecord(array $studentData, array $profileData, string $email): bool
+    public function createStudentRecord(array $studentData, array $profileData, string $email, array $guardianData = []): bool
     {
         $this->db->transStart();
 
@@ -427,6 +510,12 @@ class StudentManagementModel extends Model
         $profileData['student_id'] = $studentId;
         $this->db->table('students_profile_tbl')->insert($profileData);
 
+        if (! $this->syncGuardianRecord($studentId, $guardianData)) {
+            $this->db->transRollback();
+
+            return false;
+        }
+
         if (! $this->syncGraduationRecord($studentId, (string) ($studentData['status'] ?? 'Active'))) {
             $this->db->transRollback();
 
@@ -438,7 +527,7 @@ class StudentManagementModel extends Model
         return $this->db->transStatus();
     }
 
-    public function updateStudentRecord(int $studentId, array $studentData, array $profileData, string $email, array $credentialData = []): bool
+    public function updateStudentRecord(int $studentId, array $studentData, array $profileData, string $email, array $credentialData = [], array $guardianData = []): bool
     {
         $this->db->transStart();
 
@@ -498,10 +587,140 @@ class StudentManagementModel extends Model
             }
         }
 
+        if (! $this->syncGuardianRecord($studentId, $guardianData)) {
+            $this->db->transRollback();
+
+            return false;
+        }
+
         if (! $this->syncGraduationRecord($studentId, (string) ($studentData['status'] ?? 'Active'))) {
             $this->db->transRollback();
 
             return false;
+        }
+
+        $this->db->transComplete();
+
+        return $this->db->transStatus();
+    }
+
+    private function syncGuardianRecord(int $studentId, array $guardianData): bool
+    {
+        if (! $this->db->tableExists('guardians_tbl')) {
+            return true;
+        }
+
+        $name = trim((string) ($guardianData['name'] ?? ''));
+        $occupation = trim((string) ($guardianData['occupation'] ?? ''));
+        $relationship = trim((string) ($guardianData['relationship'] ?? ''));
+        $contact = trim((string) ($guardianData['contact'] ?? ''));
+
+        if ($name === '' && $occupation === '' && $relationship === '' && $contact === '') {
+            return true;
+        }
+
+        $parts = $name !== '' ? preg_split('/\s+/', $name) : [];
+        $fname = $parts[0] ?? '';
+        $lname = count($parts) > 1 ? $parts[count($parts) - 1] : '';
+        $mname = count($parts) > 2 ? implode(' ', array_slice($parts, 1, -1)) : '';
+
+        $payload = [
+            'fname' => $fname,
+            'mname' => $mname,
+            'lname' => $lname,
+            'occupation' => $occupation !== '' ? $occupation : null,
+            'contact_number' => $contact !== '' ? $contact : null,
+            'relationship' => $relationship !== '' ? $relationship : null,
+        ];
+
+        $existing = $this->db->table('guardians_tbl')
+            ->select('guardian_id')
+            ->where('student_id', $studentId)
+            ->orderBy('guardian_id', 'DESC')
+            ->limit(1)
+            ->get()
+            ->getRowArray();
+
+        if ($existing) {
+            return (bool) $this->db->table('guardians_tbl')
+                ->where('guardian_id', (int) $existing['guardian_id'])
+                ->update($payload);
+        }
+
+        $payload['student_id'] = $studentId;
+        $payload['guardian_type'] = 'Guardian';
+
+        return (bool) $this->db->table('guardians_tbl')->insert($payload);
+    }
+
+    public function updateStudentPhoto(int $studentId, string $photoPath): bool
+    {
+        $profileExists = $this->db->table('students_profile_tbl')
+            ->where('student_id', $studentId)
+            ->countAllResults() > 0;
+
+        if (! $profileExists) {
+            return (bool) $this->db->table('students_profile_tbl')->insert([
+                'student_id' => $studentId,
+                'photo' => $photoPath,
+            ]);
+        }
+
+        return (bool) $this->db->table('students_profile_tbl')
+            ->where('student_id', $studentId)
+            ->update(['photo' => $photoPath]);
+    }
+
+    public function saveRequirementUpload(int $studentId, string $requirementCode, string $storedFileName, int $uploadedBy = 0): bool
+    {
+        if (! $this->db->tableExists('enrollment_requirement_uploads') || ! $this->db->tableExists('enrollment_tbl')) {
+            return false;
+        }
+
+        $enrollment = $this->db->table('enrollment_tbl')
+            ->select('enrollment_id')
+            ->where('student_id', $studentId)
+            ->orderBy('enrollment_id', 'DESC')
+            ->limit(1)
+            ->get()
+            ->getRowArray();
+
+        $enrollmentId = (int) ($enrollment['enrollment_id'] ?? 0);
+
+        if ($enrollmentId <= 0) {
+            return false;
+        }
+
+        $this->db->transStart();
+
+        $this->db->table('enrollment_requirement_uploads')
+            ->where('enrollment_id', $enrollmentId)
+            ->where('requirement_code', $requirementCode)
+            ->delete();
+
+        $this->db->table('enrollment_requirement_uploads')->insert([
+            'enrollment_id' => $enrollmentId,
+            'requirement_code' => $requirementCode,
+            'stored_file_name' => $storedFileName,
+            'file_path' => 'writable/uploads/enrollment_requirements/' . $storedFileName,
+            'uploaded_by' => $uploadedBy > 0 ? $uploadedBy : null,
+        ]);
+
+        if ($this->db->tableExists('student_credentials_tbl') && in_array($requirementCode, self::REQUIREMENT_CREDENTIAL_CODES, true)) {
+            $credentialExists = $this->db->table('student_credentials_tbl')
+                ->where('student_id', $studentId)
+                ->countAllResults() > 0;
+
+            if ($credentialExists) {
+                $this->db->table('student_credentials_tbl')
+                    ->where('student_id', $studentId)
+                    ->update([$requirementCode => 1]);
+            } else {
+                $this->db->table('student_credentials_tbl')->insert([
+                    'student_id' => $studentId,
+                    $requirementCode => 1,
+                ]);
+            }
         }
 
         $this->db->transComplete();

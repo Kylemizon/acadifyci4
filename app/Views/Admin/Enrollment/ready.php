@@ -1,5 +1,6 @@
 <?php
 $record = $record ?? [];
+$guardianAccounts = $guardianAccounts ?? [];
 
 $firstName = trim((string) ($record['first_name'] ?? ''));
 $middleName = trim((string) ($record['mid_name'] ?? ''));
@@ -874,7 +875,7 @@ $checkMark = static function (mixed $value): string {
 
       <div class="line-row">
         <div>
-          <div class="field no-line inline-label-result"><strong>Relationship:</strong><span class="result-underline guardian-relationship-underline"><?= esc((string) ($record['relationship'] ?? '')) ?></span></div>
+          <div class="field no-line inline-label-result"><strong>Relationship:</strong><span class="result-underline guardian-relationship-underline"><?= esc((string) ($record['guardian_role'] ?? '')) ?></span></div>
         </div>
         <div>
           <div class="field no-line inline-label-result"><strong>Contact No.:</strong><span class="result-underline guardian-contact-underline"><?= esc((string) ($record['guardian_contact'] ?? '')) ?></span></div>
@@ -913,7 +914,7 @@ $checkMark = static function (mixed $value): string {
       </div>
     </div>
 
-    <div class="account-title">Log In Credentials</div>
+    <div class="account-title">Log In Credentials — Student</div>
 
     <div class="account-preview">
       <div class="row g-3">
@@ -931,6 +932,32 @@ $checkMark = static function (mixed $value): string {
         </div>
       </div>
     </div>
+
+    <?php if (! empty($record['guardian_accounts'])): ?>
+      <div class="account-title mt-3">Log In Credentials — Guardian / Parent</div>
+      <?php foreach ($record['guardian_accounts'] as $ga): ?>
+        <div class="account-preview mb-2">
+          <div class="row g-3">
+            <div class="col-md-3">
+              <div class="account-label">Role</div>
+              <div class="account-value"><?= esc((string) ($ga['type'] ?? 'N/A')) ?></div>
+            </div>
+            <div class="col-md-3">
+              <div class="account-label">Name</div>
+              <div class="account-value"><?= esc((string) ($ga['name'] ?? 'N/A')) ?></div>
+            </div>
+            <div class="col-md-3">
+              <div class="account-label">Username</div>
+              <div class="account-value"><?= esc((string) ($ga['username'] ?? 'N/A')) ?></div>
+            </div>
+            <div class="col-md-3">
+              <div class="account-label">Password (Contact No.)</div>
+              <div class="account-value"><?= esc((string) ($ga['password'] ?? 'N/A')) ?></div>
+            </div>
+          </div>
+        </div>
+      <?php endforeach; ?>
+    <?php endif; ?>
   </div>
 </div>
 

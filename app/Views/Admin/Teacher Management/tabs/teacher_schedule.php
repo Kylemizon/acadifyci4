@@ -9,6 +9,7 @@
   <table class="table table-hover align-middle mb-0">
     <thead>
       <tr>
+        <th style="width:40px">#</th>
         <th>Teacher</th>
         <th>Subject</th>
         <th>Class</th>
@@ -19,7 +20,7 @@
       </tr>
     </thead>
     <tbody>
-      <?php foreach ($teacherSchedules as $schedule): ?>
+      <?php foreach ($teacherSchedules as $schIdx => $schedule): ?>
         <?php
           $teacherName = trim((string) (($schedule['first_name'] ?? '') . ' ' . ($schedule['last_name'] ?? '')));
           $timeLabel = date('g:i A', strtotime((string) ($schedule['start_time'] ?? '00:00:00'))) . ' - ' . date('g:i A', strtotime((string) ($schedule['end_time'] ?? '00:00:00')));
@@ -27,6 +28,7 @@
           $statusClass = strtolower($status) === 'active' ? 'bg-success' : 'bg-secondary';
         ?>
         <tr>
+          <td><?= $schIdx + 1 ?></td>
           <td><?= esc($teacherName !== '' ? $teacherName : 'N/A') ?></td>
           <td><?= esc((string) ($schedule['subject_name'] ?? 'N/A')) ?></td>
           <td><?= esc((string) ($schedule['grade_name'] ?? '')) ?> - <?= esc((string) ($schedule['section_name'] ?? 'N/A')) ?></td>
@@ -38,7 +40,7 @@
       <?php endforeach; ?>
       <?php if (empty($teacherSchedules)): ?>
         <tr>
-          <td colspan="7" class="text-center text-muted py-4">No teacher schedules available.</td>
+          <td colspan="8" class="text-center text-muted py-4">No teacher schedules available.</td>
         </tr>
       <?php endif; ?>
     </tbody>

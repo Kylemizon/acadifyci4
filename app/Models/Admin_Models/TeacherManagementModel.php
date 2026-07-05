@@ -32,7 +32,7 @@ class TeacherManagementModel extends Model
             ->join('schedule_tbl sch', 'sch.schedule_id = gs.schedule_id', 'left')
             ->join('subjects_tbl sub', 'sub.subject_id = sch.subject_id', 'left')
             ->join('section_tbl sec', 'sec.section_id = sch.section_id', 'left')
-            ->join('grade_level_tbl g', 'g.grade_level_id = sch.grade_level_id', 'left')
+            ->join('grade_level_tbl g', 'g.grade_level_id = sec.grade_level_id', 'left')
             ->orderBy('gs.updated_at', 'DESC')
             ->orderBy('gs.submission_id', 'DESC')
             ->get()
@@ -316,7 +316,7 @@ class TeacherManagementModel extends Model
             ->join('teachers_tbl t', 't.teacher_id = sch.teacher_id', 'left')
             ->join('subjects_tbl sub', 'sub.subject_id = sch.subject_id', 'left')
             ->join('section_tbl sec', 'sec.section_id = sch.section_id', 'left')
-            ->join('grade_level_tbl g', 'g.grade_level_id = sch.grade_level_id', 'left')
+            ->join('grade_level_tbl g', 'g.grade_level_id = sec.grade_level_id', 'left')
             ->orderBy('t.last_name', 'ASC')
             ->orderBy('t.first_name', 'ASC');
 
