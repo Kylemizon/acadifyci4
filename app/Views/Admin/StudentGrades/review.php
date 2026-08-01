@@ -6,15 +6,20 @@ $gradeLevelName = (string) ($gradeLevelName ?? '');
 $sectionName = (string) ($sectionName ?? '');
 $quarterLabel = (string) ($quarterLabel ?? '1');
 $statusLabel = (string) ($statusLabel ?? 'Draft');
-$statusBadge = (string) ($statusBadge ?? 'bg-warning text-dark');
 $updatedAt = (string) ($updatedAt ?? '');
 $rejectionReason = (string) ($rejectionReason ?? '');
 $studentRows = $studentRows ?? [];
 $summary = $summary ?? ['total_students' => 0, 'passed' => 0, 'failed' => 0, 'average' => 0, 'missing' => 0];
 $history = $history ?? [];
-$isSubmitted = $statusLabel === 'Submitted';
-$isApproved = $statusLabel === 'Approved';
 $isRejected = $statusLabel === 'Rejected';
+
+$statusChipMap = [
+    'Draft' => 'gr-chip-neutral',
+    'Submitted' => 'gr-chip-warn',
+    'Approved' => 'gr-chip-good',
+    'Rejected' => 'gr-chip-bad',
+];
+$statusChipClass = $statusChipMap[$statusLabel] ?? 'gr-chip-muted';
 ?>
 
 <div class="container">
@@ -98,13 +103,30 @@ $isRejected = $statusLabel === 'Rejected';
         padding-top: 1rem;
         padding-bottom: 1rem;
       }
+
+      .gr-chip {
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        padding: 0.35rem 0.8rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        white-space: nowrap;
+      }
+
+      .gr-chip-neutral { background: #fef3c7; color: #92400e; }
+      .gr-chip-warn { background: #dbeafe; color: #1d4ed8; }
+      .gr-chip-good { background: #dcfce7; color: #15803d; }
+      .gr-chip-bad { background: #fee2e2; color: #b91c1c; }
+      .gr-chip-muted { background: #f5f5f4; color: #57534e; }
     </style>
 
     <div class="card review-shell">
       <div class="review-header">
         <div class="d-flex align-items-start justify-content-between flex-wrap gap-3">
           <div>
-            <div class="mb-2"><span class="badge <?= esc($statusBadge) ?> text-uppercase">Status: <?= esc($statusLabel) ?></span></div>
+            <div class="mb-2"><span class="gr-chip <?= esc($statusChipClass) ?> text-uppercase">Status: <?= esc($statusLabel) ?></span></div>
             <h4 class="fw-bold mb-3">Quarter <?= esc($quarterLabel) ?></h4>
             <div class="d-flex flex-wrap">
               <span class="review-chip"><i class="fas fa-user-tie"></i> Teacher: <?= esc($teacherName !== '' ? $teacherName : 'N/A') ?></span>
@@ -191,7 +213,7 @@ $isRejected = $statusLabel === 'Rejected';
                       <td class="fw-semibold <?= $finalGrade === '' || $finalGrade === '—' ? 'text-muted' : '' ?>"><?= esc($finalGrade !== '' ? $finalGrade : 'No Record') ?></td>
                       <td>
                         <?php $remark = (string) ($row['remarks'] ?? 'Missing'); ?>
-                        <span class="badge <?= $remark === 'Passed' ? 'bg-success' : ($remark === 'Failed' ? 'bg-danger' : 'bg-secondary') ?>"><?= esc($remark !== '' ? $remark : 'No Record') ?></span>
+                        <span class="gr-chip <?= $remark === 'Passed' ? 'gr-chip-good' : ($remark === 'Failed' ? 'gr-chip-bad' : 'gr-chip-muted') ?>"><?= esc($remark !== '' ? $remark : 'No Record') ?></span>
                       </td>
                     </tr>
                   <?php endforeach; ?>
@@ -206,57 +228,7 @@ $isRejected = $statusLabel === 'Rejected';
           </div>
         </div>
 
-        <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
-          <div>
-            <?php if ($isApproved): ?>
-              <span class="badge bg-success px-3 py-2">Grades Approved and Locked</span>
-            <?php elseif ($isRejected): ?>
-              <span class="badge bg-danger px-3 py-2">Returned to Teacher for Revision</span>
-            <?php else: ?>
-              <span class="badge bg-info px-3 py-2">Ready for Admin Review</span>
-            <?php endif; ?>
-          </div>
-
-          <div class="d-flex flex-wrap gap-2">
-            <?php if ($isSubmitted): ?>
-              <form method="post" action="<?= base_url('admin/view-student-grades/approve/' . $submissionId) ?>">
-                <?= csrf_field() ?>
-                <button type="submit" class="btn btn-success" onclick="return confirm('Approve these grades and lock the record?');">Approve Grades</button>
-              </form>
-              <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#rejectModal">Reject Grades</button>
-            <?php elseif ($isRejected): ?>
-              <form method="post" action="<?= base_url('admin/view-student-grades/return/' . $submissionId) ?>">
-                <?= csrf_field() ?>
-                <button type="submit" class="btn btn-warning" onclick="return confirm('Return this submission to the teacher for revision?');">Send Back to Teacher</button>
-              </form>
-            <?php elseif ($isApproved): ?>
-              <button type="button" class="btn btn-secondary" disabled>Grades Approved and Locked</button>
-            <?php endif; ?>
-          </div>
-        </div>
       </div>
-    </div>
-  </div>
-</div>
-
-<div class="modal fade" id="rejectModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered modal-lg">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title">Reject Grades</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <form method="post" action="<?= base_url('admin/view-student-grades/reject/' . $submissionId) ?>">
-        <?= csrf_field() ?>
-        <div class="modal-body">
-          <label class="form-label fw-semibold">Reason</label>
-          <textarea name="reason" rows="4" class="form-control" placeholder="Incorrect grading, missing entries, or other revision notes" required></textarea>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
-          <button type="submit" class="btn btn-danger">Submit Rejection</button>
-        </div>
-      </form>
     </div>
   </div>
 </div>

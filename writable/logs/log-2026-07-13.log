@@ -1,0 +1,740 @@
+CRITICAL - 2026-07-13 03:42:40 --> CodeIgniter\Exceptions\BadMethodCallException: Call to undefined method App\Models\Admin_Models\BookReservationModel::latestGuardianSubquery
+[Method: GET, Route: admin/book-reservation]
+in SYSTEMPATH\Model.php on line 758.
+ 1 APPPATH\Models\Admin_Models\BookReservationModel.php(57): CodeIgniter\Model->__call('latestGuardianSubquery', [])
+ 2 APPPATH\Controllers\Admin_Controller\BookReservation.php(23): App\Models\Admin_Models\BookReservationModel->getReservationsByStatus('Pending')
+ 3 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\BookReservation->index()
+ 4 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\BookReservation))
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 8 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-13 03:42:41 --> CodeIgniter\Exceptions\BadMethodCallException: Call to undefined method App\Models\Admin_Models\BookReservationModel::latestGuardianSubquery
+[Method: GET, Route: admin/book-reservation]
+in SYSTEMPATH\Model.php on line 758.
+ 1 APPPATH\Models\Admin_Models\BookReservationModel.php(57): CodeIgniter\Model->__call('latestGuardianSubquery', [])
+ 2 APPPATH\Controllers\Admin_Controller\BookReservation.php(23): App\Models\Admin_Models\BookReservationModel->getReservationsByStatus('Pending')
+ 3 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\BookReservation->index()
+ 4 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\BookReservation))
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 8 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-13 03:42:42 --> CodeIgniter\Exceptions\BadMethodCallException: Call to undefined method App\Models\Admin_Models\BookReservationModel::latestGuardianSubquery
+[Method: GET, Route: admin/book-reservation]
+in SYSTEMPATH\Model.php on line 758.
+ 1 APPPATH\Models\Admin_Models\BookReservationModel.php(57): CodeIgniter\Model->__call('latestGuardianSubquery', [])
+ 2 APPPATH\Controllers\Admin_Controller\BookReservation.php(23): App\Models\Admin_Models\BookReservationModel->getReservationsByStatus('Pending')
+ 3 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\BookReservation->index()
+ 4 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\BookReservation))
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 8 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-13 03:42:42 --> CodeIgniter\Exceptions\BadMethodCallException: Call to undefined method App\Models\Admin_Models\BookReservationModel::latestGuardianSubquery
+[Method: GET, Route: admin/book-reservation]
+in SYSTEMPATH\Model.php on line 758.
+ 1 APPPATH\Models\Admin_Models\BookReservationModel.php(57): CodeIgniter\Model->__call('latestGuardianSubquery', [])
+ 2 APPPATH\Controllers\Admin_Controller\BookReservation.php(23): App\Models\Admin_Models\BookReservationModel->getReservationsByStatus('Pending')
+ 3 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\BookReservation->index()
+ 4 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\BookReservation))
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 8 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-13 03:42:42 --> CodeIgniter\Exceptions\BadMethodCallException: Call to undefined method App\Models\Admin_Models\BookReservationModel::latestGuardianSubquery
+[Method: GET, Route: admin/book-reservation]
+in SYSTEMPATH\Model.php on line 758.
+ 1 APPPATH\Models\Admin_Models\BookReservationModel.php(57): CodeIgniter\Model->__call('latestGuardianSubquery', [])
+ 2 APPPATH\Controllers\Admin_Controller\BookReservation.php(23): App\Models\Admin_Models\BookReservationModel->getReservationsByStatus('Pending')
+ 3 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\BookReservation->index()
+ 4 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\BookReservation))
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 8 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-13 09:40:06 --> Duplicate column name 'billing_id'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = \'Overdue\'
+GROUP BY `b`.`billing_id`
+) CI_count_all_results', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = \'Overdue\'
+GROUP BY `b`.`billing_id`
+) CI_count_all_results')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = \'Overdue\'
+GROUP BY `b`.`billing_id`
+) CI_count_all_results')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1733): CodeIgniter\Database\BaseConnection->query('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = :i.status:
+GROUP BY `b`.`billing_id`
+) CI_count_all_results', [...], false)
+ 5 APPPATH\Models\Admin_Models\PaymentsBillingModel.php(53): CodeIgniter\Database\BaseBuilder->countAllResults()
+ 6 APPPATH\Controllers\Admin_Controller\PaymentsBilling.php(44): App\Models\Admin_Models\PaymentsBillingModel->getBillingSummaryCounts()
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\PaymentsBilling->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\PaymentsBilling))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-13 09:40:06 --> CodeIgniter\Database\Exceptions\DatabaseException: Duplicate column name 'billing_id'
+[Method: GET, Route: admin/payments-billing]
+in SYSTEMPATH\Database\BaseConnection.php on line 724.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1733): CodeIgniter\Database\BaseConnection->query('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = :i.status:
+GROUP BY `b`.`billing_id`
+) CI_count_all_results', [...], false)
+ 2 APPPATH\Models\Admin_Models\PaymentsBillingModel.php(53): CodeIgniter\Database\BaseBuilder->countAllResults()
+ 3 APPPATH\Controllers\Admin_Controller\PaymentsBilling.php(44): App\Models\Admin_Models\PaymentsBillingModel->getBillingSummaryCounts()
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\PaymentsBilling->index()
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\PaymentsBilling))
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-13 09:40:06 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Duplicate column name 'billing_id'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 310.
+ 1 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = \'Overdue\'
+GROUP BY `b`.`billing_id`
+) CI_count_all_results')
+ 2 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = \'Overdue\'
+GROUP BY `b`.`billing_id`
+) CI_count_all_results')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1733): CodeIgniter\Database\BaseConnection->query('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = :i.status:
+GROUP BY `b`.`billing_id`
+) CI_count_all_results', [...], false)
+ 4 APPPATH\Models\Admin_Models\PaymentsBillingModel.php(53): CodeIgniter\Database\BaseBuilder->countAllResults()
+ 5 APPPATH\Controllers\Admin_Controller\PaymentsBilling.php(44): App\Models\Admin_Models\PaymentsBillingModel->getBillingSummaryCounts()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\PaymentsBilling->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\PaymentsBilling))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-13 09:40:06 --> [Caused by] mysqli_sql_exception: Duplicate column name 'billing_id'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = \'Overdue\'
+GROUP BY `b`.`billing_id`
+) CI_count_all_results', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = \'Overdue\'
+GROUP BY `b`.`billing_id`
+) CI_count_all_results')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = \'Overdue\'
+GROUP BY `b`.`billing_id`
+) CI_count_all_results')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1733): CodeIgniter\Database\BaseConnection->query('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = :i.status:
+GROUP BY `b`.`billing_id`
+) CI_count_all_results', [...], false)
+ 5 APPPATH\Models\Admin_Models\PaymentsBillingModel.php(53): CodeIgniter\Database\BaseBuilder->countAllResults()
+ 6 APPPATH\Controllers\Admin_Controller\PaymentsBilling.php(44): App\Models\Admin_Models\PaymentsBillingModel->getBillingSummaryCounts()
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\PaymentsBilling->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\PaymentsBilling))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-13 09:40:07 --> Duplicate column name 'billing_id'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = \'Overdue\'
+GROUP BY `b`.`billing_id`
+) CI_count_all_results', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = \'Overdue\'
+GROUP BY `b`.`billing_id`
+) CI_count_all_results')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = \'Overdue\'
+GROUP BY `b`.`billing_id`
+) CI_count_all_results')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1733): CodeIgniter\Database\BaseConnection->query('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = :i.status:
+GROUP BY `b`.`billing_id`
+) CI_count_all_results', [...], false)
+ 5 APPPATH\Models\Admin_Models\PaymentsBillingModel.php(53): CodeIgniter\Database\BaseBuilder->countAllResults()
+ 6 APPPATH\Controllers\Admin_Controller\PaymentsBilling.php(44): App\Models\Admin_Models\PaymentsBillingModel->getBillingSummaryCounts()
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\PaymentsBilling->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\PaymentsBilling))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-13 09:40:07 --> CodeIgniter\Database\Exceptions\DatabaseException: Duplicate column name 'billing_id'
+[Method: GET, Route: admin/payments-billing]
+in SYSTEMPATH\Database\BaseConnection.php on line 724.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1733): CodeIgniter\Database\BaseConnection->query('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = :i.status:
+GROUP BY `b`.`billing_id`
+) CI_count_all_results', [...], false)
+ 2 APPPATH\Models\Admin_Models\PaymentsBillingModel.php(53): CodeIgniter\Database\BaseBuilder->countAllResults()
+ 3 APPPATH\Controllers\Admin_Controller\PaymentsBilling.php(44): App\Models\Admin_Models\PaymentsBillingModel->getBillingSummaryCounts()
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\PaymentsBilling->index()
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\PaymentsBilling))
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-13 09:40:07 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Duplicate column name 'billing_id'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 310.
+ 1 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = \'Overdue\'
+GROUP BY `b`.`billing_id`
+) CI_count_all_results')
+ 2 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = \'Overdue\'
+GROUP BY `b`.`billing_id`
+) CI_count_all_results')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1733): CodeIgniter\Database\BaseConnection->query('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = :i.status:
+GROUP BY `b`.`billing_id`
+) CI_count_all_results', [...], false)
+ 4 APPPATH\Models\Admin_Models\PaymentsBillingModel.php(53): CodeIgniter\Database\BaseBuilder->countAllResults()
+ 5 APPPATH\Controllers\Admin_Controller\PaymentsBilling.php(44): App\Models\Admin_Models\PaymentsBillingModel->getBillingSummaryCounts()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\PaymentsBilling->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\PaymentsBilling))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-13 09:40:07 --> [Caused by] mysqli_sql_exception: Duplicate column name 'billing_id'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = \'Overdue\'
+GROUP BY `b`.`billing_id`
+) CI_count_all_results', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = \'Overdue\'
+GROUP BY `b`.`billing_id`
+) CI_count_all_results')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = \'Overdue\'
+GROUP BY `b`.`billing_id`
+) CI_count_all_results')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1733): CodeIgniter\Database\BaseConnection->query('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = :i.status:
+GROUP BY `b`.`billing_id`
+) CI_count_all_results', [...], false)
+ 5 APPPATH\Models\Admin_Models\PaymentsBillingModel.php(53): CodeIgniter\Database\BaseBuilder->countAllResults()
+ 6 APPPATH\Controllers\Admin_Controller\PaymentsBilling.php(44): App\Models\Admin_Models\PaymentsBillingModel->getBillingSummaryCounts()
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\PaymentsBilling->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\PaymentsBilling))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-13 09:40:07 --> Duplicate column name 'billing_id'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = \'Overdue\'
+GROUP BY `b`.`billing_id`
+) CI_count_all_results', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = \'Overdue\'
+GROUP BY `b`.`billing_id`
+) CI_count_all_results')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = \'Overdue\'
+GROUP BY `b`.`billing_id`
+) CI_count_all_results')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1733): CodeIgniter\Database\BaseConnection->query('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = :i.status:
+GROUP BY `b`.`billing_id`
+) CI_count_all_results', [...], false)
+ 5 APPPATH\Models\Admin_Models\PaymentsBillingModel.php(53): CodeIgniter\Database\BaseBuilder->countAllResults()
+ 6 APPPATH\Controllers\Admin_Controller\PaymentsBilling.php(44): App\Models\Admin_Models\PaymentsBillingModel->getBillingSummaryCounts()
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\PaymentsBilling->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\PaymentsBilling))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-13 09:40:07 --> CodeIgniter\Database\Exceptions\DatabaseException: Duplicate column name 'billing_id'
+[Method: GET, Route: admin/payments-billing]
+in SYSTEMPATH\Database\BaseConnection.php on line 724.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1733): CodeIgniter\Database\BaseConnection->query('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = :i.status:
+GROUP BY `b`.`billing_id`
+) CI_count_all_results', [...], false)
+ 2 APPPATH\Models\Admin_Models\PaymentsBillingModel.php(53): CodeIgniter\Database\BaseBuilder->countAllResults()
+ 3 APPPATH\Controllers\Admin_Controller\PaymentsBilling.php(44): App\Models\Admin_Models\PaymentsBillingModel->getBillingSummaryCounts()
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\PaymentsBilling->index()
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\PaymentsBilling))
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-13 09:40:07 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Duplicate column name 'billing_id'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 310.
+ 1 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = \'Overdue\'
+GROUP BY `b`.`billing_id`
+) CI_count_all_results')
+ 2 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = \'Overdue\'
+GROUP BY `b`.`billing_id`
+) CI_count_all_results')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1733): CodeIgniter\Database\BaseConnection->query('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = :i.status:
+GROUP BY `b`.`billing_id`
+) CI_count_all_results', [...], false)
+ 4 APPPATH\Models\Admin_Models\PaymentsBillingModel.php(53): CodeIgniter\Database\BaseBuilder->countAllResults()
+ 5 APPPATH\Controllers\Admin_Controller\PaymentsBilling.php(44): App\Models\Admin_Models\PaymentsBillingModel->getBillingSummaryCounts()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\PaymentsBilling->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\PaymentsBilling))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-13 09:40:07 --> [Caused by] mysqli_sql_exception: Duplicate column name 'billing_id'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = \'Overdue\'
+GROUP BY `b`.`billing_id`
+) CI_count_all_results', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = \'Overdue\'
+GROUP BY `b`.`billing_id`
+) CI_count_all_results')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = \'Overdue\'
+GROUP BY `b`.`billing_id`
+) CI_count_all_results')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1733): CodeIgniter\Database\BaseConnection->query('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = :i.status:
+GROUP BY `b`.`billing_id`
+) CI_count_all_results', [...], false)
+ 5 APPPATH\Models\Admin_Models\PaymentsBillingModel.php(53): CodeIgniter\Database\BaseBuilder->countAllResults()
+ 6 APPPATH\Controllers\Admin_Controller\PaymentsBilling.php(44): App\Models\Admin_Models\PaymentsBillingModel->getBillingSummaryCounts()
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\PaymentsBilling->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\PaymentsBilling))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-13 09:40:08 --> Duplicate column name 'billing_id'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = \'Overdue\'
+GROUP BY `b`.`billing_id`
+) CI_count_all_results', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = \'Overdue\'
+GROUP BY `b`.`billing_id`
+) CI_count_all_results')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = \'Overdue\'
+GROUP BY `b`.`billing_id`
+) CI_count_all_results')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1733): CodeIgniter\Database\BaseConnection->query('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = :i.status:
+GROUP BY `b`.`billing_id`
+) CI_count_all_results', [...], false)
+ 5 APPPATH\Models\Admin_Models\PaymentsBillingModel.php(53): CodeIgniter\Database\BaseBuilder->countAllResults()
+ 6 APPPATH\Controllers\Admin_Controller\PaymentsBilling.php(44): App\Models\Admin_Models\PaymentsBillingModel->getBillingSummaryCounts()
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\PaymentsBilling->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\PaymentsBilling))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-13 09:40:08 --> CodeIgniter\Database\Exceptions\DatabaseException: Duplicate column name 'billing_id'
+[Method: GET, Route: admin/payments-billing]
+in SYSTEMPATH\Database\BaseConnection.php on line 724.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1733): CodeIgniter\Database\BaseConnection->query('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = :i.status:
+GROUP BY `b`.`billing_id`
+) CI_count_all_results', [...], false)
+ 2 APPPATH\Models\Admin_Models\PaymentsBillingModel.php(53): CodeIgniter\Database\BaseBuilder->countAllResults()
+ 3 APPPATH\Controllers\Admin_Controller\PaymentsBilling.php(44): App\Models\Admin_Models\PaymentsBillingModel->getBillingSummaryCounts()
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\PaymentsBilling->index()
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\PaymentsBilling))
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-13 09:40:08 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Duplicate column name 'billing_id'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 310.
+ 1 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = \'Overdue\'
+GROUP BY `b`.`billing_id`
+) CI_count_all_results')
+ 2 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = \'Overdue\'
+GROUP BY `b`.`billing_id`
+) CI_count_all_results')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1733): CodeIgniter\Database\BaseConnection->query('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = :i.status:
+GROUP BY `b`.`billing_id`
+) CI_count_all_results', [...], false)
+ 4 APPPATH\Models\Admin_Models\PaymentsBillingModel.php(53): CodeIgniter\Database\BaseBuilder->countAllResults()
+ 5 APPPATH\Controllers\Admin_Controller\PaymentsBilling.php(44): App\Models\Admin_Models\PaymentsBillingModel->getBillingSummaryCounts()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\PaymentsBilling->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\PaymentsBilling))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-13 09:40:08 --> [Caused by] mysqli_sql_exception: Duplicate column name 'billing_id'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = \'Overdue\'
+GROUP BY `b`.`billing_id`
+) CI_count_all_results', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = \'Overdue\'
+GROUP BY `b`.`billing_id`
+) CI_count_all_results')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = \'Overdue\'
+GROUP BY `b`.`billing_id`
+) CI_count_all_results')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1733): CodeIgniter\Database\BaseConnection->query('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = :i.status:
+GROUP BY `b`.`billing_id`
+) CI_count_all_results', [...], false)
+ 5 APPPATH\Models\Admin_Models\PaymentsBillingModel.php(53): CodeIgniter\Database\BaseBuilder->countAllResults()
+ 6 APPPATH\Controllers\Admin_Controller\PaymentsBilling.php(44): App\Models\Admin_Models\PaymentsBillingModel->getBillingSummaryCounts()
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\PaymentsBilling->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\PaymentsBilling))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-13 09:40:08 --> Duplicate column name 'billing_id'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = \'Overdue\'
+GROUP BY `b`.`billing_id`
+) CI_count_all_results', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = \'Overdue\'
+GROUP BY `b`.`billing_id`
+) CI_count_all_results')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = \'Overdue\'
+GROUP BY `b`.`billing_id`
+) CI_count_all_results')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1733): CodeIgniter\Database\BaseConnection->query('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = :i.status:
+GROUP BY `b`.`billing_id`
+) CI_count_all_results', [...], false)
+ 5 APPPATH\Models\Admin_Models\PaymentsBillingModel.php(53): CodeIgniter\Database\BaseBuilder->countAllResults()
+ 6 APPPATH\Controllers\Admin_Controller\PaymentsBilling.php(44): App\Models\Admin_Models\PaymentsBillingModel->getBillingSummaryCounts()
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\PaymentsBilling->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\PaymentsBilling))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-13 09:40:08 --> CodeIgniter\Database\Exceptions\DatabaseException: Duplicate column name 'billing_id'
+[Method: GET, Route: admin/payments-billing]
+in SYSTEMPATH\Database\BaseConnection.php on line 724.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1733): CodeIgniter\Database\BaseConnection->query('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = :i.status:
+GROUP BY `b`.`billing_id`
+) CI_count_all_results', [...], false)
+ 2 APPPATH\Models\Admin_Models\PaymentsBillingModel.php(53): CodeIgniter\Database\BaseBuilder->countAllResults()
+ 3 APPPATH\Controllers\Admin_Controller\PaymentsBilling.php(44): App\Models\Admin_Models\PaymentsBillingModel->getBillingSummaryCounts()
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\PaymentsBilling->index()
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\PaymentsBilling))
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-13 09:40:08 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Duplicate column name 'billing_id'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 310.
+ 1 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = \'Overdue\'
+GROUP BY `b`.`billing_id`
+) CI_count_all_results')
+ 2 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = \'Overdue\'
+GROUP BY `b`.`billing_id`
+) CI_count_all_results')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1733): CodeIgniter\Database\BaseConnection->query('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = :i.status:
+GROUP BY `b`.`billing_id`
+) CI_count_all_results', [...], false)
+ 4 APPPATH\Models\Admin_Models\PaymentsBillingModel.php(53): CodeIgniter\Database\BaseBuilder->countAllResults()
+ 5 APPPATH\Controllers\Admin_Controller\PaymentsBilling.php(44): App\Models\Admin_Models\PaymentsBillingModel->getBillingSummaryCounts()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\PaymentsBilling->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\PaymentsBilling))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-13 09:40:08 --> [Caused by] mysqli_sql_exception: Duplicate column name 'billing_id'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = \'Overdue\'
+GROUP BY `b`.`billing_id`
+) CI_count_all_results', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = \'Overdue\'
+GROUP BY `b`.`billing_id`
+) CI_count_all_results')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = \'Overdue\'
+GROUP BY `b`.`billing_id`
+) CI_count_all_results')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1733): CodeIgniter\Database\BaseConnection->query('SELECT COUNT(*) AS `numrows`
+FROM (
+SELECT *
+FROM `student_billing_tbl` `b`
+INNER JOIN `billing_installments_tbl` `i` ON `i`.`billing_id` = `b`.`billing_id`
+WHERE `i`.`status` = :i.status:
+GROUP BY `b`.`billing_id`
+) CI_count_all_results', [...], false)
+ 5 APPPATH\Models\Admin_Models\PaymentsBillingModel.php(53): CodeIgniter\Database\BaseBuilder->countAllResults()
+ 6 APPPATH\Controllers\Admin_Controller\PaymentsBilling.php(44): App\Models\Admin_Models\PaymentsBillingModel->getBillingSummaryCounts()
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\PaymentsBilling->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\PaymentsBilling))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))

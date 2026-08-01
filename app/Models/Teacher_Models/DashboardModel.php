@@ -735,6 +735,7 @@ class DashboardModel extends Model
         foreach ($classes as $class) {
             $sectionId = (int) ($class['section_id'] ?? 0);
             $subjectId = (int) ($class['subject_id'] ?? 0);
+            $scheduleId = (int) ($class['schedule_id'] ?? 0);
             if ($sectionId <= 0 || $subjectId <= 0) {
                 continue;
             }
@@ -745,13 +746,20 @@ class DashboardModel extends Model
                 'students' => count($students),
             ];
 
+            // attendance_tbl has no section_id column -- attendance is keyed
+            // by schedule_id (see getAttendanceByDateAndSchedule() above),
+            // same as everywhere else in this file.
             $presentCount = 0;
-            if ($this->db->tableExists('attendance_tbl')) {
-                $presentCount = (int) $this->db->table('attendance_tbl')
-                    ->where('section_id', $sectionId)
-                    ->where('attendance_date', date('Y-m-d'))
-                    ->where('status', 'Present')
-                    ->countAllResults();
+            if ($scheduleId > 0 && $this->db->tableExists('attendance_tbl')) {
+                try {
+                    $presentCount = (int) $this->db->table('attendance_tbl')
+                        ->where('schedule_id', $scheduleId)
+                        ->where('attendance_date', date('Y-m-d'))
+                        ->where('status', 'Present')
+                        ->countAllResults();
+                } catch (\Throwable $e) {
+                    $presentCount = 0;
+                }
             }
 
             $dailyAttendance[] = [
@@ -798,17 +806,18 @@ class DashboardModel extends Model
 
         foreach ($classes as $class) {
             $scheduleId = (int) ($class['schedule_id'] ?? 0);
-            $sectionId = (int) ($class['section_id'] ?? 0);
             $label = trim((string) (($class['grade_name'] ?? '') . '-' . ($class['section_name'] ?? '') . ' ' . ($class['subject_name'] ?? '')));
 
             if ($scheduleId > 0 && $this->getGradeSubmissionStatus($teacherId, $scheduleId, 'Q1') !== 'Submitted') {
                 $notifications[] = 'Missing grade submission (Q1): ' . $label;
             }
 
-            if ($sectionId > 0 && $this->db->tableExists('attendance_tbl')) {
-                if ($this->hasColumn('attendance_tbl', 'section_id') && $this->hasColumn('attendance_tbl', 'attendance_date')) {
+            // attendance_tbl has no section_id column -- keyed by schedule_id,
+            // same as everywhere else in this file (see getReportsData()).
+            if ($scheduleId > 0 && $this->db->tableExists('attendance_tbl')) {
+                if ($this->hasColumn('attendance_tbl', 'schedule_id') && $this->hasColumn('attendance_tbl', 'attendance_date')) {
                     $attendanceCount = (int) $this->db->table('attendance_tbl')
-                        ->where('section_id', $sectionId)
+                        ->where('schedule_id', $scheduleId)
                         ->where('attendance_date', date('Y-m-d'))
                         ->countAllResults();
 
@@ -1164,19 +1173,32 @@ class DashboardModel extends Model
         return $cards;
     }
 
-    private function hasColumn(string $table, string $column): bool
+    /**
+     * Shared "does this table have this column" check used by every
+     * Teacher_Models subclass (GradesModel, AttendanceModel, ClassListModel)
+     * -- keeps schema-guarding consistent instead of each model reimplementing
+     * its own version.
+     */
+    protected function hasColumn(string $table, string $column): bool
     {
         if (! isset($this->tableColumnsCache[$table])) {
             $this->tableColumnsCache[$table] = [];
-            $rows = $this->db->query('SHOW COLUMNS FROM `' . $table . '`')->getResultArray();
-            foreach ($rows as $row) {
-                if (isset($row['Field'])) {
-                    $this->tableColumnsCache[$table][] = (string) $row['Field'];
+
+            if ($this->db->tableExists($table)) {
+                try {
+                    foreach ($this->db->getFieldData($table) as $field) {
+                        $name = strtolower((string) ($field->name ?? ''));
+                        if ($name !== '') {
+                            $this->tableColumnsCache[$table][$name] = true;
+                        }
+                    }
+                } catch (\Throwable $e) {
+                    $this->tableColumnsCache[$table] = [];
                 }
             }
         }
 
-        return in_array($column, $this->tableColumnsCache[$table], true);
+        return isset($this->tableColumnsCache[$table][strtolower($column)]);
     }
 
     private function normalizeQuarterForGradesTable(string $quarter): string
@@ -1191,8 +1213,20 @@ class DashboardModel extends Model
         return $map[strtoupper(trim($quarter))] ?? $quarter;
     }
 
+    /**
+     * Prefers the Academic Calendar's Active school year (the real source
+     * of truth); falls back to the latest enrollment record's school_year,
+     * then to a date-based guess, for schools that haven't configured the
+     * calendar yet.
+     */
     protected function resolveCurrentSchoolYear(): string
     {
+        $active = (new \App\Models\AcademicCalendarModel())->getActiveSchoolYear();
+        $activeSchoolYear = trim((string) ($active['school_year'] ?? ''));
+        if ($activeSchoolYear !== '') {
+            return $activeSchoolYear;
+        }
+
         $row = $this->db->table('enrollment_tbl')
             ->select('school_year')
             ->orderBy('enrollment_date', 'DESC')

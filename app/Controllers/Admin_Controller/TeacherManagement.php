@@ -16,16 +16,38 @@ class TeacherManagement extends BaseController
 
     public function index()
     {
-        $allowedTabs = ['add', 'list', 'schedule', 'submissions'];
+        $allowedTabs = ['add', 'list', 'submissions'];
         $requestedTab = (string) ($this->request->getGet('tab') ?? 'list');
         $activeTab = in_array($requestedTab, $allowedTabs, true) ? $requestedTab : 'list';
 
+        $teachers = $this->model->getTeachers();
+        $gradeSubmissions = $this->model->getGradeSubmissions();
+
+        $activeCount = 0;
+        foreach ($teachers as $teacher) {
+            if (strtolower((string) ($teacher['status'] ?? '')) === 'active') {
+                $activeCount++;
+            }
+        }
+
+        $pendingSubmissions = 0;
+        foreach ($gradeSubmissions as $submission) {
+            if (($submission['status'] ?? '') !== 'Locked') {
+                $pendingSubmissions++;
+            }
+        }
+
         $data = [
             'activeTab' => $activeTab,
-            'teachers' => $this->model->getTeachers(),
-            'teacherSchedules' => $this->model->getTeacherSchedules(),
+            'teachers' => $teachers,
             'teacherDependencyCounts' => $this->model->getTeacherDependencyCountsMap(),
-            'gradeSubmissions' => $this->model->getGradeSubmissions(),
+            'gradeSubmissions' => $gradeSubmissions,
+            'summary' => [
+                'total' => count($teachers),
+                'active' => $activeCount,
+                'inactive' => count($teachers) - $activeCount,
+                'pendingSubmissions' => $pendingSubmissions,
+            ],
         ];
 
         return view('Admin/Templates/header')
@@ -49,7 +71,12 @@ class TeacherManagement extends BaseController
             return $this->redirectWithError('add', 'Unable to create teacher account.');
         }
 
-        return $this->redirectWithSuccess('list', 'Teacher created successfully.');
+        $message = 'Teacher created successfully.';
+        if ($payload['password_was_generated'] ?? false) {
+            $message .= ' Temporary password: ' . $payload['password'] . ' (share this with the teacher -- it will not be shown again).';
+        }
+
+        return $this->redirectWithSuccess('list', $message);
     }
 
     public function update(int $teacherId)
@@ -137,12 +164,18 @@ class TeacherManagement extends BaseController
             $username = $email;
         }
 
+        if ($status === '') {
+            $status = 'Active';
+        }
+
         if ($firstName === '' || $lastName === '' || $email === '' || $username === '' || ! in_array($status, ['Active', 'Inactive'], true)) {
             return null;
         }
 
+        $passwordWasGenerated = false;
         if ($requirePassword && trim($password) === '') {
-            $password = 'Teacher@123';
+            $password = $this->generateRandomPassword();
+            $passwordWasGenerated = true;
         }
 
         return [
@@ -153,7 +186,21 @@ class TeacherManagement extends BaseController
             'username' => $username,
             'status' => $status,
             'password' => trim($password),
+            'password_was_generated' => $passwordWasGenerated,
         ];
+    }
+
+    private function generateRandomPassword(): string
+    {
+        // Excludes visually ambiguous characters (0/O, 1/l/I) since this
+        // gets manually relayed to the teacher to log in with.
+        $charset = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';
+        $password = '';
+        for ($i = 0; $i < 10; $i++) {
+            $password .= $charset[random_int(0, strlen($charset) - 1)];
+        }
+
+        return $password;
     }
 
     private function redirectWithSuccess(string $tab, string $message)

@@ -38,9 +38,10 @@ class DashboardModel extends Model
             $hasSectionCol = in_array('section_id',     $this->db->getFieldNames('students_tbl'), true);
 
             if ($hasGradeCol && $hasSectionCol) {
-                $builder->select('gl.grade_name, sec.section_name')
+                $builder->select('gl.grade_name, gl.grade_level_id, sec.section_name, r.room_name')
                     ->join('grade_level_tbl gl',  'gl.grade_level_id = s.grade_level_id', 'left')
-                    ->join('section_tbl sec',      'sec.section_id = s.section_id',        'left');
+                    ->join('section_tbl sec',      'sec.section_id = s.section_id',        'left')
+                    ->join('rooms_tbl r',          'r.room_id = sec.room_id',              'left');
             } else {
                 $sub = '(SELECT e1.student_id, e1.grade_level_id, e1.section_id
                     FROM enrollment_tbl e1
@@ -49,10 +50,11 @@ class DashboardModel extends Model
                         FROM enrollment_tbl GROUP BY student_id
                     ) le ON le.latest_id = e1.enrollment_id
                 ) le';
-                $builder->select('gl.grade_name, sec.section_name')
+                $builder->select('gl.grade_name, gl.grade_level_id, sec.section_name, r.room_name')
                     ->join($sub,                   'le.student_id = s.student_id',         'left', false)
                     ->join('grade_level_tbl gl',   'gl.grade_level_id = le.grade_level_id','left')
-                    ->join('section_tbl sec',      'sec.section_id = le.section_id',       'left');
+                    ->join('section_tbl sec',      'sec.section_id = le.section_id',       'left')
+                    ->join('rooms_tbl r',          'r.room_id = sec.room_id',              'left');
             }
 
             return $builder->get()->getRowArray();
@@ -151,6 +153,21 @@ class DashboardModel extends Model
         }
     }
 
+    public function getSubjectCountForGrade(int $gradeLevelId): int
+    {
+        if ($gradeLevelId <= 0) {
+            return 0;
+        }
+
+        try {
+            return $this->db->table('subjects_tbl')
+                ->where('grade_level_id', $gradeLevelId)
+                ->countAllResults();
+        } catch (\Throwable $e) {
+            return 0;
+        }
+    }
+
     public function updateStudentPhoto(int $studentId, string $photoPath): bool
     {
         try {
@@ -245,12 +262,12 @@ class DashboardModel extends Model
 
             if ($this->db->fieldExists('audience', 'announcement_tbl')) {
                 $builder->select('audience');
-                $builder->whereIn('audience', ['All', 'Students']);
+                $builder->where("(audience = 'All' OR FIND_IN_SET('Students', audience) > 0)", null, false);
             }
 
             if ($this->db->fieldExists('status', 'announcement_tbl')) {
-                $builder->select('status');
-                $builder->where('status', 'Published');
+                $builder->select('announcement_tbl.status');
+                $builder->where('announcement_tbl.status', 'Published');
             }
 
             if ($this->db->fieldExists('posted_by', 'announcement_tbl') && $this->db->tableExists('users_tbl')) {

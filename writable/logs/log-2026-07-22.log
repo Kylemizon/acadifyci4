@@ -1,0 +1,14 @@
+CRITICAL - 2026-07-22 13:23:28 --> ErrorException: Array to string conversion
+[Method: GET, Route: teacher/attendance/sheet]
+in APPPATH\Views\Teacher\Attendance\AttendanceSheet\index.php on line 234.
+ 1 APPPATH\Views\Teacher\Attendance\AttendanceSheet\index.php(234): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Array to string conversion', 'C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Teacher\\Attendance\\AttendanceSheet\\index.php', 234)
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Teacher\\Attendance\\AttendanceSheet\\index.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Teacher/Attendance/AttendanceSheet/index', [], true)
+ 5 APPPATH\Controllers\Teacher_Controller\Attendance.php(49): view('Teacher/Attendance/AttendanceSheet/index', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Teacher_Controller\Attendance->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Teacher_Controller\Attendance))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))

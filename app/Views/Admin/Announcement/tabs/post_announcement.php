@@ -12,19 +12,36 @@
           <div class="row g-3 mb-3">
             <div class="col-md-6">
               <label class="form-label">Audience</label>
-              <select name="audience" class="form-select">
-                <option value="All">All</option>
-                <option value="Administrators">Administrators</option>
-                <option value="Teachers">Teachers</option>
-                <option value="Parents">Parents</option>
-                <option value="Students">Students</option>
-              </select>
+              <div class="js-audience-group">
+                <?php foreach (['All', 'Administrators', 'Teachers', 'Parents', 'Students'] as $audienceOption): ?>
+                  <div class="form-check">
+                    <input
+                      class="form-check-input js-audience-checkbox"
+                      type="checkbox"
+                      name="audience[]"
+                      value="<?= esc($audienceOption, 'attr') ?>"
+                      id="postAudience<?= esc($audienceOption, 'attr') ?>"
+                      <?= $audienceOption === 'All' ? 'checked' : '' ?>
+                    >
+                    <label class="form-check-label" for="postAudience<?= esc($audienceOption, 'attr') ?>"><?= esc($audienceOption) ?></label>
+                  </div>
+                <?php endforeach; ?>
+              </div>
             </div>
             <div class="col-md-6">
               <label class="form-label">Status</label>
               <select name="status" class="form-select">
                 <option value="Published">Published</option>
                 <option value="Draft">Draft</option>
+              </select>
+              <label class="form-label mt-3">Category</label>
+              <select name="category" class="form-select">
+                <option value="General">General</option>
+                <option value="Important">Important</option>
+                <option value="Academic">Academic</option>
+                <option value="Event">Event</option>
+                <option value="Holiday">Holiday</option>
+                <option value="Emergency">Emergency</option>
               </select>
             </div>
           </div>
@@ -59,3 +76,32 @@
     </div>
   </div>
 </div>
+
+<script>
+  (function () {
+    document.querySelectorAll('.js-audience-group').forEach((group) => {
+      const checkboxes = group.querySelectorAll('.js-audience-checkbox');
+      const allCheckbox = group.querySelector('.js-audience-checkbox[value="All"]');
+
+      if (!allCheckbox) {
+        return;
+      }
+
+      checkboxes.forEach((checkbox) => {
+        checkbox.addEventListener('change', function () {
+          if (this === allCheckbox) {
+            if (this.checked) {
+              checkboxes.forEach((other) => {
+                if (other !== allCheckbox) {
+                  other.checked = false;
+                }
+              });
+            }
+          } else if (this.checked) {
+            allCheckbox.checked = false;
+          }
+        });
+      });
+    });
+  })();
+</script>

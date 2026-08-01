@@ -3,6 +3,7 @@
 namespace App\Controllers\Teacher_Controller;
 
 use App\Controllers\BaseController;
+use App\Models\AcademicCalendarModel;
 use App\Models\Teacher_Models\GradesModel;
 
 class Grades extends BaseController
@@ -14,6 +15,10 @@ class Grades extends BaseController
 
         if (! $teacher) {
             return redirect()->to(site_url('auth/logout'))->with('error', 'Teacher account not found.');
+        }
+
+        if ($lock = $this->lockIfNoActiveSchoolYear($teacher)) {
+            return $lock;
         }
 
         $path = trim((string) parse_url(current_url(), PHP_URL_PATH), '/');
@@ -76,6 +81,10 @@ class Grades extends BaseController
             return redirect()->to(site_url('auth/logout'))->with('error', 'Teacher account not found.');
         }
 
+        if ($lock = $this->lockIfNoActiveSchoolYear($teacher)) {
+            return $lock;
+        }
+
         $context = $this->resolveGradesContextFromRequest();
         $data = $model->getPageData((int) $teacher['teacher_id'], [
             'schedule_id' => $context['schedule_id'],
@@ -103,6 +112,10 @@ class Grades extends BaseController
 
         if (! $teacher) {
             return redirect()->to(site_url('auth/logout'))->with('error', 'Teacher account not found.');
+        }
+
+        if ($lock = $this->lockIfNoActiveSchoolYear($teacher)) {
+            return $lock;
         }
 
         $context = $this->resolveGradesContextFromRequest();
@@ -138,6 +151,10 @@ class Grades extends BaseController
 
         if (! $teacher) {
             return redirect()->to(site_url('auth/logout'))->with('error', 'Teacher account not found.');
+        }
+
+        if ($lock = $this->lockIfNoActiveSchoolYear($teacher)) {
+            return $lock;
         }
 
         $context = $this->resolveGradesContextFromRequest();
@@ -192,6 +209,11 @@ class Grades extends BaseController
             return redirect()->to(site_url('teacher/grades'))->with('error', 'Invalid grade request.');
         }
 
+        $gate = (new AcademicCalendarModel())->isGradingAllowedToday();
+        if (! $gate['allowed']) {
+            return redirect()->to(site_url('teacher/grades'))->with('error', $gate['reason']);
+        }
+
         if (! in_array($redirectTab, ['encode', 'gradebook', 'summary', 'submission', 'cards'], true)) {
             $redirectTab = 'encode';
         }
@@ -241,6 +263,11 @@ class Grades extends BaseController
             return redirect()->to(site_url('teacher/grades'))->with('error', 'Invalid grade request.');
         }
 
+        $gate = (new AcademicCalendarModel())->isGradingAllowedToday();
+        if (! $gate['allowed']) {
+            return redirect()->to(site_url('teacher/grades'))->with('error', $gate['reason']);
+        }
+
         $data = $model->getPageData((int) $teacher['teacher_id'], [
             'schedule_id' => $scheduleId,
             'assign_id' => $assignId,
@@ -274,6 +301,11 @@ class Grades extends BaseController
 
         if (! $teacher || ($scheduleId <= 0 && $assignId <= 0)) {
             return redirect()->to(site_url('teacher/grades/submission'))->with('error', 'Invalid draft request.');
+        }
+
+        $gate = (new AcademicCalendarModel())->isGradingAllowedToday();
+        if (! $gate['allowed']) {
+            return redirect()->to(site_url('teacher/grades/submission'))->with('error', $gate['reason']);
         }
 
         $contextId = $scheduleId > 0 ? $scheduleId : $assignId;
@@ -350,6 +382,22 @@ class Grades extends BaseController
         return view('Teacher/Templates/header', ['activeMenu' => 'grades', 'teacher' => $teacher])
             . view('Teacher/Templates/sidebar', ['activeMenu' => 'grades', 'teacher' => $teacher])
             . view($view, $data)
+            . view('Teacher/Templates/footer');
+    }
+
+    /**
+     * Returns the rendered lock screen if there's no active school year,
+     * or null if grading should proceed normally.
+     */
+    private function lockIfNoActiveSchoolYear(array $teacher): ?string
+    {
+        if ((new AcademicCalendarModel())->hasActiveSchoolYear()) {
+            return null;
+        }
+
+        return view('Teacher/Templates/header', ['activeMenu' => 'grades', 'teacher' => $teacher])
+            . view('Teacher/Templates/sidebar', ['activeMenu' => 'grades', 'teacher' => $teacher])
+            . view('Shared/NoActiveSchoolYear', ['moduleLabel' => 'Grades', 'isAdmin' => false])
             . view('Teacher/Templates/footer');
     }
 

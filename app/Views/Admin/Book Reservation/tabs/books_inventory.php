@@ -19,7 +19,7 @@ foreach ($booksInventory as $book) {
 <?php if (empty($gradeLevels)): ?>
   <div class="text-center text-muted py-4">No grade levels configured.</div>
 <?php else: ?>
-  <ul class="nav nav-pills grade-book-tabs flex-nowrap gap-2 mb-3" id="bookGradeTabs" role="tablist">
+  <ul class="nav nav-pills grade-book-tabs mb-3" id="bookGradeTabs" role="tablist">
     <?php foreach ($gradeLevels as $index => $grade): ?>
       <?php $gradeId = (int) ($grade['grade_level_id'] ?? 0); ?>
       <li class="nav-item" role="presentation">
@@ -51,7 +51,7 @@ foreach ($booksInventory as $book) {
           <h6 class="fw-bold mb-0"><?= esc($gradeName) ?> Books</h6>
           <button
             type="button"
-            class="btn btn-primary btn-sm js-add-book-btn"
+            class="btn book-btn-primary btn-sm js-add-book-btn"
             data-bs-toggle="modal"
             data-bs-target="#addBookModal"
             data-grade-level-id="<?= $gradeId ?>"
@@ -80,16 +80,18 @@ foreach ($booksInventory as $book) {
                   $bookId = (int) ($book['book_id'] ?? 0);
                   $bookStatus = (string) ($book['status'] ?? 'Active');
                   $isArchived = $bookStatus === 'Archived';
-                  $itemsBadgeClass = $isArchived ? 'bg-danger' : 'bg-success';
+                  $stock = (int) ($book['stock'] ?? 0);
+                  $stockChipClass = $stock <= 0 ? 'book-chip-stock-out' : ($stock <= 5 ? 'book-chip-stock-low' : 'book-chip-stock-ok');
+                  $stockIcon = $stock <= 0 ? 'fa-times-circle' : ($stock <= 5 ? 'fa-exclamation-triangle' : 'fa-check');
                 ?>
                 <tr>
                   <td><?= $bookIdx + 1 ?></td>
-                  <td><?= esc((string) ($book['book_title'] ?? 'N/A')) ?></td>
-                  <td><span class="badge <?= ((string) ($book['category'] ?? '') === 'Major') ? 'bg-primary' : 'bg-secondary' ?>"><?= esc((string) ($book['category'] ?? 'N/A')) ?></span></td>
+                  <td class="fw-semibold"><?= esc((string) ($book['book_title'] ?? 'N/A')) ?></td>
+                  <td><span class="book-chip <?= ((string) ($book['category'] ?? '') === 'Major') ? 'book-chip-major' : 'book-chip-minor' ?>"><?= esc((string) ($book['category'] ?? 'N/A')) ?></span></td>
                   <td><?= esc(number_format((float) ($book['price'] ?? 0), 2)) ?></td>
-                  <td><?= esc((string) ($book['stock'] ?? 0)) ?></td>
-                  <td><span class="badge <?= $itemsBadgeClass ?>"><?= esc($bookStatus) ?></span></td>
-                  <td class="text-end">
+                  <td><span class="book-chip <?= $stockChipClass ?>"><i class="fas <?= $stockIcon ?>"></i> <?= esc((string) $stock) ?></span></td>
+                  <td><span class="book-chip <?= $isArchived ? 'book-chip-archived' : 'book-chip-active' ?>"><?= esc($bookStatus) ?></span></td>
+                  <td class="text-end book-row-actions">
                     <div class="d-inline-flex gap-1">
                       <button
                         type="button"
@@ -100,13 +102,14 @@ foreach ($booksInventory as $book) {
                         data-book-grade-level-id="<?= esc((string) ($book['grade_level_id'] ?? ''), 'attr') ?>"
                         data-book-price="<?= esc((string) ($book['price'] ?? 0), 'attr') ?>"
                         data-book-stock="<?= esc((string) ($book['stock'] ?? 0), 'attr') ?>"
+                        title="Edit book"
                         <?= $isArchived ? 'disabled' : '' ?>
                       >
-                        Edit
+                        <i class="fas fa-pen"></i>
                       </button>
                       <form method="post" action="<?= base_url('admin/book-reservation/books/archive/' . $bookId) ?>" class="d-inline" onsubmit="return confirm('Archive this book from active inventory?');">
                         <?= csrf_field() ?>
-                        <button type="submit" class="btn btn-sm btn-outline-danger" <?= (! $supportsBookArchive || $isArchived) ? 'disabled' : '' ?>>Archive</button>
+                        <button type="submit" class="btn btn-sm btn-outline-danger" title="Archive book" <?= (! $supportsBookArchive || $isArchived) ? 'disabled' : '' ?>><i class="fas fa-archive"></i></button>
                       </form>
                     </div>
                   </td>
@@ -126,7 +129,7 @@ foreach ($booksInventory as $book) {
 <div class="modal fade" id="editBookModal" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-lg modal-dialog-centered">
     <div class="modal-content">
-      <div class="modal-header">
+      <div class="modal-header book-modal-header">
         <h5 class="modal-title">Edit Book</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
@@ -165,7 +168,7 @@ foreach ($booksInventory as $book) {
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
-          <button type="submit" class="btn btn-primary">Update Book</button>
+          <button type="submit" class="btn book-btn-primary">Update Book</button>
         </div>
       </form>
     </div>
@@ -173,16 +176,48 @@ foreach ($booksInventory as $book) {
 </div>
 
 <style>
-  .grade-book-tabs {
-    overflow-x: auto;
-    flex-wrap: nowrap;
-    white-space: nowrap;
-    padding-bottom: 0.25rem;
+  #bookGradeTabs.nav.nav-pills {
+    flex-wrap: nowrap !important;
+    gap: 0 !important;
   }
 
-  .grade-book-tabs .nav-link {
-    border-radius: 8px;
+  #bookGradeTabs.nav.nav-pills > .nav-item {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  #bookGradeTabs.nav.nav-pills > .nav-item > .nav-link {
+    border-radius: 0 !important;
+    margin: 0 0 0 -1px !important;
+    position: relative;
     font-weight: 600;
+    font-size: 0.8rem;
+    padding: 0.4rem 0.5rem;
     white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: center;
+    color: #57534e;
+  }
+
+  #bookGradeTabs.nav.nav-pills > .nav-item > .nav-link:hover,
+  #bookGradeTabs.nav.nav-pills > .nav-item > .nav-link.active {
+    z-index: 1;
+  }
+
+  #bookGradeTabs.nav.nav-pills > .nav-item:first-child > .nav-link {
+    margin-left: 0 !important;
+    border-radius: 8px 0 0 8px !important;
+  }
+
+  #bookGradeTabs.nav.nav-pills > .nav-item:last-child > .nav-link {
+    border-radius: 0 8px 8px 0 !important;
+  }
+
+  #bookGradeTabs.nav.nav-pills > .nav-item > .nav-link.active {
+    background: #92400e !important;
+    color: #fff !important;
   }
 </style>

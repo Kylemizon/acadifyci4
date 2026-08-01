@@ -18,7 +18,6 @@ class TeacherManagementModel extends Model
         'status',
     ];
     protected $DBGroup = 'default';
-    private array $tableColumnCache = [];
 
     public function getGradeSubmissions(): array
     {
@@ -277,70 +276,5 @@ class TeacherManagementModel extends Model
         $this->db->transComplete();
 
         return $this->db->transStatus();
-    }
-
-    public function getTeacherSchedules(): array
-    {
-        if (! $this->db->tableExists('schedule_tbl')) {
-            return [];
-        }
-
-        $selectParts = [
-            'sch.schedule_id',
-            'sch.teacher_id',
-            't.first_name',
-            't.last_name',
-            'sub.subject_name',
-            'sec.section_name',
-            'g.grade_name',
-        ];
-
-        $optionalScheduleColumns = [
-            'day_pattern' => "'' AS day_pattern",
-            'start_time' => "NULL AS start_time",
-            'end_time' => "NULL AS end_time",
-            'room' => "'' AS room",
-            'status' => "'Active' AS status",
-        ];
-
-        foreach ($optionalScheduleColumns as $column => $fallback) {
-            if ($this->hasColumn('schedule_tbl', $column)) {
-                $selectParts[] = 'sch.' . $column;
-            } else {
-                $selectParts[] = $fallback;
-            }
-        }
-
-        $builder = $this->db->table('schedule_tbl sch')
-            ->select(implode(', ', $selectParts), false)
-            ->join('teachers_tbl t', 't.teacher_id = sch.teacher_id', 'left')
-            ->join('subjects_tbl sub', 'sub.subject_id = sch.subject_id', 'left')
-            ->join('section_tbl sec', 'sec.section_id = sch.section_id', 'left')
-            ->join('grade_level_tbl g', 'g.grade_level_id = sec.grade_level_id', 'left')
-            ->orderBy('t.last_name', 'ASC')
-            ->orderBy('t.first_name', 'ASC');
-
-        if ($this->hasColumn('schedule_tbl', 'day_pattern')) {
-            $builder->orderBy('sch.day_pattern', 'ASC');
-        }
-
-        if ($this->hasColumn('schedule_tbl', 'start_time')) {
-            $builder->orderBy('sch.start_time', 'ASC');
-        }
-
-        return $builder->get()->getResultArray();
-    }
-
-    private function hasColumn(string $table, string $column): bool
-    {
-        if (! isset($this->tableColumnCache[$table])) {
-            try {
-                $this->tableColumnCache[$table] = $this->db->getFieldNames($table);
-            } catch (\Throwable $e) {
-                $this->tableColumnCache[$table] = [];
-            }
-        }
-
-        return in_array($column, $this->tableColumnCache[$table], true);
     }
 }

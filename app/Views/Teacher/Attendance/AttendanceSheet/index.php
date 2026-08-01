@@ -1,451 +1,487 @@
 <?php
 $classList = $classList ?? [];
-$selectedClass = is_array($selectedClass ?? null) ? $selectedClass : [];
 $selectedScheduleId = (int) ($selectedScheduleId ?? 0);
-$selectedDate = (string) ($selectedDate ?? date('Y-m-d'));
-$attendanceRows = $attendanceRows ?? [];
-$attendanceSummary = is_array($attendanceSummary ?? null) ? $attendanceSummary : [
-    'total' => 0,
-    'present' => 0,
-    'absent' => 0,
-    'late' => 0,
-    'excused' => 0,
-    'unmarked' => 0,
-];
-$submissionStatus = is_array($submissionStatus ?? null) ? $submissionStatus : [
-    'key' => 'draft',
-    'label' => 'Draft',
-    'badge' => 'bg-warning text-dark',
-    'can_edit' => true,
-];
+$selectedMonth = (string) ($selectedMonth ?? date('Y-m'));
+$today = (string) ($today ?? date('Y-m-d'));
+$schoolYear = (string) ($schoolYear ?? '');
+$selectedClass = is_array($selectedClass ?? null) ? $selectedClass : [];
+$availableMonths = $availableMonths ?? [date('Y-m')];
+$sheet = is_array($sheet ?? null) ? $sheet : ['dates' => [], 'students' => [], 'matrix' => [], 'stats' => [], 'locked' => []];
 
-$statusKey = (string) ($submissionStatus['key'] ?? 'draft');
-$statusLabel = (string) ($submissionStatus['label'] ?? 'Draft');
-$statusBadge = (string) ($submissionStatus['badge'] ?? 'bg-warning text-dark');
-$canEdit = (bool) ($submissionStatus['can_edit'] ?? true);
-$unmarkedCount = (int) ($attendanceSummary['unmarked'] ?? 0);
-$canSubmit = $selectedScheduleId > 0 && $canEdit && $unmarkedCount === 0;
+$dates = $sheet['dates'] ?? [];
+$students = $sheet['students'] ?? [];
+$matrix = $sheet['matrix'] ?? [];
+$stats = $sheet['stats'] ?? [];
+$locked = $sheet['locked'] ?? [];
 
-$selectedClassLabel = trim((string) (($selectedClass['grade_name'] ?? '') . ' - ' . ($selectedClass['section_name'] ?? '')));
-$selectedSubjectLabel = trim((string) ($selectedClass['subject_name'] ?? ''));
-$dateLabel = $selectedDate !== '' ? date('F d, Y', strtotime($selectedDate)) : date('F d, Y');
+$gradeName = (string) ($selectedClass['grade_name'] ?? '');
+$sectionName = (string) ($selectedClass['section_name'] ?? '');
+$subjectName = (string) ($selectedClass['subject_name'] ?? '');
+
+$grades = [];
+foreach ($classList as $class) {
+    $g = (string) ($class['grade_name'] ?? '');
+    if ($g !== '' && ! in_array($g, $grades, true)) {
+        $grades[] = $g;
+    }
+}
 ?>
-
 <style>
-  .attendance-shell {
-    display: grid;
-    gap: 1rem;
+  .attn-page { padding-bottom: 2rem; }
+
+  .attn-shell {
+    position: relative;
+    overflow: hidden;
+    border-radius: 28px;
+    padding: 1.5rem;
+    color: #f8fafc;
+    background: linear-gradient(135deg, #0f172a 0%, #12385a 46%, #0f766e 100%);
+    box-shadow: 0 28px 60px rgba(15, 23, 42, 0.26);
+    margin-bottom: 1.5rem;
   }
 
-  .attendance-row {
-    display: grid;
-    gap: 1rem;
-  }
-
-  @media (min-width: 992px) {
-    .attendance-row {
-      grid-template-columns: 280px 220px minmax(0, 1fr);
-      align-items: start;
-    }
-  }
-
-  @media (min-width: 1200px) {
-    .attendance-row {
-      grid-template-columns: 300px 240px minmax(0, 1fr);
-    }
-  }
-
-  .sheet-hero,
-  .sheet-card {
-    border: 0;
-    border-radius: 20px;
-    box-shadow: 0 14px 34px rgba(15, 23, 42, 0.08);
-    background: #fff;
-  }
-
-  .sheet-hero {
-    background: linear-gradient(130deg, #0b132b 0%, #1d4ed8 45%, #0f766e 100%);
-    color: #fff;
-  }
-
-  .sheet-status {
+  .attn-shell::before,
+  .attn-shell::after {
+    content: '';
+    position: absolute;
     border-radius: 999px;
-    padding: 0.35rem 0.75rem;
-    font-weight: 700;
+    pointer-events: none;
+    filter: blur(12px);
+    opacity: 0.18;
   }
 
-  .sheet-summary-grid {
-    display: grid;
-    gap: 0.75rem;
-    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  .attn-shell::before { width: 220px; height: 220px; right: -40px; top: -50px; background: #fbbf24; }
+  .attn-shell::after { width: 160px; height: 160px; left: -20px; bottom: -50px; background: #34d399; }
+
+  .attn-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.8rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    position: relative;
   }
 
-  .sheet-summary-item {
-    border: 1px solid #e5e7eb;
-    border-radius: 14px;
-    padding: 0.7rem;
-    background: linear-gradient(180deg, #fff, #f8fafc);
+  .attn-shell h3, .attn-shell .text-white-50 { position: relative; }
+
+  .attn-card {
+    border: 0;
+    border-radius: 22px;
+    box-shadow: 0 18px 34px rgba(15, 23, 42, 0.08);
   }
 
-  .sheet-summary-item .label {
-    font-size: 0.75rem;
-    color: #64748b;
+  .attn-controls label {
+    font-size: 0.72rem;
     text-transform: uppercase;
     letter-spacing: 0.05em;
+    color: #64748b;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    display: block;
   }
 
-  .sheet-summary-item .value {
-    font-size: 1.25rem;
-    font-weight: 800;
+  .attn-controls .form-select, .attn-controls .form-control {
+    min-width: 150px;
   }
 
-  .sheet-table thead th {
+  .attn-grid-wrap {
+    overflow-x: auto;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+  }
+
+  table.attn-grid {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+    font-size: 0.86rem;
+  }
+
+  table.attn-grid th, table.attn-grid td {
+    padding: 0.55rem 0.6rem;
+    text-align: center;
+    white-space: nowrap;
+    border-bottom: 1px solid #edf2f7;
+  }
+
+  table.attn-grid thead th {
     background: #0f172a;
-    color: #fff;
+    color: #f8fafc;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
     border-bottom: 0;
   }
 
-  .row-present {
-    background: rgba(34, 197, 94, 0.1);
-  }
-
-  .row-absent {
-    background: rgba(239, 68, 68, 0.1);
-  }
-
-  .row-late {
-    background: rgba(245, 158, 11, 0.12);
-  }
-
-  .row-excused {
-    background: rgba(59, 130, 246, 0.12);
-  }
-
-  .sheet-sticky-actions {
+  .attn-col-name {
     position: sticky;
-    bottom: 12px;
-    z-index: 20;
-    background: #fff;
-    border: 1px solid #e2e8f0;
-    border-radius: 16px;
-    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.12);
-    padding: 12px;
+    left: 0;
+    z-index: 3;
+    text-align: left !important;
+    min-width: 190px;
+    background: #ffffff;
+  }
+
+  thead .attn-col-name { background: #0f172a; z-index: 4; }
+
+  .attn-col-stat {
+    position: sticky;
+    right: 0;
+    z-index: 2;
+    background: #f8fafc;
+  }
+
+  thead .attn-col-stat { background: #12385a; z-index: 4; }
+
+  .attn-col-stat.rate { right: 0; }
+
+  tbody tr:nth-child(even) .attn-col-name { background: #fafbfc; }
+  tbody tr.attn-row-hidden { display: none; }
+
+  .attn-cell-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 24px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .attn-cell-present { background: rgba(34, 197, 94, 0.15); color: #15803d; }
+  .attn-cell-absent { background: rgba(239, 68, 68, 0.15); color: #b91c1c; }
+  .attn-cell-late { background: rgba(245, 158, 11, 0.18); color: #b45309; }
+  .attn-cell-excused { background: rgba(59, 130, 246, 0.15); color: #1d4ed8; }
+  .attn-cell-empty { background: #f1f5f9; color: #94a3b8; border: 1px dashed #cbd5e1; }
+
+  .attn-cell-badge.is-locked { cursor: not-allowed; opacity: 0.6; }
+  .attn-cell-badge.is-dirty { outline: 2px solid #0f766e; outline-offset: 1px; }
+
+  .attn-rate-good { color: #15803d; font-weight: 700; }
+  .attn-rate-warn { color: #b45309; font-weight: 700; }
+  .attn-rate-bad { color: #b91c1c; font-weight: 700; }
+
+  .attn-save-flag {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #64748b;
+  }
+
+  .attn-save-flag.ok { color: #15803d; }
+  .attn-save-flag.err { color: #b91c1c; }
+
+  .attn-legend { display: flex; flex-wrap: wrap; gap: 1rem; font-size: 0.82rem; color: #475569; }
+  .attn-legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 0.35rem; vertical-align: middle; }
+
+  @media print {
+    .attn-shell, .attn-controls, .attn-actions, .attn-save-flag, .btn { display: none !important; }
+    .attn-col-name, .attn-col-stat { position: static !important; }
+    .attn-grid-wrap { border: 0; overflow: visible; }
   }
 </style>
 
-<div class="container">
-  <div class="page-inner attendance-shell">
-    <div class="card sheet-hero">
-      <div class="card-body p-4 p-lg-5 d-flex justify-content-between flex-wrap gap-3">
-        <div>
-          <div class="text-uppercase small fw-semibold text-white-50 mb-2">Attendance Sheet</div>
-          <h3 class="fw-bold mb-1 text-white">Teacher Attendance Encoding</h3>
-          <div class="text-white-50">Fast table-based attendance with bulk actions and validation.</div>
-        </div>
-        <div class="text-end">
-          <div class="small text-white-50 mb-1">Status</div>
-          <span class="badge <?= esc($statusBadge) ?> sheet-status"><?= esc($statusLabel) ?></span>
-        </div>
+<div class="container attn-page">
+  <div class="page-inner">
+    <div class="attn-shell">
+      <div class="attn-eyebrow"><i class="fas fa-table"></i> Attendance Sheet</div>
+      <h3 class="fw-bold mt-2 mb-1 text-white">
+        <?= $selectedScheduleId > 0 ? esc(trim($gradeName . ' - ' . $sectionName, ' -') ?: 'Attendance Sheet') : 'Attendance Sheet' ?>
+      </h3>
+      <div class="text-white-50">
+        <?= $selectedScheduleId > 0 ? esc($subjectName) : 'View and edit the full monthly attendance record for your assigned classes.' ?>
       </div>
     </div>
 
-    <?php if (session()->getFlashdata('success')): ?>
-      <div class="alert alert-success mb-0"><?= esc((string) session()->getFlashdata('success')) ?></div>
-    <?php endif; ?>
-    <?php if (session()->getFlashdata('error')): ?>
-      <div class="alert alert-danger mb-0"><?= esc((string) session()->getFlashdata('error')) ?></div>
-    <?php endif; ?>
+    <?php if (empty($classList)): ?>
+      <div class="card attn-card">
+        <div class="card-body text-center text-muted py-5">
+          <i class="fas fa-chalkboard fa-2x mb-3 d-block"></i>
+          No assigned classes found.
+        </div>
+      </div>
+    <?php else: ?>
 
-    <div class="attendance-row">
-      <div class="card sheet-card">
+      <div class="card attn-card mb-3">
         <div class="card-body">
-          <form method="get" action="<?= base_url('teacher/attendance/sheet') ?>" class="row g-3 align-items-end">
+          <form method="get" action="<?= base_url('teacher/attendance/sheet') ?>" class="row g-3 align-items-end attn-controls" id="attnSheetFilters">
             <input type="hidden" name="attendance_tab" value="sheet">
-            <div class="col-12">
-              <label class="form-label fw-semibold">Class</label>
-              <select class="form-select form-select-lg" name="schedule_id" id="sheetSchedule">
-                <option value="0">Select Class</option>
-                <?php foreach ($classList as $class): ?>
-                  <?php
-                    $sid = (int) ($class['schedule_id'] ?? 0);
-                    if ($sid <= 0) {
-                        continue;
-                    }
-                    $label = trim((string) (($class['grade_name'] ?? '') . ' - ' . ($class['section_name'] ?? '') . ' | ' . ($class['subject_name'] ?? '')));
-                  ?>
-                  <option value="<?= $sid ?>"<?= $sid === $selectedScheduleId ? ' selected' : '' ?>><?= esc($label) ?></option>
+            <div class="col-6 col-md-2">
+              <label>School Year</label>
+              <input type="text" class="form-control" value="<?= esc($schoolYear) ?>" readonly>
+            </div>
+            <div class="col-6 col-md-2">
+              <label>Grade</label>
+              <select class="form-select" id="attnGradeSelect">
+                <?php foreach ($grades as $g): ?>
+                  <option value="<?= esc($g, 'attr') ?>" <?= $g === $gradeName ? 'selected' : '' ?>><?= esc($g) ?></option>
                 <?php endforeach; ?>
               </select>
             </div>
-            <div class="col-12">
-              <label class="form-label fw-semibold">Subject</label>
-              <input type="text" class="form-control form-control-lg" value="<?= esc($selectedSubjectLabel !== '' ? $selectedSubjectLabel : 'Select class first') ?>" readonly>
+            <div class="col-6 col-md-3">
+              <label>Section</label>
+              <select class="form-select" name="schedule_id" id="attnSectionSelect">
+                <?php foreach ($classList as $class): ?>
+                  <?php
+                    $optScheduleId = (int) ($class['schedule_id'] ?? 0);
+                    $optGrade = (string) ($class['grade_name'] ?? '');
+                    $optSection = (string) ($class['section_name'] ?? '');
+                    $optSubject = (string) ($class['subject_name'] ?? '');
+                    $optLabel = $optSection . ($optSubject !== '' ? ' — ' . $optSubject : '');
+                  ?>
+                  <option value="<?= $optScheduleId ?>" data-grade="<?= esc($optGrade, 'attr') ?>" <?= $optScheduleId === $selectedScheduleId ? 'selected' : '' ?>>
+                    <?= esc($optLabel) ?>
+                  </option>
+                <?php endforeach; ?>
+              </select>
             </div>
-            <div class="col-12">
-              <label class="form-label fw-semibold">Date</label>
-              <input type="date" class="form-control form-control-lg" name="date" value="<?= esc($selectedDate) ?>">
+            <div class="col-6 col-md-2">
+              <label>Month</label>
+              <select class="form-select" name="month" id="attnMonthSelect">
+                <?php foreach ($availableMonths as $ym): ?>
+                  <option value="<?= esc($ym, 'attr') ?>" <?= $ym === $selectedMonth ? 'selected' : '' ?>><?= esc(date('F Y', strtotime($ym . '-01'))) ?></option>
+                <?php endforeach; ?>
+              </select>
             </div>
-            <div class="col-12 d-grid">
-              <button type="submit" class="btn btn-primary btn-lg">Load Class</button>
+            <div class="col-12 col-md-3">
+              <label>Search Student</label>
+              <input type="text" class="form-control" id="attnSearchInput" placeholder="Type a name...">
             </div>
           </form>
         </div>
       </div>
 
-      <div class="card sheet-card">
+      <div class="card attn-card mb-3">
         <div class="card-body">
-          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-            <div>
-              <h5 class="mb-1">Summary</h5>
-              <div class="text-muted small">Current attendance totals for the selected class.</div>
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3 attn-actions">
+            <span class="attn-save-flag" id="attnSaveFlag"></span>
+            <div class="d-flex gap-2">
+              <button type="button" class="btn btn-success btn-sm" id="attnSaveBtn" disabled><i class="fas fa-save me-1"></i>Save Changes</button>
+              <a href="<?= base_url('teacher/attendance/sheet-export?schedule_id=' . $selectedScheduleId . '&month=' . urlencode($selectedMonth)) ?>" class="btn btn-outline-primary btn-sm"><i class="fas fa-file-excel me-1"></i>Export Excel</a>
+              <button type="button" class="btn btn-outline-secondary btn-sm" id="attnPrintBtn"><i class="fas fa-print me-1"></i>Print</button>
             </div>
           </div>
 
-          <div class="sheet-summary-grid">
-            <div class="sheet-summary-item"><div class="label">Present</div><div class="value text-success" id="sumPresent"><?= esc((string) ($attendanceSummary['present'] ?? 0)) ?></div></div>
-            <div class="sheet-summary-item"><div class="label">Absent</div><div class="value text-danger" id="sumAbsent"><?= esc((string) ($attendanceSummary['absent'] ?? 0)) ?></div></div>
-            <div class="sheet-summary-item"><div class="label">Late</div><div class="value text-warning" id="sumLate"><?= esc((string) ($attendanceSummary['late'] ?? 0)) ?></div></div>
-            <div class="sheet-summary-item"><div class="label">Excused</div><div class="value text-primary" id="sumExcused"><?= esc((string) ($attendanceSummary['excused'] ?? 0)) ?></div></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="card sheet-card">
-        <div class="card-body">
-          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-            <div>
-              <h5 class="mb-1">Attendance Sheet</h5>
-              <div class="text-muted small">
-                <?= esc($selectedClassLabel !== '' ? $selectedClassLabel : 'No class selected') ?>
-                <?php if ($selectedDate !== ''): ?> | <?= esc($dateLabel) ?><?php endif; ?>
-              </div>
-            </div>
-          </div>
-
-          <?php if ($selectedScheduleId <= 0): ?>
-            <div class="alert alert-info">Please select class and date, then click Load Class.</div>
-          <?php else: ?>
-            <form method="post" action="<?= base_url('teacher/attendance/save') ?>" id="attendanceForm">
-              <?= csrf_field() ?>
-              <input type="hidden" name="schedule_id" value="<?= $selectedScheduleId ?>">
-              <input type="hidden" name="attendance_date" value="<?= esc($selectedDate) ?>">
-              <input type="hidden" name="submit_mode" id="submitMode" value="draft">
-
-              <div class="d-flex flex-wrap gap-2 mb-3">
-                <button type="button" class="btn btn-outline-success" id="markAllPresent"<?= ! $canEdit ? ' disabled' : '' ?>>Mark All Present</button>
-                <button type="button" class="btn btn-outline-secondary" id="clearAll"<?= ! $canEdit ? ' disabled' : '' ?>>Clear All</button>
-                <button type="button" class="btn btn-outline-primary" id="autoTimeIn"<?= ! $canEdit ? ' disabled' : '' ?>>Auto Time-In</button>
-              </div>
-
-              <div class="table-responsive">
-                <table class="table table-hover align-middle sheet-table mb-0" id="sheetTable">
-                  <thead>
-                    <tr>
-                      <th>#</th>
-                      <th>Student Name</th>
-                      <th>Status</th>
-                      <th>Time In</th>
-                      <th>Remarks</th>
+          <div class="attn-grid-wrap">
+            <table class="attn-grid" id="attnSheetTable">
+              <thead>
+                <tr id="attnSheetHeadRow">
+                  <th class="attn-col-name">Student Name</th>
+                  <?php foreach ($dates as $date): ?>
+                    <th><?= (int) substr($date, -2) ?></th>
+                  <?php endforeach; ?>
+                  <th class="attn-col-stat">P</th>
+                  <th class="attn-col-stat">L</th>
+                  <th class="attn-col-stat">A</th>
+                  <th class="attn-col-stat">E</th>
+                  <th class="attn-col-stat rate">Rate</th>
+                </tr>
+              </thead>
+              <tbody id="attnSheetBody">
+                <?php if (empty($students)): ?>
+                  <tr><td colspan="<?= 6 + count($dates) ?>" class="text-center text-muted py-4">No students found for this class.</td></tr>
+                <?php else: ?>
+                  <?php foreach ($students as $student): ?>
+                    <?php
+                      $studentId = (int) ($student['student_id'] ?? 0);
+                      $name = trim((string) (($student['last_name'] ?? '') . ', ' . ($student['first_name'] ?? '')), ', ');
+                      $studentStats = $stats[$studentId] ?? ['present' => 0, 'absent' => 0, 'late' => 0, 'excused' => 0, 'marked' => 0, 'rate' => 0.0];
+                      $rate = (float) ($studentStats['rate'] ?? 0);
+                      $rateClass = $rate >= 90 ? 'attn-rate-good' : ($rate >= 75 ? 'attn-rate-warn' : 'attn-rate-bad');
+                    ?>
+                    <tr data-student-row="<?= $studentId ?>" data-student-name="<?= esc(strtolower($name), 'attr') ?>">
+                      <td class="attn-col-name"><?= esc($name !== '' ? $name : 'Unknown') ?></td>
+                      <?php foreach ($dates as $date): ?>
+                        <?php
+                          $cellStatus = (string) ($matrix[$studentId][$date] ?? '');
+                          $isLocked = (bool) ($locked[$date] ?? false);
+                          $key = strtolower($cellStatus);
+                          $badgeClass = $key !== '' ? 'attn-cell-' . $key : 'attn-cell-empty';
+                          $symbol = match ($key) {
+                              'present' => 'P',
+                              'absent' => 'A',
+                              'late' => 'L',
+                              'excused' => 'E',
+                              default => '&mdash;',
+                          };
+                        ?>
+                        <td>
+                          <span
+                            class="attn-cell-badge <?= esc($badgeClass, 'attr') ?><?= $isLocked ? ' is-locked' : ' attn-sheet-cell' ?>"
+                            data-student="<?= $studentId ?>"
+                            data-date="<?= esc($date, 'attr') ?>"
+                            data-status="<?= esc($cellStatus, 'attr') ?>"
+                            <?= $isLocked ? 'title="Locked -- already submitted"' : 'title="Double-click to change"' ?>
+                          ><?= $symbol ?></span>
+                        </td>
+                      <?php endforeach; ?>
+                      <td class="attn-col-stat attn-stat-present"><?= esc((string) ($studentStats['present'] ?? 0)) ?></td>
+                      <td class="attn-col-stat attn-stat-late"><?= esc((string) ($studentStats['late'] ?? 0)) ?></td>
+                      <td class="attn-col-stat attn-stat-absent"><?= esc((string) ($studentStats['absent'] ?? 0)) ?></td>
+                      <td class="attn-col-stat attn-stat-excused"><?= esc((string) ($studentStats['excused'] ?? 0)) ?></td>
+                      <td class="attn-col-stat rate attn-stat-rate <?= esc($rateClass, 'attr') ?>"><?= esc(number_format($rate, 0)) ?>%</td>
                     </tr>
-                  </thead>
-                  <tbody>
-                    <?php foreach ($attendanceRows as $row): ?>
-                      <?php
-                        $studentId = (int) ($row['student_id'] ?? 0);
-                        $status = (string) ($row['status'] ?? '');
-                      ?>
-                      <tr class="<?= esc((string) ($row['row_class'] ?? 'row-unmarked')) ?>" data-row>
-                        <td><?= esc((string) ($row['no'] ?? '')) ?></td>
-                        <td><?= esc((string) ($row['student_name'] ?? 'N/A')) ?></td>
-                        <td>
-                          <select class="form-select status-select" name="attendance[<?= $studentId ?>][status]"<?= ! $canEdit ? ' disabled' : '' ?>>
-                            <option value="">Select</option>
-                            <?php foreach (['Present', 'Absent', 'Late', 'Excused'] as $opt): ?>
-                              <option value="<?= $opt ?>"<?= $status === $opt ? ' selected' : '' ?>><?= $opt ?></option>
-                            <?php endforeach; ?>
-                          </select>
-                        </td>
-                        <td>
-                          <input type="text" class="form-control timein-input" name="attendance[<?= $studentId ?>][time_in]" value="<?= esc((string) ($row['time_in'] ?? '')) ?>" placeholder="7:30 AM"<?= ! $canEdit ? ' disabled' : '' ?>>
-                        </td>
-                        <td>
-                          <input type="text" class="form-control" name="attendance[<?= $studentId ?>][remarks]" value="<?= esc((string) ($row['remarks'] ?? '')) ?>" placeholder="Optional note"<?= ! $canEdit ? ' disabled' : '' ?>>
-                        </td>
-                      </tr>
-                    <?php endforeach; ?>
-                    <?php if (empty($attendanceRows)): ?>
-                      <tr><td colspan="5" class="text-center text-muted py-4">No students found for selected class.</td></tr>
-                    <?php endif; ?>
-                  </tbody>
-                </table>
-              </div>
+                  <?php endforeach; ?>
+                <?php endif; ?>
+              </tbody>
+            </table>
+          </div>
 
-              <div class="sheet-sticky-actions mt-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
-                <div class="fw-semibold text-danger" id="validationLabel">
-                  <?php if ($unmarkedCount > 0): ?>
-                    <?= esc((string) $unmarkedCount) ?> students not yet marked.
-                  <?php else: ?>
-                    All students are marked.
-                  <?php endif; ?>
-                </div>
-                <div class="d-flex flex-wrap gap-2">
-                  <button type="submit" class="btn btn-outline-secondary" id="saveDraftBtn"<?= ! $canEdit ? ' disabled' : '' ?>>Save Draft</button>
-                  <button type="button" class="btn btn-primary" id="submitAttendanceBtn"<?= $canSubmit ? '' : ' disabled' ?>>Submit Attendance</button>
-                </div>
-              </div>
-            </form>
-          <?php endif; ?>
+          <div class="attn-legend mt-3">
+            <span><span class="attn-legend-dot" style="background:#22c55e"></span>Present</span>
+            <span><span class="attn-legend-dot" style="background:#f59e0b"></span>Late</span>
+            <span><span class="attn-legend-dot" style="background:#ef4444"></span>Absent</span>
+            <span><span class="attn-legend-dot" style="background:#3b82f6"></span>Excused</span>
+            <span class="text-muted">Double-click an unlocked cell to cycle Present &rarr; Late &rarr; Absent &rarr; Excused, then Save Changes.</span>
+          </div>
         </div>
       </div>
-    </div>
+
+    <?php endif; ?>
   </div>
 </div>
 
 <script>
-  document.addEventListener('DOMContentLoaded', function () {
-    const form = document.getElementById('attendanceForm');
-    if (!form) return;
+(function () {
+  var scheduleId = <?= (int) $selectedScheduleId ?>;
+  var today = <?= json_encode($today) ?>;
+  var table = document.getElementById('attnSheetTable');
+  var saveFlag = document.getElementById('attnSaveFlag');
+  var saveBtn = document.getElementById('attnSaveBtn');
+  var STATUS_CYCLE = ['', 'Present', 'Late', 'Absent', 'Excused'];
+  var SYMBOL = { '': '&mdash;', Present: 'P', Late: 'L', Absent: 'A', Excused: 'E' };
+  var pending = {};
 
-    const statusSelects = Array.from(form.querySelectorAll('.status-select'));
-    const submitBtn = document.getElementById('submitAttendanceBtn');
-    const saveDraftBtn = document.getElementById('saveDraftBtn');
-    const submitMode = document.getElementById('submitMode');
-    const validationLabel = document.getElementById('validationLabel');
-    const markAllPresentBtn = document.getElementById('markAllPresent');
-    const clearAllBtn = document.getElementById('clearAll');
-    const autoTimeInBtn = document.getElementById('autoTimeIn');
+  function flag(text, kind) {
+    if (! saveFlag) { return; }
+    saveFlag.textContent = text;
+    saveFlag.className = 'attn-save-flag' + (kind ? ' ' + kind : '');
+  }
 
-    const nowTime = function () {
-      const d = new Date();
-      let h = d.getHours();
-      const m = String(d.getMinutes()).padStart(2, '0');
-      const ampm = h >= 12 ? 'PM' : 'AM';
-      h = h % 12;
-      h = h ? h : 12;
-      return h + ':' + m + ' ' + ampm;
-    };
+  function pendingCount() {
+    return Object.keys(pending).length;
+  }
 
-    const rowClassFor = function (status) {
-      const s = String(status || '').toLowerCase();
-      if (s === 'present') return 'row-present';
-      if (s === 'absent') return 'row-absent';
-      if (s === 'late') return 'row-late';
-      if (s === 'excused') return 'row-excused';
-      return 'row-unmarked';
-    };
+  function refreshSaveBtn() {
+    if (saveBtn) { saveBtn.disabled = pendingCount() === 0; }
+  }
 
-    const recalc = function () {
-      let present = 0;
-      let absent = 0;
-      let late = 0;
-      let excused = 0;
-      let unmarked = 0;
+  if (table) {
+    table.addEventListener('dblclick', function (e) {
+      var badge = e.target.closest('.attn-sheet-cell');
+      if (! badge || ! table.contains(badge)) { return; }
 
-      statusSelects.forEach(function (sel) {
-        const status = String(sel.value || '');
-        const row = sel.closest('tr[data-row]');
-        if (row) {
-          row.classList.remove('row-present', 'row-absent', 'row-late', 'row-excused', 'row-unmarked');
-          row.classList.add(rowClassFor(status));
-        }
+      var current = badge.getAttribute('data-status') || '';
+      var idx = STATUS_CYCLE.indexOf(current);
+      var next = STATUS_CYCLE[(idx + 1) % STATUS_CYCLE.length];
 
-        const lower = status.toLowerCase();
-        if (lower === 'present') present++;
-        else if (lower === 'absent') absent++;
-        else if (lower === 'late') late++;
-        else if (lower === 'excused') excused++;
-        else unmarked++;
-      });
+      badge.setAttribute('data-status', next);
+      badge.className = 'attn-cell-badge attn-sheet-cell is-dirty ' + (next ? 'attn-cell-' + next.toLowerCase() : 'attn-cell-empty');
+      badge.innerHTML = SYMBOL[next] || '';
 
-      const sumPresent = document.getElementById('sumPresent');
-      const sumAbsent = document.getElementById('sumAbsent');
-      const sumLate = document.getElementById('sumLate');
-      const sumExcused = document.getElementById('sumExcused');
-      if (sumPresent) sumPresent.textContent = String(present);
-      if (sumAbsent) sumAbsent.textContent = String(absent);
-      if (sumLate) sumLate.textContent = String(late);
-      if (sumExcused) sumExcused.textContent = String(excused);
-
-      if (validationLabel) {
-        validationLabel.textContent = unmarked > 0
-          ? String(unmarked) + ' students not yet marked.'
-          : 'All students are marked.';
-        validationLabel.classList.toggle('text-danger', unmarked > 0);
+      var key = badge.getAttribute('data-student') + '|' + badge.getAttribute('data-date');
+      if (next === '') {
+        delete pending[key];
+      } else {
+        pending[key] = {
+          student_id: parseInt(badge.getAttribute('data-student'), 10),
+          date: badge.getAttribute('data-date'),
+          status: next
+        };
       }
 
-      if (submitBtn) {
-        submitBtn.disabled = unmarked > 0 || statusSelects.length === 0;
-      }
-    };
+      flag(pendingCount() > 0 ? pendingCount() + ' unsaved change(s)' : '');
+      refreshSaveBtn();
+    });
+  }
 
-    statusSelects.forEach(function (sel) {
-      sel.addEventListener('change', function () {
-        const row = sel.closest('tr[data-row]');
-        if (!row) return;
-        const timeIn = row.querySelector('.timein-input');
-        const status = String(sel.value || '').toLowerCase();
-        if (timeIn && (status === 'present' || status === 'late') && timeIn.value.trim() === '') {
-          timeIn.value = nowTime();
-        }
-        if (timeIn && (status === 'absent' || status === 'excused' || status === '')) {
-          timeIn.value = '';
-        }
-        recalc();
+  if (saveBtn) {
+    saveBtn.addEventListener('click', function () {
+      var changes = Object.keys(pending).map(function (k) { return pending[k]; });
+      if (changes.length === 0) { return; }
+
+      flag('Saving…');
+      saveBtn.disabled = true;
+
+      var body = new URLSearchParams();
+      body.set('schedule_id', String(scheduleId));
+      body.set('changes', JSON.stringify(changes));
+
+      fetch('<?= base_url('teacher/attendance/sheet-save') ?>', {
+        method: 'POST',
+        headers: { 'X-Requested-With': 'XMLHttpRequest' },
+        body: body
+      })
+        .then(function (res) { return res.json(); })
+        .then(function (json) {
+          if (json && json.ok) {
+            pending = {};
+            document.querySelectorAll('.attn-cell-badge.is-dirty').forEach(function (el) { el.classList.remove('is-dirty'); });
+            flag('Saved', 'ok');
+            refreshSaveBtn();
+          } else {
+            flag((json && json.failed ? json.failed + ' change(s) failed to save.' : 'Unable to save.'), 'err');
+            refreshSaveBtn();
+          }
+        })
+        .catch(function () {
+          flag('Network error.', 'err');
+          refreshSaveBtn();
+        });
+    });
+  }
+
+  var searchInput = document.getElementById('attnSearchInput');
+  if (searchInput) {
+    searchInput.addEventListener('input', function () {
+      var term = searchInput.value.trim().toLowerCase();
+      document.querySelectorAll('#attnSheetBody tr[data-student-row]').forEach(function (row) {
+        var name = row.getAttribute('data-student-name') || '';
+        row.classList.toggle('attn-row-hidden', term !== '' && name.indexOf(term) === -1);
       });
     });
+  }
 
-    if (markAllPresentBtn) {
-      markAllPresentBtn.addEventListener('click', function () {
-        statusSelects.forEach(function (sel) {
-          sel.value = 'Present';
-        });
-        form.querySelectorAll('.timein-input').forEach(function (input) {
-          if (input.value.trim() === '') input.value = nowTime();
-        });
-        recalc();
+  var gradeSelect = document.getElementById('attnGradeSelect');
+  var sectionSelect = document.getElementById('attnSectionSelect');
+  if (gradeSelect && sectionSelect) {
+    gradeSelect.addEventListener('change', function () {
+      var grade = gradeSelect.value;
+      var firstMatch = null;
+      Array.prototype.forEach.call(sectionSelect.options, function (opt) {
+        var matches = opt.getAttribute('data-grade') === grade;
+        opt.hidden = ! matches;
+        if (matches && ! firstMatch) { firstMatch = opt; }
       });
-    }
+      if (firstMatch) {
+        sectionSelect.value = firstMatch.value;
+      }
+      document.getElementById('attnSheetFilters').submit();
+    });
+  }
 
-    if (clearAllBtn) {
-      clearAllBtn.addEventListener('click', function () {
-        statusSelects.forEach(function (sel) {
-          sel.value = '';
-        });
-        form.querySelectorAll('.timein-input').forEach(function (input) {
-          input.value = '';
-        });
-        recalc();
-      });
-    }
+  if (sectionSelect) {
+    sectionSelect.addEventListener('change', function () {
+      document.getElementById('attnSheetFilters').submit();
+    });
+  }
 
-    if (autoTimeInBtn) {
-      autoTimeInBtn.addEventListener('click', function () {
-        form.querySelectorAll('tr[data-row]').forEach(function (row) {
-          const sel = row.querySelector('.status-select');
-          const input = row.querySelector('.timein-input');
-          if (!sel || !input) return;
-          const lower = String(sel.value || '').toLowerCase();
-          if ((lower === 'present' || lower === 'late') && input.value.trim() === '') {
-            input.value = nowTime();
-          }
-        });
-      });
-    }
+  var monthSelect = document.getElementById('attnMonthSelect');
+  if (monthSelect) {
+    monthSelect.addEventListener('change', function () {
+      document.getElementById('attnSheetFilters').submit();
+    });
+  }
 
-    if (saveDraftBtn) {
-      saveDraftBtn.addEventListener('click', function () {
-        if (submitMode) submitMode.value = 'draft';
-      });
-    }
-
-    if (submitBtn) {
-      submitBtn.addEventListener('click', function () {
-        if (submitBtn.disabled) return;
-        if (submitMode) submitMode.value = 'submit';
-        form.submit();
-      });
-    }
-
-    recalc();
-  });
+  var printBtn = document.getElementById('attnPrintBtn');
+  if (printBtn) {
+    printBtn.addEventListener('click', function () { window.print(); });
+  }
+})();
 </script>

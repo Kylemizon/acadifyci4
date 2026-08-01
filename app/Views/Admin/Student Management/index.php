@@ -24,6 +24,9 @@
     $middleInitial = $middle !== '' ? ' ' . strtoupper(substr($middle, 0, 1)) . '.' : '';
     $student['full_name'] = trim(trim((string) ($student['first_name'] ?? '')) . $middleInitial . ' ' . trim((string) ($student['last_name'] ?? '')));
 
+    $rawPhoto = trim((string) ($student['photo'] ?? ''));
+    $student['photo'] = $rawPhoto !== '' ? basename($rawPhoto) : '';
+
     return $student;
   }, $students);
 ?>
@@ -62,7 +65,7 @@
 
     <style>
       .student-mgmt-hero {
-        background: linear-gradient(135deg, #0f172a 0%, #6d28d9 55%, #be185d 100%);
+        background: linear-gradient(135deg, #0f172a 0%, #334155 55%, #0891b2 100%);
         color: #fff;
         border-radius: 24px;
         padding: 28px;
@@ -103,6 +106,35 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
+      }
+
+      .student-avatar-sm {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #e9ecef;
+        flex-shrink: 0;
+      }
+
+      .student-avatar-sm img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .student-avatar-sm i {
+        color: #adb5bd;
+        font-size: 0.95rem;
+      }
+
+      .student-name-cell {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
       }
 
       .student-modal-label {
@@ -290,9 +322,9 @@
               <?php endforeach; ?>
             </select>
           </div>
-          <div class="col-6 col-md-2 d-grid d-md-flex gap-2">
-            <button class="btn btn-primary w-100" type="submit">Apply</button>
-            <a class="btn btn-light w-100" href="<?= base_url('admin/student-management') ?>">Reset</a>
+          <div class="col-12 col-md-4 d-grid d-md-flex gap-2">
+            <button class="btn btn-primary w-100 flex-md-fill" type="submit">Apply</button>
+            <a class="btn btn-outline-secondary w-100 flex-md-fill" href="<?= base_url('admin/student-management') ?>">Reset</a>
           </div>
         </form>
 
@@ -320,7 +352,18 @@
                 <tr>
                   <td><?= $rowIndex + 1 ?></td>
                   <td><?= esc((string) ($student['student_no'] ?? 'N/A')) ?></td>
-                  <td><?= esc($student['full_name']) ?></td>
+                  <td>
+                    <div class="student-name-cell">
+                      <div class="student-avatar-sm">
+                        <?php if (! empty($student['photo'])): ?>
+                          <img src="<?= base_url('admin/enrollment/photo/' . rawurlencode((string) $student['photo'])) ?>" alt="" />
+                        <?php else: ?>
+                          <i class="fas fa-user"></i>
+                        <?php endif; ?>
+                      </div>
+                      <span><?= esc($student['full_name']) ?></span>
+                    </div>
+                  </td>
                   <td><?= esc((string) ($student['grade_name'] ?? 'N/A')) ?></td>
                   <td><?= esc((string) ($student['section_name'] ?? 'N/A')) ?></td>
                   <td><?= esc((string) ($student['gender'] ?? 'N/A')) ?></td>
@@ -407,7 +450,7 @@
             $profileMiddle = trim((string) ($studentProfile['mid_name'] ?? ''));
             $profileMiddleInitial = $profileMiddle !== '' ? ' ' . strtoupper(substr($profileMiddle, 0, 1)) . '.' : '';
             $profileName = trim((string) ($studentProfile['first_name'] ?? '')) . $profileMiddleInitial . ' ' . trim((string) ($studentProfile['last_name'] ?? ''));
-            $profilePhoto = trim((string) ($studentProfile['photo'] ?? ''));
+            $profilePhoto = basename(trim((string) ($studentProfile['photo'] ?? '')));
             $profileStatus = trim((string) ($studentProfile['status'] ?? 'Inactive'));
             $profileBadgeClass = $statusClassMap[$profileStatus] ?? 'bg-secondary';
             $birthDateValue = trim((string) ($studentProfile['birth_date'] ?? ''));

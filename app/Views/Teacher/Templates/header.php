@@ -65,7 +65,7 @@
 
       .main-header,
       .navbar-header {
-        background: linear-gradient(90deg, #ffffff 0%, #f6fcfd 100%);
+        background: linear-gradient(90deg, rgba(2, 48, 71, 0.05) 0%, rgba(33, 158, 188, 0.1) 100%), #ffffff;
       }
 
       .sidebar[data-background-color="dark"] {
@@ -91,18 +91,9 @@
       }
 
       .sidebar .nav > .nav-item a:hover,
-      .sidebar .nav > .nav-item a:focus,
-      .sidebar .nav > .nav-item a[aria-expanded="true"] {
+      .sidebar .nav > .nav-item a:focus {
         background: linear-gradient(135deg, #219ebc 0%, #023047 100%) !important;
         box-shadow: 0 6px 14px rgba(2, 48, 71, 0.28);
-        color: #ffffff !important;
-      }
-
-      .sidebar .nav > .nav-item.active > a,
-      .sidebar .nav > .nav-item.active > a i,
-      .sidebar .nav > .nav-item.active > a p,
-      .sidebar .nav > .nav-item.active > a .caret {
-        background: var(--acadify-primary-gradient) !important;
         color: #ffffff !important;
       }
 
@@ -111,11 +102,16 @@
       .sidebar .nav > .nav-item > a:hover .caret,
       .sidebar .nav > .nav-item > a:focus p,
       .sidebar .nav > .nav-item > a:focus i,
-      .sidebar .nav > .nav-item > a:focus .caret,
-      .sidebar .nav > .nav-item > a[aria-expanded="true"] p,
-      .sidebar .nav > .nav-item > a[aria-expanded="true"] i,
-      .sidebar .nav > .nav-item > a[aria-expanded="true"] .caret {
+      .sidebar .nav > .nav-item > a:focus .caret {
         color: #ffffff !important;
+      }
+
+      /* Theme's built-in "active item" indicator: a 2px colored bar pinned
+         to the left edge via a :before pseudo-element. Hide it along with
+         the background highlight removed above. */
+      .sidebar .nav > .nav-item.active > a:before,
+      .sidebar .nav > .nav-item > a[aria-expanded="true"]:before {
+        display: none !important;
       }
 
       .sidebar .nav-collapse li a {
@@ -130,6 +126,22 @@
 
       .sidebar .nav-collapse li a:hover .sub-item {
         color: #ffffff !important;
+      }
+
+      /* Theme sets padding:0 on these, so the clickable area is just the
+         bare icon glyph -- give it real breathing room to hit. */
+      .nav-toggle .btn-toggle {
+        padding: 8px !important;
+        border-radius: 10px !important;
+        transition: background 0.2s ease;
+      }
+
+      .nav-toggle .btn-toggle:hover {
+        background: rgba(2, 48, 71, 0.08) !important;
+      }
+
+      .sidebar-logo .nav-toggle .btn-toggle:hover {
+        background: rgba(255, 255, 255, 0.18) !important;
       }
 
       .btn-primary,
@@ -278,14 +290,26 @@
       }
 
       .footer {
-        border-top: 1px solid rgba(251, 133, 0, 0.25);
-        background: rgba(255, 255, 255, 0.75);
-        backdrop-filter: blur(2px);
+        border-top: none;
+        background: var(--acadify-primary-gradient);
+        color: #eafaff;
+      }
+
+      .footer .nav-link {
+        color: rgba(255, 255, 255, 0.85) !important;
+      }
+
+      .footer .nav-link:hover {
+        color: #ffffff !important;
+      }
+
+      .footer .copyright {
+        color: rgba(255, 255, 255, 0.85);
       }
 
       .footer .brand-name {
         font-weight: 700;
-        color: #9d4c00;
+        color: #ffffff;
       }
 
       .page-inner {

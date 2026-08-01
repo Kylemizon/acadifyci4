@@ -1,22 +1,85 @@
 <?php
 $activeTab = $activeTab ?? 'billing';
-$students = $students ?? []; 
+$students = $students ?? [];
 $billingRows = $billingRows ?? [];
 $billingSummary = $billingSummary ?? [];
 $recentTransactions = $recentTransactions ?? [];
 $outstandingBalances = $outstandingBalances ?? [];
+$searchQuery = $searchQuery ?? '';
+$searchResults = $searchResults ?? [];
+$selectedStudent = $selectedStudent ?? null;
+$billing = $billing ?? null;
+$categories = $categories ?? [];
+$assessmentItems = $assessmentItems ?? [];
+$reservationRows = $reservationRows ?? [];
+$paymentMethods = $paymentMethods ?? [];
+$hasActiveSchoolYear = (bool) ($hasActiveSchoolYear ?? false);
 ?>
 
 <div class="container">
   <div class="page-inner">
-    <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4">
-      <div>
-        <h3 class="fw-bold mb-1">Payments &amp; Billing</h3>
-        <p class="mb-0 text-muted">Monitor billing status, record payments, review transactions, and track balances.</p>
+    <div class="billing-hero mb-4">
+      <div class="billing-hero-intro">
+        <div class="billing-hero-eyebrow">Admin &middot; Finance</div>
+        <h3 class="billing-hero-title">Payments &amp; Billing</h3>
+        <p class="billing-hero-sub">Monitor billing status, record payments, review transactions, and track balances.</p>
       </div>
     </div>
 
+    <?php if (! $hasActiveSchoolYear): ?>
+      <div class="alert alert-warning d-flex align-items-center gap-2">
+        <i class="fas fa-lock"></i>
+        <div>
+          No active school year — new billing records cannot be created until one is activated. Processing payments and viewing transactions remain available.
+          <a href="<?= base_url('admin/academic-calendar') ?>" class="alert-link">Go to Academic Calendar</a>.
+        </div>
+      </div>
+    <?php endif; ?>
+
+    <?php if (session()->getFlashdata('success')): ?>
+      <div class="alert alert-success alert-dismissible fade show d-flex align-items-center gap-2" role="alert">
+        <i class="fas fa-check-circle"></i><?= esc((string) session()->getFlashdata('success')) ?>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    <?php endif; ?>
+
+    <?php if (session()->getFlashdata('error')): ?>
+      <div class="alert alert-danger alert-dismissible fade show d-flex align-items-center gap-2" role="alert">
+        <i class="fas fa-exclamation-triangle"></i><?= esc((string) session()->getFlashdata('error')) ?>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    <?php endif; ?>
+
     <style>
+      .billing-hero {
+        background: linear-gradient(135deg, #0f172a 0%, #334155 55%, #0891b2 100%);
+        color: #fff;
+        border-radius: 20px;
+        padding: 26px 28px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 24px;
+        box-shadow: 0 20px 48px rgba(15, 23, 42, 0.22);
+      }
+
+      .billing-hero-eyebrow {
+        text-transform: uppercase;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: rgba(255, 255, 255, 0.7);
+        margin-bottom: 6px;
+      }
+
+      .billing-hero-title { font-weight: 700; color: #fff; margin-bottom: 6px; text-wrap: balance; }
+      .billing-hero-sub { margin: 0; color: rgba(255, 255, 255, 0.82); max-width: 48ch; }
+
+      @media (max-width: 767.98px) {
+        .billing-hero { padding: 22px; }
+      }
+
       .billing-card {
         border: 1px solid #e6edf5;
         border-radius: 18px;
@@ -36,102 +99,76 @@ $outstandingBalances = $outstandingBalances ?? [];
       .billing-tabs .nav-link.active {
         box-shadow: 0 8px 20px rgba(2, 48, 71, 0.15);
       }
+
+      .table thead th {
+        background: #0f172a;
+        color: #fff;
+        border-bottom: 0;
+      }
     </style>
 
-    <div class="row g-3 mb-4">
-      <div class="col-md-6 col-xl-2">
+    <div class="row g-3 mb-4 row-cols-1 row-cols-sm-2 row-cols-xl-4">
+      <div class="col">
         <div class="card billing-card billing-metric h-100">
           <div class="card-body d-flex flex-column justify-content-between">
             <div class="d-flex justify-content-between align-items-center">
               <div>
-                <small class="text-muted text-uppercase">Student Billing</small>
-                <h3 class="mt-2 mb-0"><?= esc((string) ($billingSummary['studentBilling'] ?? 0)) ?></h3>
-              </div>
-              <div class="avatar-lg rounded-circle bg-primary-subtle text-primary d-flex align-items-center justify-content-center">
-                <i class="fas fa-file-invoice-dollar"></i>
-              </div>
-            </div>
-            <div class="text-muted small mt-3">Accounts waiting for billing action</div>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-6 col-xl-2">
-        <div class="card billing-card billing-metric h-100">
-          <div class="card-body d-flex flex-column justify-content-between">
-            <div class="d-flex justify-content-between align-items-center">
-              <div>
-                <small class="text-muted text-uppercase">Record Payment</small>
-                <h3 class="mt-2 mb-0"><?= esc((string) ($billingSummary['recordedPayments'] ?? 0)) ?></h3>
-              </div>
-              <div class="avatar-lg rounded-circle bg-success-subtle text-success d-flex align-items-center justify-content-center">
-                <i class="fas fa-cash-register"></i>
-              </div>
-            </div>
-            <div class="text-muted small mt-3">Payments recorded today</div>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-6 col-xl-2">
-        <div class="card billing-card billing-metric h-100">
-          <div class="card-body d-flex flex-column justify-content-between">
-            <div class="d-flex justify-content-between align-items-center">
-              <div>
-                <small class="text-muted text-uppercase">Transactions</small>
-                <h3 class="mt-2 mb-0"><?= esc((string) ($billingSummary['transactions'] ?? 0)) ?></h3>
-              </div>
-              <div class="avatar-lg rounded-circle bg-info-subtle text-info d-flex align-items-center justify-content-center">
-                <i class="fas fa-arrows-rotate"></i>
-              </div>
-            </div>
-            <div class="text-muted small mt-3">Payment and billing activity</div>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-6 col-xl-2">
-        <div class="card billing-card billing-metric h-100">
-          <div class="card-body d-flex flex-column justify-content-between">
-            <div class="d-flex justify-content-between align-items-center">
-              <div>
-                <small class="text-muted text-uppercase">History</small>
-                <h3 class="mt-2 mb-0"><?= esc((string) ($billingSummary['paymentHistory'] ?? 0)) ?></h3>
+                <small class="text-muted text-uppercase">Pending Payments</small>
+                <h3 class="mt-2 mb-0"><?= esc((string) ($billingSummary['pendingPayments'] ?? 0)) ?></h3>
               </div>
               <div class="avatar-lg rounded-circle bg-warning-subtle text-warning d-flex align-items-center justify-content-center">
-                <i class="fas fa-clock-rotate-left"></i>
+                <i class="fas fa-hourglass-half"></i>
               </div>
             </div>
-            <div class="text-muted small mt-3">Logged payment history</div>
+            <div class="text-muted small mt-3">Unpaid or partially paid billings</div>
           </div>
         </div>
       </div>
-      <div class="col-md-6 col-xl-2">
+      <div class="col">
         <div class="card billing-card billing-metric h-100">
           <div class="card-body d-flex flex-column justify-content-between">
             <div class="d-flex justify-content-between align-items-center">
               <div>
-                <small class="text-muted text-uppercase">Outstanding</small>
-                <h3 class="mt-2 mb-0"><?= esc((string) ($billingSummary['outstandingBalances'] ?? 0)) ?></h3>
+                <small class="text-muted text-uppercase">Paid Transactions</small>
+                <h3 class="mt-2 mb-0"><?= esc((string) ($billingSummary['paidTransactions'] ?? 0)) ?></h3>
+              </div>
+              <div class="avatar-lg rounded-circle bg-success-subtle text-success d-flex align-items-center justify-content-center">
+                <i class="fas fa-money-bill"></i>
+              </div>
+            </div>
+            <div class="text-muted small mt-3">Payments recorded to date</div>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card billing-card billing-metric h-100">
+          <div class="card-body d-flex flex-column justify-content-between">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <small class="text-muted text-uppercase">Overdue Payments</small>
+                <h3 class="mt-2 mb-0"><?= esc((string) ($billingSummary['overduePayments'] ?? 0)) ?></h3>
               </div>
               <div class="avatar-lg rounded-circle bg-danger-subtle text-danger d-flex align-items-center justify-content-center">
                 <i class="fas fa-exclamation-circle"></i>
               </div>
             </div>
-            <div class="text-muted small mt-3">Balances requiring follow-up</div>
+            <div class="text-muted small mt-3">Past-due installment schedules</div>
           </div>
         </div>
       </div>
-      <div class="col-md-6 col-xl-2">
+      <div class="col">
         <div class="card billing-card billing-metric h-100">
           <div class="card-body d-flex flex-column justify-content-between">
             <div class="d-flex justify-content-between align-items-center">
               <div>
-                <small class="text-muted text-uppercase">Quick Action</small>
-                <h3 class="mt-2 mb-0">Open</h3>
+                <small class="text-muted text-uppercase">Payment History</small>
+                <h3 class="mt-2 mb-0"><?= esc((string) ($billingSummary['paymentHistory'] ?? 0)) ?></h3>
               </div>
-              <div class="avatar-lg rounded-circle bg-secondary-subtle text-secondary d-flex align-items-center justify-content-center">
-                <i class="fas fa-plus"></i>
+              <div class="avatar-lg rounded-circle bg-info-subtle text-info d-flex align-items-center justify-content-center">
+                <i class="fas fa-history"></i>
               </div>
             </div>
-            <div class="text-muted small mt-3">Use tabs below to work faster</div>
+            <div class="text-muted small mt-3">Total logged transactions</div>
           </div>
         </div>
       </div>
@@ -144,7 +181,7 @@ $outstandingBalances = $outstandingBalances ?? [];
             <button class="nav-link <?= $activeTab === 'billing' ? 'active' : '' ?>" id="billing-tab" data-bs-toggle="pill" data-bs-target="#billing-panel" type="button" role="tab" aria-controls="billing-panel" aria-selected="<?= $activeTab === 'billing' ? 'true' : 'false' ?>">Student Billing</button>
           </li>
           <li class="nav-item" role="presentation">
-            <button class="nav-link <?= $activeTab === 'record' ? 'active' : '' ?>" id="record-tab" data-bs-toggle="pill" data-bs-target="#record-panel" type="button" role="tab" aria-controls="record-panel" aria-selected="<?= $activeTab === 'record' ? 'true' : 'false' ?>">Record Payment</button>
+            <button class="nav-link <?= $activeTab === 'process' ? 'active' : '' ?>" id="process-tab" data-bs-toggle="pill" data-bs-target="#process-panel" type="button" role="tab" aria-controls="process-panel" aria-selected="<?= $activeTab === 'process' ? 'true' : 'false' ?>">Process Payment</button>
           </li>
           <li class="nav-item" role="presentation">
             <button class="nav-link <?= $activeTab === 'transactions' ? 'active' : '' ?>" id="transactions-tab" data-bs-toggle="pill" data-bs-target="#transactions-panel" type="button" role="tab" aria-controls="transactions-panel" aria-selected="<?= $activeTab === 'transactions' ? 'true' : 'false' ?>">Payment Transactions</button>
@@ -161,10 +198,19 @@ $outstandingBalances = $outstandingBalances ?? [];
       <div class="card-body">
         <div class="tab-content" id="paymentsBillingTabContent">
           <div class="tab-pane fade <?= $activeTab === 'billing' ? 'show active' : '' ?>" id="billing-panel" role="tabpanel" aria-labelledby="billing-tab" tabindex="0">
-            <?= view('Admin/Payments Billing/tabs/student_billing', ['students' => $students, 'billingRows' => $billingRows]) ?>
+            <?= view('Admin/Payments Billing/tabs/student_billing', ['students' => $students, 'billingRows' => $billingRows, 'preselectStudentId' => $preselectStudentId ?? 0]) ?>
           </div>
-          <div class="tab-pane fade <?= $activeTab === 'record' ? 'show active' : '' ?>" id="record-panel" role="tabpanel" aria-labelledby="record-tab" tabindex="0">
-            <?= view('Admin/Payments Billing/tabs/record_payment', ['billingRows' => $billingRows]) ?>
+          <div class="tab-pane fade <?= $activeTab === 'process' ? 'show active' : '' ?>" id="process-panel" role="tabpanel" aria-labelledby="process-tab" tabindex="0">
+            <?= view('Admin/Payments Billing/tabs/process_payment', [
+              'searchQuery' => $searchQuery,
+              'searchResults' => $searchResults,
+              'selectedStudent' => $selectedStudent,
+              'billing' => $billing,
+              'categories' => $categories,
+              'assessmentItems' => $assessmentItems,
+              'reservationRows' => $reservationRows,
+              'paymentMethods' => $paymentMethods,
+            ]) ?>
           </div>
           <div class="tab-pane fade <?= $activeTab === 'transactions' ? 'show active' : '' ?>" id="transactions-panel" role="tabpanel" aria-labelledby="transactions-tab" tabindex="0">
             <?= view('Admin/Payments Billing/tabs/payment_transactions', ['recentTransactions' => $recentTransactions]) ?>
@@ -189,7 +235,7 @@ $outstandingBalances = $outstandingBalances ?? [];
       button.addEventListener('shown.bs.tab', function () {
         const tabMap = {
           'billing-tab': 'billing',
-          'record-tab': 'record',
+          'process-tab': 'process',
           'transactions-tab': 'transactions',
           'history-tab': 'history',
           'balances-tab': 'balances'

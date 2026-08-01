@@ -1,22 +1,82 @@
 <?php
+$linkedChildren = $datasets['linkedChildren'] ?? [];
 $child       = $datasets['child'] ?? null;
 $profile     = $datasets['profile'] ?? null;
 $credentials = $datasets['credentials'] ?? null;
 $guardians   = $datasets['guardians'] ?? [];
 $enrollment  = $datasets['enrollment'] ?? null;
+
+$photoPath = (string) ($profile['photo'] ?? '');
+$photoFile = $photoPath !== '' ? basename($photoPath) : '';
 ?>
 
+<style>
+  .child-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: #f8fbfd;
+    border: 1px solid #e2edf3;
+    border-radius: 999px;
+    padding: 0.3rem 0.75rem 0.3rem 0.3rem;
+    font-size: 0.8rem;
+    color: #23495f;
+  }
+  .child-pill .avatar-circle {
+    width: 24px;
+    height: 24px;
+    font-size: 0.7rem;
+  }
+  .child-pill.is-primary { border-color: #219ebc; background: #e9f4fa; }
+  .avatar-circle {
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: #023047;
+    background: #e9f4fa;
+    flex-shrink: 0;
+  }
+</style>
+
 <?php if (! $child && ! $profile): ?>
-  <div class="card card-soft"><div class="card-body"><p class="text-muted mb-0">No child information available.</p></div></div>
+  <div class="card card-soft"><div class="card-body text-center text-muted py-4">
+    <i class="fas fa-user-graduate fa-2x mb-2 d-block"></i>
+    No child information available yet. Please contact the registrar to link a student.
+  </div></div>
 <?php return; endif; ?>
+
+<?php if (count($linkedChildren) > 1): ?>
+  <div class="card card-soft mb-3">
+    <div class="card-body py-2 d-flex flex-wrap align-items-center gap-2">
+      <span class="small text-muted me-1">Linked Children:</span>
+      <?php foreach ($linkedChildren as $item): ?>
+        <?php $isPrimary = (int) ($item['is_primary'] ?? 0) === 1; ?>
+        <span class="child-pill <?= $isPrimary ? 'is-primary' : '' ?>">
+          <span class="avatar-circle"><?= esc(strtoupper(substr((string) ($item['first_name'] ?? 'C'), 0, 1))) ?></span>
+          <?= esc(trim((string) (($item['first_name'] ?? '') . ' ' . ($item['last_name'] ?? '')))) ?>
+          <?php if ($isPrimary): ?><i class="fas fa-star text-warning ms-1" title="Primary"></i><?php endif; ?>
+        </span>
+      <?php endforeach; ?>
+    </div>
+  </div>
+<?php endif; ?>
 
 <!-- ── Child Header ───────────────────────────────────────────────── -->
 <div class="card card-soft mb-3">
   <div class="card-body d-flex align-items-center gap-3">
-    <div class="rounded-circle bg-secondary d-flex align-items-center justify-content-center text-white fw-bold"
-         style="width:60px;height:60px;font-size:1.4rem;flex-shrink:0;">
-      <?= esc(strtoupper(substr((string)($child['first_name'] ?? 'S'), 0, 1))) ?>
-    </div>
+    <?php if ($photoFile !== ''): ?>
+      <img src="<?= esc(site_url('student/photo/' . rawurlencode($photoFile))) ?>"
+           alt="<?= esc(trim((string) ($child['first_name'] ?? 'Student'))) ?>"
+           class="rounded-circle object-fit-cover border"
+           style="width:60px;height:60px;flex-shrink:0;">
+    <?php else: ?>
+      <div class="rounded-circle bg-secondary d-flex align-items-center justify-content-center text-white fw-bold"
+           style="width:60px;height:60px;font-size:1.4rem;flex-shrink:0;">
+        <?= esc(strtoupper(substr((string)($child['first_name'] ?? 'S'), 0, 1))) ?>
+      </div>
+    <?php endif; ?>
     <div>
       <h5 class="mb-0 fw-semibold">
         <?= esc(trim(($child['first_name'] ?? '') . ' ' . ($child['mid_name'] ?? '') . ' ' . ($child['last_name'] ?? ''))) ?>
@@ -47,7 +107,7 @@ $enrollment  = $datasets['enrollment'] ?? null;
 <?php if ($profile): ?>
 <div class="card card-soft mb-3">
   <div class="card-body">
-    <h6 class="fw-semibold mb-3">Personal Information</h6>
+    <h6 class="fw-semibold mb-3"><i class="fas fa-id-card text-primary me-2"></i>Personal Information</h6>
     <div class="row g-3">
       <div class="col-md-4">
         <div class="text-muted small">LRN</div>
@@ -92,7 +152,7 @@ $enrollment  = $datasets['enrollment'] ?? null;
 <!-- ── Academic Background ───────────────────────────────────────── -->
 <div class="card card-soft mb-3">
   <div class="card-body">
-    <h6 class="fw-semibold mb-3">Academic Background</h6>
+    <h6 class="fw-semibold mb-3"><i class="fas fa-school text-primary me-2"></i>Academic Background</h6>
     <div class="row g-3">
       <div class="col-md-5">
         <div class="text-muted small">Last School Attended</div>
@@ -117,7 +177,7 @@ $enrollment  = $datasets['enrollment'] ?? null;
 <?php if ($hasParentInfo || !empty($guardians)): ?>
 <div class="card card-soft mb-3">
   <div class="card-body">
-    <h6 class="fw-semibold mb-3">Parent / Guardian</h6>
+    <h6 class="fw-semibold mb-3"><i class="fas fa-people-roof text-primary me-2"></i>Parent / Guardian</h6>
     <?php if (!empty($guardians)): ?>
       <div class="row g-3 mb-3">
         <?php foreach ($guardians as $g): ?>
@@ -157,7 +217,7 @@ $enrollment  = $datasets['enrollment'] ?? null;
 <?php if ($enrollment): ?>
 <div class="card card-soft mb-3">
   <div class="card-body">
-    <h6 class="fw-semibold mb-3">Current Enrollment</h6>
+    <h6 class="fw-semibold mb-3"><i class="fas fa-file-signature text-primary me-2"></i>Current Enrollment</h6>
     <div class="row g-3">
       <div class="col-md-3">
         <div class="text-muted small">School Year</div>
@@ -188,7 +248,7 @@ $enrollment  = $datasets['enrollment'] ?? null;
 <?php if ($credentials): ?>
 <div class="card card-soft">
   <div class="card-body">
-    <h6 class="fw-semibold mb-3">Credentials Submitted</h6>
+    <h6 class="fw-semibold mb-3"><i class="fas fa-folder-open text-primary me-2"></i>Credentials Submitted</h6>
     <?php
       $allCreds = [
         'Credentials Presented' => [
@@ -218,7 +278,7 @@ $enrollment  = $datasets['enrollment'] ?? null;
           <?php foreach ($items as $key => $label): ?>
             <?php $submitted = (int)($credentials[$key] ?? 0) === 1; ?>
             <div class="col-md-6 d-flex align-items-center gap-2 small">
-              <i class="bi bi-<?= $submitted ? 'check-circle-fill text-success' : 'x-circle text-secondary' ?>"></i>
+              <i class="fas <?= $submitted ? 'fa-check-circle text-success' : 'fa-times-circle text-secondary' ?>"></i>
               <span class="<?= $submitted ? '' : 'text-muted' ?>"><?= esc($label) ?></span>
             </div>
           <?php endforeach; ?>

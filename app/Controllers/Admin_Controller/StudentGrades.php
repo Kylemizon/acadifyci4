@@ -23,7 +23,6 @@ class StudentGrades extends BaseController
             . view('Admin/StudentGrades/index', [
                 'search' => $search,
                 'submissionRows' => $this->model->getSubmissionRows($search),
-                'statusCounts' => $this->model->getSubmissionStatusCounts(),
             ])
             . view('Admin/Templates/footer');
     }

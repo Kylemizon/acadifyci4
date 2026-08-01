@@ -1,96 +1,347 @@
+
 <?php
-$parent          = $datasets['parent'] ?? null;
-$linkedChildren  = $datasets['linkedChildren'] ?? [];
-$child           = $datasets['child'] ?? null;
-$profile         = $datasets['profile'] ?? null;
-$enrollment      = $datasets['enrollment'] ?? null;
-$attendanceRows  = $datasets['attendanceRows'] ?? [];
-$grades          = $datasets['grades'] ?? [];
-$announcements   = $datasets['announcements'] ?? [];
+$parent           = $datasets['parent'] ?? null;
+$linkedChildren   = $datasets['linkedChildren'] ?? [];
+$child            = $datasets['child'] ?? null;
+$profile          = $datasets['profile'] ?? [];
+$enrollment       = $datasets['enrollment'] ?? null;
+$attendanceSummary = $datasets['attendanceSummary'] ?? [];
+$grades           = $datasets['grades'] ?? [];
+$announcements    = $datasets['announcements'] ?? [];
 $bookReservations = $datasets['bookReservations'] ?? [];
+
+$attendanceTotal   = array_sum($attendanceSummary);
+$attendancePresent = (int) ($attendanceSummary['Present'] ?? 0);
+$attendanceRate    = $attendanceTotal > 0 ? (int) round(($attendancePresent / $attendanceTotal) * 100) : null;
+
+$subjectCount = (int) ($datasets['subjectCount'] ?? 0);
+$adviserName  = $datasets['adviserName'] ?? null;
+
+$photoPath = (string) ($profile['photo'] ?? '');
+$photoFile = $photoPath !== '' ? basename($photoPath) : '';
+
+$gradeValues = array_filter(array_map(
+    static fn (array $row): ?float => is_numeric($row['grade'] ?? null) ? (float) $row['grade'] : null,
+    $grades
+), static fn (?float $value): bool => $value !== null);
+$averageGrade = count($gradeValues) > 0 ? array_sum($gradeValues) / count($gradeValues) : null;
+
+$reservationCount = count($bookReservations);
 ?>
 
-<div class="card card-soft mb-3">
-  <div class="card-body">
-    <h6 class="text-uppercase text-muted mb-2">Purpose</h6>
-    <p class="mb-0"><?= esc((string) ($purpose ?? '')) ?></p>
+<?php if (session()->getFlashdata('success')): ?>
+  <div class="alert alert-success alert-dismissible fade show d-flex align-items-center gap-2" role="alert">
+    <i class="fas fa-check-circle"></i><?= esc((string) session()->getFlashdata('success')) ?>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
   </div>
-</div>
+<?php endif; ?>
 
-<div class="row g-3">
-  <div class="col-lg-7">
-    <div class="card card-soft h-100">
-      <div class="card-body">
-        <h6 class="text-uppercase text-muted mb-3">Features</h6>
-        <ul class="mb-0">
-          <?php foreach (($features ?? []) as $feature): ?>
-            <li><?= esc((string) $feature) ?></li>
-          <?php endforeach; ?>
-        </ul>
-      </div>
-    </div>
+<?php if (session()->getFlashdata('error')): ?>
+  <div class="alert alert-danger alert-dismissible fade show d-flex align-items-center gap-2" role="alert">
+    <i class="fas fa-exclamation-triangle"></i><?= esc((string) session()->getFlashdata('error')) ?>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
   </div>
-  <div class="col-lg-5">
-    <div class="card card-soft h-100">
-      <div class="card-body">
-        <h6 class="text-uppercase text-muted mb-3">Tables</h6>
-        <?php foreach (($tables ?? []) as $table): ?>
-          <span class="badge text-bg-light border me-1 mb-1"><?= esc((string) $table) ?></span>
+<?php endif; ?>
+
+<style>
+  .card-soft {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .card-soft:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(2, 48, 71, 0.14);
+  }
+
+  .parent-dashboard-header {
+    background: linear-gradient(135deg, #023047 0%, #156b84 55%, #219ebc 100%);
+    border: none;
+    box-shadow: 0 14px 32px rgba(2, 48, 71, 0.2);
+  }
+  .parent-dashboard-header h5 { color: #fff; }
+  .parent-dashboard-header .text-muted { color: rgba(255, 255, 255, 0.78) !important; }
+  .parent-dashboard-header .small { color: rgba(255, 255, 255, 0.92); }
+
+  .quick-stat-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 0.5rem;
+    font-size: 1.1rem;
+  }
+  .quick-stat-attendance { background: #dcfce7; color: #15803d; }
+  .quick-stat-subjects { background: #dbeafe; color: #1d4ed8; }
+  .quick-stat-average { background: #ffedd5; color: #c2410c; }
+  .quick-stat-reservations { background: #f3e8ff; color: #7e22ce; }
+
+  .quick-stat-card {
+    border-top: 4px solid transparent;
+    border-bottom: 4px solid transparent;
+  }
+  .quick-stat-card-attendance { border-top-color: #16a34a; border-bottom-color: #16a34a; }
+  .quick-stat-card-subjects { border-top-color: #2563eb; border-bottom-color: #2563eb; }
+  .quick-stat-card-average { border-top-color: #ea580c; border-bottom-color: #ea580c; }
+  .quick-stat-card-reservations { border-top-color: #9333ea; border-bottom-color: #9333ea; }
+
+  .announcement-list-item { padding-top: 0.4rem !important; padding-bottom: 0.4rem !important; }
+  .announcement-list-item .small { font-size: 0.76rem; }
+
+  .child-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: #f8fbfd;
+    border: 1px solid #e2edf3;
+    border-radius: 999px;
+    padding: 0.3rem 0.75rem 0.3rem 0.3rem;
+    font-size: 0.8rem;
+    color: #23495f;
+  }
+  .child-pill .avatar-circle {
+    width: 24px;
+    height: 24px;
+    font-size: 0.7rem;
+  }
+  .child-pill.is-primary { border-color: #219ebc; background: #e9f4fa; }
+
+  .assign-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 0.5rem;
+    font-size: 1.15rem;
+  }
+  .assign-grade { background: #dbeafe; color: #1d4ed8; }
+  .assign-section { background: #dcfce7; color: #15803d; }
+  .assign-room { background: #ffedd5; color: #c2410c; }
+  .assign-adviser { background: #f3e8ff; color: #7e22ce; }
+</style>
+
+<!-- ── Child Header ──────────────────────────────────────────────── -->
+<div class="card card-soft parent-dashboard-header mb-3">
+  <div class="card-body">
+    <?php if ($child): ?>
+    <div class="d-flex align-items-center gap-4 flex-wrap">
+      <div class="text-center" style="flex-shrink:0;">
+        <?php if ($photoFile !== ''): ?>
+          <img src="<?= esc(site_url('student/photo/' . rawurlencode($photoFile))) ?>"
+               alt="<?= esc(trim((string) ($child['first_name'] ?? 'Student'))) ?>"
+               id="childPhotoPreview"
+               class="rounded-circle object-fit-cover border border-light"
+               style="width:90px;height:90px;">
+        <?php else: ?>
+          <div class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold border border-light"
+               id="childPhotoPlaceholder"
+               style="width:90px;height:90px;font-size:2rem;background:rgba(255,255,255,0.2);">
+            <?= esc(strtoupper(substr((string) ($child['first_name'] ?? 'C'), 0, 1))) ?>
+          </div>
+          <img src="" alt="" id="childPhotoPreview"
+               class="rounded-circle object-fit-cover border border-light d-none"
+               style="width:90px;height:90px;">
+        <?php endif; ?>
+
+        <form method="post" action="<?= site_url('parent/photo/upload') ?>"
+              enctype="multipart/form-data" class="mt-2" id="childPhotoForm">
+          <?= csrf_field() ?>
+          <input type="file" name="photo" id="childPhotoInput"
+                 accept=".jpg,.jpeg,.png,.webp" class="d-none">
+          <label for="childPhotoInput" class="btn btn-sm btn-light w-100 fw-semibold">
+            <?= $photoFile !== '' ? 'Change Photo' : 'Upload Photo' ?>
+          </label>
+          <button type="submit" id="childPhotoSubmitBtn"
+                  class="btn btn-sm btn-primary w-100 mt-1 d-none">Save</button>
+        </form>
+      </div>
+
+      <div class="flex-grow-1">
+        <h5 class="fw-semibold mb-1">
+          <?= esc(trim(($child['first_name'] ?? '') . ' ' . ($child['mid_name'] ?? '') . ' ' . ($child['last_name'] ?? ''))) ?>
+        </h5>
+        <div class="text-muted small mb-2">Student No. <?= esc((string) ($child['student_no'] ?? '—')) ?></div>
+        <div class="d-flex gap-2 flex-wrap mb-2">
+          <?php if (! empty($child['grade_name'])): ?>
+            <span class="badge bg-primary"><?= esc((string) $child['grade_name']) ?></span>
+          <?php endif; ?>
+          <?php if (! empty($child['section_name'])): ?>
+            <span class="badge bg-secondary"><?= esc((string) $child['section_name']) ?></span>
+          <?php endif; ?>
+          <?php
+            $sColor = match ((string) ($child['status'] ?? '')) {
+                'Active' => 'success', 'Inactive' => 'warning', 'Graduated' => 'info', default => 'secondary'
+            };
+          ?>
+          <span class="badge bg-<?= $sColor ?>"><?= esc((string) ($child['status'] ?? '')) ?></span>
+        </div>
+        <?php if (! empty($profile['lrn'])): ?>
+          <div class="small"><span class="text-muted">LRN:</span> <?= esc((string) $profile['lrn']) ?></div>
+        <?php endif; ?>
+      </div>
+
+      <?php if ($enrollment): ?>
+        <div class="text-center" style="flex-shrink:0;">
+          <div class="text-muted small mb-1">Enrollment</div>
+          <?php
+            $eStatus = (string) ($enrollment['enrollment_status'] ?? '');
+            $eColor  = match ($eStatus) { 'Approved' => 'success', 'Pending' => 'warning', 'Rejected' => 'danger', default => 'secondary' };
+          ?>
+          <span class="badge bg-<?= $eColor ?>"><?= esc($eStatus ?: '—') ?></span>
+          <div class="small text-muted mt-1"><?= esc((string) ($enrollment['school_year'] ?? '')) ?></div>
+        </div>
+      <?php endif; ?>
+    </div>
+    <?php else: ?>
+      <div class="text-center text-white py-3">
+        <i class="fas fa-user-graduate fa-2x mb-2"></i>
+        <p class="mb-0">No child is linked to your account yet. Please contact the registrar.</p>
+      </div>
+    <?php endif; ?>
+
+    <?php if (count($linkedChildren) > 1): ?>
+      <hr style="border-color: rgba(255,255,255,0.25);">
+      <div class="d-flex flex-wrap gap-2 align-items-center">
+        <span class="small text-muted me-1">Linked Children:</span>
+        <?php foreach ($linkedChildren as $item): ?>
+          <?php $isPrimary = (int) ($item['is_primary'] ?? 0) === 1; ?>
+          <span class="child-pill <?= $isPrimary ? 'is-primary' : '' ?>">
+            <span class="avatar-circle"><?= esc(strtoupper(substr((string) ($item['first_name'] ?? 'C'), 0, 1))) ?></span>
+            <?= esc(trim((string) (($item['first_name'] ?? '') . ' ' . ($item['last_name'] ?? '')))) ?>
+            <?php if ($isPrimary): ?><i class="fas fa-star text-warning ms-1" title="Primary"></i><?php endif; ?>
+          </span>
         <?php endforeach; ?>
       </div>
+    <?php endif; ?>
+  </div>
+</div>
+
+<!-- ── Quick Stats ───────────────────────────────────────────────── -->
+<div class="row g-3 mb-3">
+  <div class="col-6 col-md-3">
+    <div class="card card-soft quick-stat-card quick-stat-card-attendance h-100 text-center">
+      <div class="card-body">
+        <div class="quick-stat-icon quick-stat-attendance"><i class="fas fa-calendar-check"></i></div>
+        <div class="fw-bold fs-4"><?= $attendanceRate !== null ? esc((string) $attendanceRate) . '%' : '—' ?></div>
+        <div class="small text-muted">Attendance</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card card-soft quick-stat-card quick-stat-card-subjects h-100 text-center">
+      <div class="card-body">
+        <div class="quick-stat-icon quick-stat-subjects"><i class="fas fa-book"></i></div>
+        <div class="fw-bold fs-4"><?= esc((string) $subjectCount) ?></div>
+        <div class="small text-muted">Subjects</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card card-soft quick-stat-card quick-stat-card-average h-100 text-center">
+      <div class="card-body">
+        <div class="quick-stat-icon quick-stat-average"><i class="fas fa-chart-line"></i></div>
+        <div class="fw-bold fs-4"><?= $averageGrade !== null ? esc(number_format($averageGrade, 2)) : '—' ?></div>
+        <div class="small text-muted">Average Grade</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card card-soft quick-stat-card quick-stat-card-reservations h-100 text-center">
+      <div class="card-body">
+        <div class="quick-stat-icon quick-stat-reservations"><i class="fas fa-bookmark"></i></div>
+        <div class="fw-bold fs-4"><?= esc((string) $reservationCount) ?></div>
+        <div class="small text-muted">Reservations</div>
+      </div>
     </div>
   </div>
 </div>
 
-<?php if ($parent): ?>
-  <div class="card card-soft mt-3">
-    <div class="card-body">
-      <h6 class="text-uppercase text-muted mb-3">Parent Info</h6>
-      <div class="row g-2">
-        <div class="col-md-4"><strong>Name:</strong> <?= esc((string) ($parent['full_name'] ?? 'N/A')) ?></div>
-        <div class="col-md-4"><strong>Contact:</strong> <?= esc((string) ($parent['contact_number'] ?? 'N/A')) ?></div>
-        <div class="col-md-4"><strong>Address:</strong> <?= esc((string) ($parent['address'] ?? 'N/A')) ?></div>
+<div class="row g-3 mb-3">
+  <div class="col-lg-7">
+    <!-- ── Class Assignment ──────────────────────────────────────── -->
+    <div class="card card-soft h-100">
+      <div class="card-body">
+        <h6 class="fw-semibold mb-3"><i class="fas fa-chalkboard text-primary me-2"></i>Class Assignment</h6>
+        <?php if ($child): ?>
+          <div class="row g-3 text-center">
+            <div class="col-6">
+              <div class="assign-icon assign-grade"><i class="fas fa-layer-group"></i></div>
+              <div class="fw-bold"><?= esc((string) ($child['grade_name'] ?? '—')) ?></div>
+              <div class="small text-muted">Grade Level</div>
+            </div>
+            <div class="col-6">
+              <div class="assign-icon assign-section"><i class="fas fa-users"></i></div>
+              <div class="fw-bold"><?= esc((string) ($child['section_name'] ?? '—')) ?></div>
+              <div class="small text-muted">Section</div>
+            </div>
+            <div class="col-6">
+              <div class="assign-icon assign-room"><i class="fas fa-door-open"></i></div>
+              <div class="fw-bold"><?= esc((string) ($child['room_name'] ?? '—')) ?></div>
+              <div class="small text-muted">Room</div>
+            </div>
+            <div class="col-6">
+              <div class="assign-icon assign-adviser"><i class="fas fa-chalkboard-user"></i></div>
+              <div class="fw-bold"><?= esc((string) ($adviserName ?? '—')) ?></div>
+              <div class="small text-muted">Adviser</div>
+            </div>
+          </div>
+        <?php else: ?>
+          <p class="text-muted small mb-0">No class assignment yet.</p>
+        <?php endif; ?>
       </div>
     </div>
   </div>
-<?php endif; ?>
 
-<?php if (! empty($linkedChildren)): ?>
-  <div class="card card-soft mt-3">
-    <div class="card-body">
-      <h6 class="text-uppercase text-muted mb-3">Linked Children</h6>
-      <?php foreach ($linkedChildren as $item): ?>
-        <span class="badge text-bg-light border me-1 mb-1">
-          <?= esc(trim((string) (($item['first_name'] ?? '') . ' ' . ($item['last_name'] ?? '')))) ?>
-          <?php if ((int) ($item['is_primary'] ?? 0) === 1): ?>(Primary)<?php endif; ?>
-        </span>
-      <?php endforeach; ?>
+  <div class="col-lg-5">
+    <!-- ── Announcements ──────────────────────────────────────────── -->
+    <div class="card card-soft h-100">
+      <div class="card-body">
+        <h6 class="fw-semibold mb-3"><i class="fas fa-bullhorn text-primary me-2"></i>Latest Announcements</h6>
+        <?php if (! empty($announcements)): ?>
+          <ul class="list-unstyled mb-0">
+            <?php foreach (array_slice($announcements, 0, 5) as $item): ?>
+              <li class="announcement-list-item d-flex align-items-start justify-content-between gap-2 border-bottom">
+                <span class="small">
+                  <i class="fas fa-circle text-primary" style="font-size:0.4rem;vertical-align:middle;"></i>
+                  <?= esc((string) ($item['title'] ?? 'Untitled')) ?>
+                </span>
+                <span class="text-muted flex-shrink-0" style="font-size:0.72rem;"><?= esc((string) ($item['posted_date'] ?? '')) ?></span>
+              </li>
+            <?php endforeach; ?>
+          </ul>
+        <?php else: ?>
+          <p class="text-muted small mb-0">No announcements yet.</p>
+        <?php endif; ?>
+        <div class="text-end mt-3">
+          <a href="<?= site_url('parent/announcements') ?>" class="small fw-semibold text-decoration-none">
+            View All <i class="fas fa-arrow-right ms-1"></i>
+          </a>
+        </div>
+      </div>
     </div>
   </div>
-<?php endif; ?>
+</div>
 
 <?php if ($child): ?>
-  <div class="card card-soft mt-3">
-    <div class="card-body">
-      <h6 class="text-uppercase text-muted mb-3">Child Information</h6>
-      <div class="row g-2">
-        <div class="col-md-4"><strong>Name:</strong> <?= esc(trim(($child['first_name'] ?? '') . ' ' . ($child['last_name'] ?? ''))) ?></div>
-        <div class="col-md-4"><strong>Grade:</strong> <?= esc((string) ($child['grade_name'] ?? 'N/A')) ?></div>
-        <div class="col-md-4"><strong>Section:</strong> <?= esc((string) ($child['section_name'] ?? 'N/A')) ?></div>
-      </div>
-    </div>
-  </div>
-<?php endif; ?>
+<script>
+document.getElementById('childPhotoInput').addEventListener('change', function () {
+  const file = this.files[0];
+  if (!file) return;
 
-<?php if ($enrollment): ?>
-  <div class="card card-soft mt-3">
-    <div class="card-body">
-      <h6 class="text-uppercase text-muted mb-3">Enrollment</h6>
-      <div class="row g-2">
-        <div class="col-md-4"><strong>School Year:</strong> <?= esc((string) ($enrollment['school_year'] ?? 'N/A')) ?></div>
-        <div class="col-md-4"><strong>Status:</strong> <?= esc((string) ($enrollment['enrollment_status'] ?? 'N/A')) ?></div>
-        <div class="col-md-4"><strong>Date:</strong> <?= esc((string) ($enrollment['enrollment_date'] ?? 'N/A')) ?></div>
-      </div>
-    </div>
-  </div>
+  const preview = document.getElementById('childPhotoPreview');
+  const placeholder = document.getElementById('childPhotoPlaceholder');
+  const submitBtn = document.getElementById('childPhotoSubmitBtn');
+
+  const reader = new FileReader();
+  reader.onload = function (e) {
+    preview.src = e.target.result;
+    preview.classList.remove('d-none');
+    if (placeholder) placeholder.classList.add('d-none');
+    submitBtn.classList.remove('d-none');
+  };
+  reader.readAsDataURL(file);
+});
+</script>
 <?php endif; ?>

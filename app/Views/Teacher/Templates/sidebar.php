@@ -1,6 +1,10 @@
 <?php
-$currentPath = trim(parse_url(current_url(), PHP_URL_PATH), '/');
-$currentPath = preg_replace('#^index\.php/#', '', $currentPath) ?? $currentPath;
+$sidebarAcademicContext = (new \App\Models\AcademicCalendarModel())->getContext();
+$sidebarSchoolYearChip = ($sidebarAcademicContext['has_active_school_year'] ?? false)
+  ? 'SY ' . $sidebarAcademicContext['school_year'] . (($sidebarAcademicContext['phase_label'] ?? null) !== null ? ' · ' . $sidebarAcademicContext['term_name'] . ' - ' . $sidebarAcademicContext['phase_label'] : '')
+  : 'No active school year set';
+
+$currentPath = trim(uri_string(), '/');
 $activeTab = (string) (service('request')->getGet('tab') ?? '');
 $activeMenu = isset($activeMenu) ? (string) $activeMenu : $activeTab;
 
@@ -32,15 +36,29 @@ $isGradeSubmission = preg_match('#^teacher/grades/submission(?:/index)?$#', $cur
 $isGradeReportCards = preg_match('#^teacher/grades/report-cards$#', $currentPath) === 1 || ($currentPath === 'teacher/grades' && ($gradeTab === 'report-cards' || $gradeTab === 'report_cards'));
 $isGrades = $activeMenu === 'grades' || $isGradeEncode || $isGradebook || $isGradeSummary || $isGradeSubmission || $isGradeReportCards;
 $isAttendance = $activeMenu === 'attendance' || preg_match('#^teacher/attendance#', $currentPath) === 1;
-$isAttendanceTake = preg_match('#^teacher/attendance(?:/take)?$#', $currentPath) === 1 || (preg_match('#^teacher/attendance#', $currentPath) === 1 && (string) (service('request')->getGet('attendance_tab') ?? 'take') === 'take');
-$isAttendanceSheet = preg_match('#^teacher/attendance/sheet$#', $currentPath) === 1 || (preg_match('#^teacher/attendance#', $currentPath) === 1 && (string) (service('request')->getGet('attendance_tab') ?? '') === 'sheet');
-$isAttendanceSummary = preg_match('#^teacher/attendance/summary$#', $currentPath) === 1 || (preg_match('#^teacher/attendance#', $currentPath) === 1 && (string) (service('request')->getGet('attendance_tab') ?? '') === 'summary');
-$isAttendanceReports = preg_match('#^teacher/attendance/reports$#', $currentPath) === 1 || (preg_match('#^teacher/attendance#', $currentPath) === 1 && (string) (service('request')->getGet('attendance_tab') ?? '') === 'reports');
-$isAttendanceAlerts = preg_match('#^teacher/attendance/alerts$#', $currentPath) === 1 || (preg_match('#^teacher/attendance#', $currentPath) === 1 && (string) (service('request')->getGet('attendance_tab') ?? '') === 'alerts');
+$isAttendanceBare = $currentPath === 'teacher/attendance';
+$isAttendanceTake = preg_match('#^teacher/attendance(?:/take)?$#', $currentPath) === 1 || ($isAttendanceBare && (string) (service('request')->getGet('attendance_tab') ?? 'take') === 'take');
+$isAttendanceSheet = preg_match('#^teacher/attendance/sheet$#', $currentPath) === 1 || ($isAttendanceBare && (string) (service('request')->getGet('attendance_tab') ?? '') === 'sheet');
+$isAttendanceSummary = preg_match('#^teacher/attendance/summary$#', $currentPath) === 1 || ($isAttendanceBare && (string) (service('request')->getGet('attendance_tab') ?? '') === 'summary');
+$isAttendanceReports = preg_match('#^teacher/attendance/reports$#', $currentPath) === 1 || ($isAttendanceBare && (string) (service('request')->getGet('attendance_tab') ?? '') === 'reports');
+$isAttendanceAlerts = preg_match('#^teacher/attendance/alerts$#', $currentPath) === 1 || ($isAttendanceBare && (string) (service('request')->getGet('attendance_tab') ?? '') === 'alerts');
+$isAttendanceRecordsMenu = $isAttendanceSheet || $isAttendanceSummary || $isAttendanceReports;
 $isReports = $activeMenu === 'reports' || preg_match('#^teacher/reports#', $currentPath) === 1;
 $isRoomInfo = $activeMenu === 'room-info' || preg_match('#^teacher/room-info#', $currentPath) === 1;
 $isNotifications = $activeMenu === 'notifications' || preg_match('#^teacher/notifications#', $currentPath) === 1;
 $isAccount = $activeMenu === 'account' || preg_match('#^teacher/account#', $currentPath) === 1;
+
+$sidebarTeacher = isset($teacher) && is_array($teacher) ? $teacher : [];
+$sidebarTeacherId = (int) ($sidebarTeacher['teacher_id'] ?? 0);
+$sidebarTeacherName = trim((string) (($sidebarTeacher['first_name'] ?? '') . ' ' . ($sidebarTeacher['last_name'] ?? '')));
+$sidebarTeacherEmail = (string) ($sidebarTeacher['email'] ?? '');
+
+$sidebarNotifications = [];
+if ($sidebarTeacherId > 0) {
+    $sidebarNotificationsModel = new \App\Models\Teacher_Models\NotificationsModel();
+    $sidebarNotifications = $sidebarNotificationsModel->getNotifications($sidebarTeacherId);
+}
+
 ?>
 
 <!-- Sidebar -->
@@ -101,10 +119,10 @@ $isAccount = $activeMenu === 'account' || preg_match('#^teacher/account#', $curr
                 </a>
                 <div class="collapse<?= (isset($isGrades) && $isGrades) ? ' show' : '' ?>" id="gradesMenu">
                   <ul class="nav nav-collapse">
-                    <li class="<?= (isset($isGradeEncode) && $isGradeEncode) ? 'active' : '' ?>"><a href="<?= esc($encodeGradesUrl) ?>"><span class="sub-item">Encode Grades</span></a></li>
                     <li class="<?= (isset($isGradebook) && $isGradebook) ? 'active' : '' ?>"><a href="<?= esc($gradebookUrl) ?>"><span class="sub-item">Gradebook</span></a></li>
-                    <li class="<?= (isset($isGradeSummary) && $isGradeSummary) ? 'active' : '' ?>"><a href="<?= esc($gradeSummaryUrl) ?>"><span class="sub-item">Grade Summary</span></a></li>
+                    <li class="<?= (isset($isGradeEncode) && $isGradeEncode) ? 'active' : '' ?>"><a href="<?= esc($encodeGradesUrl) ?>"><span class="sub-item">Encode Grades</span></a></li>
                     <li class="<?= (isset($isGradeSubmission) && $isGradeSubmission) ? 'active' : '' ?>"><a href="<?= esc($gradeSubmissionUrl) ?>"><span class="sub-item">Grade Submission</span></a></li>
+                    <li class="<?= (isset($isGradeSummary) && $isGradeSummary) ? 'active' : '' ?>"><a href="<?= esc($gradeSummaryUrl) ?>"><span class="sub-item">Reports</span></a></li>
                     <!-- <li class="<?= (isset($isGradeReportCards) && $isGradeReportCards) ? 'active' : '' ?>"><a href="<?= base_url('teacher/grades/report-cards') ?>"><span class="sub-item">Report Cards</span></a></li> -->
                   </ul>
                 </div>
@@ -119,10 +137,20 @@ $isAccount = $activeMenu === 'account' || preg_match('#^teacher/account#', $curr
                 <div class="collapse<?= (isset($isAttendance) && $isAttendance) ? ' show' : '' ?>" id="attendanceMenu">
                   <ul class="nav nav-collapse">
                     <li class="<?= (isset($isAttendanceTake) && $isAttendanceTake) ? 'active' : '' ?>"><a href="<?= base_url('teacher/attendance/take') ?>"><span class="sub-item">Take Attendance</span></a></li>
-                    <li class="<?= (isset($isAttendanceSheet) && $isAttendanceSheet) ? 'active' : '' ?>"><a href="<?= base_url('teacher/attendance/sheet') ?>"><span class="sub-item">Attendance Sheet</span></a></li>
-                    <li class="<?= (isset($isAttendanceSummary) && $isAttendanceSummary) ? 'active' : '' ?>"><a href="<?= base_url('teacher/attendance/summary') ?>"><span class="sub-item">Attendance Summary</span></a></li>
-                    <li class="<?= (isset($isAttendanceReports) && $isAttendanceReports) ? 'active' : '' ?>"><a href="<?= base_url('teacher/attendance/reports') ?>"><span class="sub-item">Attendance Reports</span></a></li>
-                    <li class="<?= (isset($isAttendanceAlerts) && $isAttendanceAlerts) ? 'active' : '' ?>"><a href="<?= base_url('teacher/attendance/alerts') ?>"><span class="sub-item">Attendance Alerts</span></a></li>
+                    <li class="submenu<?= $isAttendanceRecordsMenu ? ' active' : '' ?>">
+                      <a data-bs-toggle="collapse" href="#attendanceRecordsMenu" aria-expanded="<?= $isAttendanceRecordsMenu ? 'true' : 'false' ?>">
+                        <span class="sub-item">Attendance Records</span>
+                        <span class="caret"></span>
+                      </a>
+                      <div class="collapse<?= $isAttendanceRecordsMenu ? ' show' : '' ?>" id="attendanceRecordsMenu">
+                        <ul class="nav nav-collapse subnav">
+                          <li class="<?= (isset($isAttendanceSheet) && $isAttendanceSheet) ? 'active' : '' ?>"><a href="<?= base_url('teacher/attendance/sheet') ?>"><span class="sub-item">Sheet</span></a></li>
+                          <li class="<?= (isset($isAttendanceSummary) && $isAttendanceSummary) ? 'active' : '' ?>"><a href="<?= base_url('teacher/attendance/summary') ?>"><span class="sub-item">Summary</span></a></li>
+                          <li class="<?= (isset($isAttendanceReports) && $isAttendanceReports) ? 'active' : '' ?>"><a href="<?= base_url('teacher/attendance/reports') ?>"><span class="sub-item">Reports</span></a></li>
+                        </ul>
+                      </div>
+                    </li>
+                    <li class="<?= (isset($isAttendanceAlerts) && $isAttendanceAlerts) ? 'active' : '' ?>"><a href="<?= base_url('teacher/attendance/alerts') ?>"><span class="sub-item">Alerts</span></a></li>
                   </ul>
                 </div>
               </li>
@@ -150,19 +178,11 @@ $isAccount = $activeMenu === 'account' || preg_match('#^teacher/account#', $curr
                 </a>
               </li>
 
-              <li class="nav-item<?= (isset($isNotifications) && $isNotifications) ? ' active submenu' : '' ?>">
-                <a data-bs-toggle="collapse" href="#notifMenu" aria-expanded="<?= (isset($isNotifications) && $isNotifications) ? 'true' : 'false' ?>">
+              <li class="nav-item<?= (isset($isNotifications) && $isNotifications) ? ' active' : '' ?>">
+                <a href="<?= base_url('teacher/notifications') ?>">
                   <i class="fas fa-bell"></i>
                   <p>Notifications</p>
-                  <span class="caret"></span>
                 </a>
-                <div class="collapse<?= (isset($isNotifications) && $isNotifications) ? ' show' : '' ?>" id="notifMenu">
-                  <ul class="nav nav-collapse">
-                    <li class="<?= (isset($isNotifications) && $isNotifications) ? 'active' : '' ?>"><a href="<?= base_url('teacher/notifications') ?>"><span class="sub-item">All Notifications</span></a></li>
-                    <li class="<?= (isset($isNotifications) && $isNotifications) ? 'active' : '' ?>"><a href="<?= base_url('teacher/notifications/announcements') ?>"><span class="sub-item">Announcements</span></a></li>
-                    <li class="<?= (isset($isNotifications) && $isNotifications) ? 'active' : '' ?>"><a href="<?= base_url('teacher/notifications/alerts') ?>"><span class="sub-item">Alerts</span></a></li>
-                  </ul>
-                </div>
               </li>
 
               <li class="nav-item<?= (isset($isAccount) && $isAccount) ? ' active submenu' : '' ?>">
@@ -234,8 +254,8 @@ $isAccount = $activeMenu === 'account' || preg_match('#^teacher/account#', $curr
                 </div>
               </nav>
 
-              <span class="d-none d-lg-inline-block topbar-school-chip me-3">
-                SY 2026-2027 Enrollment Window Open
+              <span class="d-none d-lg-inline-block topbar-school-chip ms-3 me-3">
+                <?= esc($sidebarSchoolYearChip) ?>
               </span>
 
               <ul class="navbar-nav topbar-nav ms-md-auto align-items-center">
@@ -268,97 +288,6 @@ $isAccount = $activeMenu === 'account' || preg_match('#^teacher/account#', $curr
                   <a
                     class="nav-link dropdown-toggle"
                     href="#"
-                    id="messageDropdown"
-                    role="button"
-                    data-bs-toggle="dropdown"
-                    aria-haspopup="true"
-                    aria-expanded="false"
-                  >
-                    <i class="fa fa-envelope"></i>
-                  </a>
-                  <ul
-                    class="dropdown-menu messages-notif-box animated fadeIn"
-                    aria-labelledby="messageDropdown"
-                  >
-                    <li>
-                      <div
-                        class="dropdown-title d-flex justify-content-between align-items-center"
-                      >
-                        School Messages
-                        <a href="#" class="small">Mark all as read</a>
-                      </div>
-                    </li>
-                    <li>
-                      <div class="message-notif-scroll scrollbar-outer">
-                        <div class="notif-center">
-                          <a href="#">
-                            <div class="notif-img">
-                              <img
-                                src="<?= base_url('assets/')?>img/jm_denis.jpg"
-                                alt="Img Profile"
-                              />
-                            </div>
-                            <div class="notif-content">
-                              <span class="subject">Admissions Office</span>
-                              <span class="block"> 12 new applicants need review. </span>
-                              <span class="time">5 minutes ago</span>
-                            </div>
-                          </a>
-                          <a href="#">
-                            <div class="notif-img">
-                              <img
-                                src="<?= base_url('assets/')?>img/chadengle.jpg"
-                                alt="Img Profile"
-                              />
-                            </div>
-                            <div class="notif-content">
-                              <span class="subject">Guidance Office</span>
-                              <span class="block"> Please update section advisories. </span>
-                              <span class="time">12 minutes ago</span>
-                            </div>
-                          </a>
-                          <a href="#">
-                            <div class="notif-img">
-                              <img
-                                src="<?= base_url('assets/')?>img/mlane.jpg"
-                                alt="Img Profile"
-                              />
-                            </div>
-                            <div class="notif-content">
-                              <span class="subject">Principal</span>
-                              <span class="block">
-                                Faculty meeting starts at 3:30 PM.
-                              </span>
-                              <span class="time">12 minutes ago</span>
-                            </div>
-                          </a>
-                          <a href="#">
-                            <div class="notif-img">
-                              <img
-                                src="<?= base_url('assets/')?>img/talha.jpg"
-                                alt="Img Profile"
-                              />
-                            </div>
-                            <div class="notif-content">
-                              <span class="subject">Library</span>
-                              <span class="block"> 8 books are due for return today. </span>
-                              <span class="time">17 minutes ago</span>
-                            </div>
-                          </a>
-                        </div>
-                      </div>
-                    </li>
-                    <li>
-                      <a class="see-all" href="javascript:void(0);"
-                        >Open inbox<i class="fa fa-angle-right"></i>
-                      </a>
-                    </li>
-                  </ul>
-                </li>
-                <li class="nav-item topbar-icon dropdown hidden-caret">
-                  <a
-                    class="nav-link dropdown-toggle"
-                    href="#"
                     id="notifDropdown"
                     role="button"
                     data-bs-toggle="dropdown"
@@ -366,7 +295,9 @@ $isAccount = $activeMenu === 'account' || preg_match('#^teacher/account#', $curr
                     aria-expanded="false"
                   >
                     <i class="fa fa-bell"></i>
-                    <span class="notification">4</span>
+                    <?php if (! empty($sidebarNotifications)): ?>
+                      <span class="notification"><?= esc((string) count($sidebarNotifications)) ?></span>
+                    <?php endif; ?>
                   </a>
                   <ul
                     class="dropdown-menu notif-box animated fadeIn"
@@ -374,60 +305,37 @@ $isAccount = $activeMenu === 'account' || preg_match('#^teacher/account#', $curr
                   >
                     <li>
                       <div class="dropdown-title">
-                        You have 4 school notifications
+                        <?= count($sidebarNotifications) > 0
+                          ? 'You have ' . count($sidebarNotifications) . ' notification' . (count($sidebarNotifications) === 1 ? '' : 's')
+                          : 'No pending notifications' ?>
                       </div>
                     </li>
                     <li>
                       <div class="notif-scroll scrollbar-outer">
                         <div class="notif-center">
-                          <a href="#">
-                            <div class="notif-icon notif-primary">
-                              <i class="fa fa-user-plus"></i>
-                            </div>
-                            <div class="notif-content">
-                              <span class="block"> 25 students pre-enrolled today </span>
-                              <span class="time">5 minutes ago</span>
-                            </div>
-                          </a>
-                          <a href="#">
-                            <div class="notif-icon notif-success">
-                              <i class="fa fa-comment"></i>
-                            </div>
-                            <div class="notif-content">
-                              <span class="block">
-                                Grade 10 attendance report is ready
-                              </span>
-                              <span class="time">12 minutes ago</span>
-                            </div>
-                          </a>
-                          <a href="#">
-                            <div class="notif-img">
-                              <img
-                                src="<?= base_url('assets/')?>img/profile2.jpg"
-                                alt="Img Profile"
-                              />
-                            </div>
-                            <div class="notif-content">
-                              <span class="block">
-                                Cashier recorded payment OR-2026-0481
-                              </span>
-                              <span class="time">12 minutes ago</span>
-                            </div>
-                          </a>
-                          <a href="#">
-                            <div class="notif-icon notif-danger">
-                              <i class="fa fa-heart"></i>
-                            </div>
-                            <div class="notif-content">
-                              <span class="block"> Backup completed successfully </span>
-                              <span class="time">17 minutes ago</span>
-                            </div>
-                          </a>
+                          <?php if (empty($sidebarNotifications)): ?>
+                            <a href="javascript:void(0);">
+                              <div class="notif-content">
+                                <span class="block">You're all caught up.</span>
+                              </div>
+                            </a>
+                          <?php else: ?>
+                            <?php foreach ($sidebarNotifications as $notificationText): ?>
+                              <a href="<?= base_url('teacher/notifications') ?>">
+                                <div class="notif-icon notif-primary">
+                                  <i class="fa fa-info-circle"></i>
+                                </div>
+                                <div class="notif-content">
+                                  <span class="block"><?= esc((string) $notificationText) ?></span>
+                                </div>
+                              </a>
+                            <?php endforeach; ?>
+                          <?php endif; ?>
                         </div>
                       </div>
                     </li>
                     <li>
-                      <a class="see-all" href="javascript:void(0);"
+                      <a class="see-all" href="<?= base_url('teacher/notifications') ?>"
                         >View notification center<i class="fa fa-angle-right"></i>
                       </a>
                     </li>
@@ -528,7 +436,7 @@ $isAccount = $activeMenu === 'account' || preg_match('#^teacher/account#', $curr
                     </div>
                     <span class="profile-username">
                       <span class="op-7">Hi,</span>
-                      <span class="fw-bold">Registrar</span>
+                      <span class="fw-bold"><?= esc($sidebarTeacherName !== '' ? $sidebarTeacherName : 'Teacher') ?></span>
                     </span>
                   </a>
                   <ul class="dropdown-menu dropdown-user animated fadeIn">
@@ -543,10 +451,10 @@ $isAccount = $activeMenu === 'account' || preg_match('#^teacher/account#', $curr
                             />
                           </div>
                           <div class="u-text">
-                            <h4>Registrar Office</h4>
-                            <p class="text-muted">registrar@acadify.edu</p>
+                            <h4><?= esc($sidebarTeacherName !== '' ? $sidebarTeacherName : 'Teacher') ?></h4>
+                            <p class="text-muted"><?= esc($sidebarTeacherEmail !== '' ? $sidebarTeacherEmail : 'N/A') ?></p>
                             <a
-                              href="#"
+                              href="<?= base_url('teacher/account/profile') ?>"
                               class="btn btn-xs btn-secondary btn-sm"
                               >Open Profile</a
                             >
@@ -555,13 +463,12 @@ $isAccount = $activeMenu === 'account' || preg_match('#^teacher/account#', $curr
                       </li>
                       <li>
                         <div class="dropdown-divider"></div>
-                        <a class="dropdown-item" href="#">My Profile</a>
-                        <a class="dropdown-item" href="#">Notifications</a>
-                        <a class="dropdown-item" href="#">Inbox</a>
+                        <a class="dropdown-item" href="<?= base_url('teacher/account/profile') ?>">My Profile</a>
+                        <a class="dropdown-item" href="<?= base_url('teacher/notifications') ?>">Notifications</a>
                         <div class="dropdown-divider"></div>
-                        <a class="dropdown-item" href="#">Account Settings</a>
+                        <a class="dropdown-item" href="<?= base_url('teacher/account/change-password') ?>">Account Settings</a>
                         <div class="dropdown-divider"></div>
-                        <a class="dropdown-item" href="#">Logout</a>
+                        <a class="dropdown-item" href="<?= base_url('auth/logout') ?>">Logout</a>
                       </li>
                     </div>
                   </ul>
@@ -571,3 +478,21 @@ $isAccount = $activeMenu === 'account' || preg_match('#^teacher/account#', $curr
           </nav>
           <!-- End Navbar -->
         </div>
+
+        <?php if (session()->getFlashdata('success')): ?>
+          <div class="container-fluid mt-3">
+            <div class="alert alert-success alert-dismissible fade show d-flex align-items-center gap-2" role="alert">
+              <i class="fas fa-check-circle"></i><?= esc((string) session()->getFlashdata('success')) ?>
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+          </div>
+        <?php endif; ?>
+
+        <?php if (session()->getFlashdata('error')): ?>
+          <div class="container-fluid mt-3">
+            <div class="alert alert-danger alert-dismissible fade show d-flex align-items-center gap-2" role="alert">
+              <i class="fas fa-exclamation-triangle"></i><?= esc((string) session()->getFlashdata('error')) ?>
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+          </div>
+        <?php endif; ?>

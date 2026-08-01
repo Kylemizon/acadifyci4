@@ -59,25 +59,6 @@ class AttendanceMonitoringModel extends Model
         return array_map(fn (array $row): array => $this->normalizeOverviewRow($row), $rows);
     }
 
-    public function getStatusCounts(string $search = '', string $date = '', int $gradeLevelId = 0): array
-    {
-        $counts = [
-            'Ongoing' => 0,
-            'Submitted' => 0,
-            'Approved' => 0,
-            'Rejected' => 0,
-        ];
-
-        foreach ($this->getOverviewRows($search, $date, $gradeLevelId) as $row) {
-            $label = (string) ($row['status_label'] ?? 'Ongoing');
-            if (isset($counts[$label])) {
-                $counts[$label]++;
-            }
-        }
-
-        return $counts;
-    }
-
     public function getGradeLevelOptions(): array
     {
         if (! $this->db->tableExists('grade_level_tbl')) {
@@ -153,13 +134,6 @@ class AttendanceMonitoringModel extends Model
 
     private function normalizeOverviewRow(array $row): array
     {
-        $teacherId = (int) ($row['teacher_id'] ?? 0);
-        $scheduleId = (int) ($row['schedule_id'] ?? 0);
-        $date = (string) ($row['attendance_date'] ?? '');
-
-        $statusLabel = $this->resolveStatusLabel((string) ($row['status'] ?? 'Draft'), $teacherId, $scheduleId, $date);
-        $actionLabel = in_array($statusLabel, ['Submitted', 'Rejected'], true) ? 'Review' : 'View';
-
         return [
             'submission_id' => (int) ($row['submission_id'] ?? 0),
             'teacher_name' => trim((string) (($row['first_name'] ?? '') . ' ' . ($row['last_name'] ?? ''))),
@@ -167,9 +141,9 @@ class AttendanceMonitoringModel extends Model
             'grade_name' => (string) ($row['grade_name'] ?? ''),
             'section_name' => (string) ($row['section_name'] ?? ''),
             'attendance_date' => (string) ($row['attendance_date'] ?? ''),
-            'status_label' => $statusLabel,
-            'status_badge' => $this->statusBadge($statusLabel),
-            'action_label' => $actionLabel,
+            'status_label' => 'Submitted',
+            'status_badge' => $this->statusBadge('Submitted'),
+            'action_label' => 'View',
         ];
     }
 

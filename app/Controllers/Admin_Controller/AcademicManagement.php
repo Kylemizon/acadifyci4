@@ -3,6 +3,7 @@
 namespace App\Controllers\Admin_Controller;
 
 use App\Controllers\BaseController;
+use App\Models\AcademicCalendarModel;
 use App\Models\Admin_Models\AcademicManagementModel;
 
 class AcademicManagement extends BaseController
@@ -18,19 +19,34 @@ class AcademicManagement extends BaseController
     {
         $activeGradeTab = (int) ($this->request->getGet('grade_tab') ?? 0);
 
+        $gradeLevels = $this->model->getGradeLevels();
+        $subjects = $this->model->getSubjects();
+        $sections = $this->model->getSections();
+        $schedules = $this->model->getSchedules();
+        $adviserAssignedKeys = $this->model->getActiveAdviserAssignmentKeys();
+
         $data = [
             'activeGradeTab' => $activeGradeTab,
             'gradeLevelsWithContent' => $this->model->getGradeLevelsWithSubjectsAndSections(),
-            'gradeLevels' => $this->model->getGradeLevels(),
+            'gradeLevels' => $gradeLevels,
             'teachers' => $this->model->getTeacherOptions(),
-            'subjects' => $this->model->getSubjects(),
-            'sections' => $this->model->getSections(),
-            'schedules' => $this->model->getSchedules(),
+            'subjects' => $subjects,
+            'sections' => $sections,
+            'schedules' => $schedules,
             'rooms' => $this->model->getRooms(),
             'adviserAssignments' => $this->model->getAdviserAssignments(),
-            'adviserAssignedKeys' => $this->model->getActiveAdviserAssignmentKeys(),
+            'adviserAssignedKeys' => $adviserAssignedKeys,
             'supportsAdviserAssignment' => $this->model->supportsAdviserAssignment(),
             'defaultSchoolYear' => $this->getDefaultSchoolYear(),
+            'hasActiveSchoolYear' => (new AcademicCalendarModel())->hasActiveSchoolYear(),
+            'summary' => [
+                'gradeLevels' => count($gradeLevels),
+                'subjects' => count($subjects),
+                'sections' => count($sections),
+                'schedules' => count($schedules),
+                'sectionsWithAdviser' => count($adviserAssignedKeys),
+                'sectionsWithoutAdviser' => max(0, count($sections) - count($adviserAssignedKeys)),
+            ],
         ];
 
         return view('Admin/Templates/header')
@@ -80,6 +96,10 @@ class AcademicManagement extends BaseController
 
     public function storeSection()
     {
+        if (! (new AcademicCalendarModel())->hasActiveSchoolYear()) {
+            return $this->redirectWithError('overview', 'No active school year — activate one before creating sections.');
+        }
+
         $sectionName = trim((string) $this->request->getPost('section_name'));
         $gradeLevelId = (int) $this->request->getPost('grade_level_id');
         $roomId = (int) $this->request->getPost('room_id');
@@ -176,6 +196,10 @@ class AcademicManagement extends BaseController
 
     public function storeSchedule()
     {
+        if (! (new AcademicCalendarModel())->hasActiveSchoolYear()) {
+            return $this->redirectWithError('overview', 'No active school year — activate one before creating class schedules.');
+        }
+
         $payload = $this->buildSchedulePayload();
         if ($payload === null) {
             return $this->redirectWithError('overview', 'All schedule fields are required.');
@@ -262,6 +286,14 @@ class AcademicManagement extends BaseController
         $term = trim((string) ($this->request->getPost('term') ?? ''));
         $isAjax = $this->request->isAJAX();
 
+        if (! (new AcademicCalendarModel())->hasActiveSchoolYear()) {
+            $message = 'No active school year — activate one before assigning advisers.';
+
+            return $isAjax
+                ? $this->response->setJSON(['success' => false, 'message' => $message])
+                : $this->redirectWithError('overview', $message);
+        }
+
         if ($teacherId <= 0 || $sectionId <= 0 || $schoolYear === '') {
             $message = 'All adviser assignment fields are required.';
 
@@ -329,8 +361,19 @@ class AcademicManagement extends BaseController
         return $this->redirectWithSuccess('overview', 'Adviser assignment removed.');
     }
 
+    /**
+     * Prefers the Academic Calendar's Active school year (the real source
+     * of truth); falls back to a date-based guess for schools that haven't
+     * configured the calendar yet.
+     */
     private function getDefaultSchoolYear(): string
     {
+        $active = (new AcademicCalendarModel())->getActiveSchoolYear();
+        $activeSchoolYear = trim((string) ($active['school_year'] ?? ''));
+        if ($activeSchoolYear !== '') {
+            return $activeSchoolYear;
+        }
+
         $year = (int) date('Y');
 
         return $year . '-' . ($year + 1);

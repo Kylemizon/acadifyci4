@@ -3,7 +3,10 @@
 namespace App\Controllers\Student_Controller;
 
 use App\Controllers\BaseController;
+use App\Models\Student_Models\AnnouncementsModel;
+use App\Models\Student_Models\BookReservationModel;
 use App\Models\Student_Models\DashboardModel;
+use App\Models\Student_Models\PaymentBillingModel;
 
 class Home extends BaseController
 {
@@ -12,6 +15,7 @@ class Home extends BaseController
         $model = new DashboardModel();
         $student = $model->getStudentByUserId((int) session()->get('user_id'));
         $studentId = (int) ($student['student_id'] ?? 0);
+        $studentGradeLevelId = (int) ($student['grade_level_id'] ?? 0);
 
         return $this->renderPage(
             $model,
@@ -38,6 +42,9 @@ class Home extends BaseController
                 'enrollment'       => $studentId > 0 ? $model->getLatestEnrollment($studentId) : null,
                 'attendanceSummary'=> $studentId > 0 ? $model->getAttendanceSummary($studentId) : [],
                 'announcements'    => $model->getAnnouncements(),
+                'grades'           => $studentId > 0 ? $model->getGradeRows($studentId) : [],
+                'subjectCount'     => $model->getSubjectCountForGrade($studentGradeLevelId),
+                'reservationCount' => $studentId > 0 ? (new BookReservationModel())->getActiveReservationCountForStudent($studentId) : 0,
             ]
         );
     }
@@ -249,7 +256,19 @@ class Home extends BaseController
     public function bookReservation()
     {
         $model = new DashboardModel();
+        $bookModel = new BookReservationModel();
         $student = $model->getStudentByUserId((int) session()->get('user_id'));
+        $studentId = (int) ($student['student_id'] ?? 0);
+        $studentGradeLevelId = (int) ($student['grade_level_id'] ?? 0);
+
+        $gradeLevelId = (int) ($this->request->getGet('grade') ?? 0);
+
+        if ($gradeLevelId > 0 && $gradeLevelId !== $studentGradeLevelId) {
+            return redirect()->to(site_url('student/book-reservation'))
+                ->with('error', 'You can only view and reserve books for your own grade level.');
+        }
+
+        $selectedGrade = $gradeLevelId > 0 ? $bookModel->getGradeLevelById($gradeLevelId) : null;
 
         return $this->renderPage(
             $model,
@@ -268,14 +287,57 @@ class Home extends BaseController
             ],
             [
                 'student' => $student,
+                'gradeLevels' => $bookModel->getGradeLevelSummaries(),
+                'selectedGrade' => $selectedGrade,
+                'books' => $selectedGrade !== null ? $bookModel->getBooksByGrade($gradeLevelId) : [],
+                'myReservations' => $studentId > 0 ? $bookModel->getMyReservations($studentId) : [],
             ]
         );
+    }
+
+    public function reserveBook()
+    {
+        $bookId = (int) ($this->request->getPost('book_id') ?? 0);
+        $gradeLevelId = (int) ($this->request->getPost('grade_level_id') ?? 0);
+        $redirectUrl = site_url('student/book-reservation') . ($gradeLevelId > 0 ? '?grade=' . $gradeLevelId : '');
+
+        $model = new DashboardModel();
+        $student = $model->getStudentByUserId((int) session()->get('user_id'));
+        $studentId = (int) ($student['student_id'] ?? 0);
+        $studentGradeLevelId = (int) ($student['grade_level_id'] ?? 0);
+
+        if ($studentId <= 0 || $bookId <= 0) {
+            return redirect()->to($redirectUrl)->with('error', 'Unable to process your reservation.');
+        }
+
+        $bookModel = new BookReservationModel();
+        $book = $bookModel->getBookById($bookId);
+
+        if ($book === null || $studentGradeLevelId <= 0 || (int) ($book['grade_level_id'] ?? 0) !== $studentGradeLevelId) {
+            return redirect()->to($redirectUrl)->with('error', 'You can only reserve books for your own grade level.');
+        }
+
+        $performedBy = (int) (session()->get('user_id') ?? 0);
+
+        $result = $bookModel->reserveBook($studentId, $bookId, $performedBy > 0 ? $performedBy : null);
+
+        if (! ($result['ok'] ?? false)) {
+            return redirect()->to($redirectUrl)->with('error', (string) ($result['error'] ?? 'Unable to process your reservation.'));
+        }
+
+        $reservationId = (int) $result['reservation_id'];
+        (new PaymentBillingModel())->syncReservationBillingItem($studentId, $reservationId);
+
+        return redirect()->to($redirectUrl)->with('success', 'Reservation Successful! Your reservation has been submitted.');
     }
 
     public function announcements()
     {
         $model = new DashboardModel();
         $student = $model->getStudentByUserId((int) session()->get('user_id'));
+        $studentId = (int) ($student['student_id'] ?? 0);
+
+        $announcementsModel = new AnnouncementsModel();
 
         return $this->renderPage(
             $model,
@@ -287,12 +349,127 @@ class Home extends BaseController
             ],
             [
                 'announcement_tbl',
+                'announcement_reads_tbl',
             ],
             [
                 'student' => $student,
-                'announcements' => $model->getAnnouncements(20),
+                'announcements' => $announcementsModel->getForStudent($studentId),
             ]
         );
+    }
+
+    public function announcementDetail(int $announcementId)
+    {
+        $model = new DashboardModel();
+        $student = $model->getStudentByUserId((int) session()->get('user_id'));
+        $studentId = (int) ($student['student_id'] ?? 0);
+
+        $announcementsModel = new AnnouncementsModel();
+        $announcement = $announcementsModel->getDetailForStudent($announcementId, $studentId);
+
+        if ($announcement === null) {
+            return $this->response->setStatusCode(404)->setJSON(['error' => 'Announcement not found.']);
+        }
+
+        $announcementsModel->markRead($studentId, $announcementId);
+
+        $attachmentUrl = null;
+        if (trim((string) ($announcement['attachment_path'] ?? '')) !== '') {
+            $attachmentUrl = site_url('student/announcements/attachment/' . $announcementId);
+        }
+
+        $postedDate = (string) ($announcement['posted_date'] ?? '');
+        $postedTimestamp = $postedDate !== '' ? strtotime($postedDate) : false;
+
+        return $this->response->setJSON([
+            'announcement_id' => (int) $announcement['announcement_id'],
+            'title' => (string) ($announcement['title'] ?? ''),
+            'message' => (string) ($announcement['message'] ?? ''),
+            'category' => (string) ($announcement['category'] ?? 'General'),
+            'posted_by_username' => (string) ($announcement['posted_by_username'] ?? 'System'),
+            'posted_date' => $postedDate,
+            'posted_date_display' => $postedTimestamp !== false ? date('F j, Y \a\t g:i A', $postedTimestamp) : $postedDate,
+            'attachment_name' => trim((string) ($announcement['attachment_name'] ?? '')) !== ''
+                ? $announcement['attachment_name']
+                : basename((string) ($announcement['attachment_path'] ?? '')),
+            'attachment_url' => $attachmentUrl,
+        ]);
+    }
+
+    public function announcementAttachment(int $announcementId)
+    {
+        $model = new DashboardModel();
+        $student = $model->getStudentByUserId((int) session()->get('user_id'));
+        $studentId = (int) ($student['student_id'] ?? 0);
+
+        $announcementsModel = new AnnouncementsModel();
+        $announcement = $announcementsModel->getDetailForStudent($announcementId, $studentId);
+
+        $relativePath = trim((string) ($announcement['attachment_path'] ?? ''));
+        if ($announcement === null || $relativePath === '' || ! str_starts_with($relativePath, 'writable/uploads/announcements/')) {
+            return $this->response->setStatusCode(404)->setBody('Attachment not found.');
+        }
+
+        $absolutePath = FCPATH . ltrim($relativePath, '/\\');
+        $resolvedPath = realpath($absolutePath);
+        $uploadRoot = realpath(WRITEPATH . 'uploads/announcements');
+
+        if ($resolvedPath === false || $uploadRoot === false || ! str_starts_with($resolvedPath, $uploadRoot) || ! is_file($resolvedPath)) {
+            return $this->response->setStatusCode(404)->setBody('Attachment not found.');
+        }
+
+        $mimeType = $this->detectAttachmentMimeType($resolvedPath);
+        $fileName = trim((string) ($announcement['attachment_name'] ?? '')) !== ''
+            ? (string) $announcement['attachment_name']
+            : basename($resolvedPath);
+
+        return $this->response
+            ->setHeader('Content-Type', $mimeType)
+            ->setHeader('Content-Disposition', 'inline; filename="' . $fileName . '"')
+            ->setBody((string) file_get_contents($resolvedPath));
+    }
+
+    private function detectAttachmentMimeType(string $filePath): string
+    {
+        if (function_exists('mime_content_type')) {
+            $mimeType = (string) mime_content_type($filePath);
+            if ($mimeType !== '') {
+                return $mimeType;
+            }
+        }
+
+        if (function_exists('finfo_open')) {
+            $finfo = finfo_open(FILEINFO_MIME_TYPE);
+            if ($finfo !== false) {
+                $mimeType = (string) finfo_file($finfo, $filePath);
+                finfo_close($finfo);
+
+                if ($mimeType !== '') {
+                    return $mimeType;
+                }
+            }
+        }
+
+        $extension = strtolower((string) pathinfo($filePath, PATHINFO_EXTENSION));
+        $fallbackMap = [
+            'pdf' => 'application/pdf',
+            'jpg' => 'image/jpeg',
+            'jpeg' => 'image/jpeg',
+            'png' => 'image/png',
+            'gif' => 'image/gif',
+            'webp' => 'image/webp',
+            'txt' => 'text/plain',
+            'csv' => 'text/csv',
+            'doc' => 'application/msword',
+            'docx' => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+            'xls' => 'application/vnd.ms-excel',
+            'xlsx' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            'ppt' => 'application/vnd.ms-powerpoint',
+            'pptx' => 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+            'zip' => 'application/zip',
+        ];
+
+        return $fallbackMap[$extension] ?? 'application/octet-stream';
     }
 
     public function uploadPhoto()
@@ -452,6 +629,63 @@ class Home extends BaseController
             ->setHeader('Cache-Control', 'public, max-age=86400')
             ->setContentType($allowed[$ext])
             ->setBody((string) file_get_contents($path));
+    }
+
+    public function paymentBilling()
+    {
+        $model        = new DashboardModel();
+        $billingModel = new PaymentBillingModel();
+        $student      = $model->getStudentByUserId((int) session()->get('user_id'));
+        $studentId    = (int) ($student['student_id'] ?? 0);
+
+        $billing   = $studentId > 0 ? $billingModel->getBilling($studentId) : null;
+        $billingId = (int) ($billing['billing_id'] ?? 0);
+        $summary   = $billingModel->getBillingSummary($billing);
+
+        return $this->renderPage(
+            $model,
+            'payment-billing',
+            'Payment & Billing',
+            'View your tuition, miscellaneous fees, and book reservation billing status.',
+            [
+                'View billing summary',
+                'Track payment history',
+            ],
+            [
+                'student_billing_tbl',
+                'billing_items_tbl',
+                'billing_installments_tbl',
+                'payment_transactions_tbl',
+            ],
+            [
+                'student'         => $student,
+                'summary'         => $summary,
+                'categories'      => $billingModel->getCategoryBreakdown($billingId ?: null, $summary['paid_amount']),
+                'assessmentItems' => $billingModel->getAssessmentItems($billingId ?: null),
+                'installments'    => $billingModel->getInstallments($billingId ?: null),
+                'paymentHistory'  => $studentId > 0 ? $billingModel->getPaymentHistory($studentId) : [],
+                'reservationRows' => $studentId > 0 ? $billingModel->getReservationFeeRows($studentId) : [],
+            ]
+        );
+    }
+
+    public function viewReceipt(int $transactionId)
+    {
+        $model        = new DashboardModel();
+        $billingModel = new PaymentBillingModel();
+        $student      = $model->getStudentByUserId((int) session()->get('user_id'));
+        $studentId    = (int) ($student['student_id'] ?? 0);
+
+        $receipt = $studentId > 0 ? $billingModel->getReceiptById($studentId, $transactionId) : null;
+
+        if ($receipt === null) {
+            return redirect()->to(site_url('student/payment-billing'))->with('error', 'Receipt not found.');
+        }
+
+        return view('Student/Pages/payment_receipt', [
+            'receipt' => $receipt,
+            'student' => $student,
+        ]);
     }
 
     private function renderPage(

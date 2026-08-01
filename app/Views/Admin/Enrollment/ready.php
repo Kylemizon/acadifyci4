@@ -52,8 +52,12 @@ $checkMark = static function (mixed $value): string {
         <h3 class="fw-bold mb-1">Enrollment Form Preview</h3>
         <p class="text-muted mb-0">Phase 3: Review and print the enrollment form from earlier phases.</p>
       </div>
-      <div class="d-flex gap-2">
+      <div class="d-flex gap-2 flex-wrap">
         <a href="<?= base_url('admin/enrollment') ?>" class="btn btn-outline-secondary">Back to Enrollment Form</a>
+        <a href="<?= base_url('admin/enrollment?sibling_of=' . esc((string) ($record['enrollment_id'] ?? ''))) ?>"
+           class="btn btn-outline-success">
+          <i class="fas fa-user-plus me-1"></i>Enroll Another Child (Same Parent)
+        </a>
         <button type="button" class="btn btn-primary" onclick="printEnrollment();">Print / Save as PDF</button>
       </div>
     </div>

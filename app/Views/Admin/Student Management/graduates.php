@@ -9,12 +9,68 @@ $filters = $filters ?? ['search' => '', 'grade' => 0, 'section' => 0];
 
 <div class="container">
   <div class="page-inner">
-    <div class="page-header mb-3">
+    <div class="graduates-hero mb-4">
       <div>
-        <h3 class="fw-bold mb-1"><?= esc($title) ?></h3>
-        <p class="mb-0 text-muted"><?= esc($subtitle) ?></p>
+        <div class="text-uppercase fw-semibold small text-white-50 mb-2">Admin Student Directory</div>
+        <h3 class="fw-bold mb-2 text-white"><?= esc($title) ?></h3>
+        <p class="mb-0 text-white-75"><?= esc($subtitle) ?></p>
+      </div>
+      <div class="graduates-hero-chip">
+        <i class="fas fa-user-graduate me-2"></i> Admin has full student record access
       </div>
     </div>
+
+    <style>
+      .graduates-hero {
+        background: linear-gradient(135deg, #0f172a 0%, #334155 55%, #0891b2 100%);
+        color: #fff;
+        border-radius: 24px;
+        padding: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        box-shadow: 0 20px 48px rgba(15, 23, 42, 0.22);
+      }
+
+      .graduates-hero-chip {
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 999px;
+        padding: 0.8rem 1rem;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .student-avatar-sm {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #e9ecef;
+        flex-shrink: 0;
+      }
+
+      .student-avatar-sm img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .student-avatar-sm i {
+        color: #adb5bd;
+        font-size: 0.95rem;
+      }
+
+      .student-name-cell {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+      }
+    </style>
 
     <?php if (session()->getFlashdata('success')): ?>
       <div class="alert alert-success"><?= esc((string) session()->getFlashdata('success')) ?></div>
@@ -46,7 +102,7 @@ $filters = $filters ?? ['search' => '', 'grade' => 0, 'section' => 0];
               placeholder="Search name, grade, section"
             />
           </div>
-          <div class="col-6 col-md-3">
+          <div class="col-6 col-md-2">
             <select class="form-select" name="grade" id="gradeFilter">
               <option value="0">All Grades</option>
               <?php foreach ($gradeLevels as $grade): ?>
@@ -56,7 +112,7 @@ $filters = $filters ?? ['search' => '', 'grade' => 0, 'section' => 0];
               <?php endforeach; ?>
             </select>
           </div>
-          <div class="col-6 col-md-3">
+          <div class="col-6 col-md-2">
             <select class="form-select" name="section" id="sectionFilter">
               <option value="0">All Sections</option>
               <?php foreach ($sections as $section): ?>
@@ -70,9 +126,9 @@ $filters = $filters ?? ['search' => '', 'grade' => 0, 'section' => 0];
               <?php endforeach; ?>
             </select>
           </div>
-          <div class="col-12 col-md-2 d-grid d-md-flex gap-2">
-            <button class="btn btn-primary w-100" type="submit">Apply</button>
-            <a class="btn btn-light w-100" href="<?= base_url('admin/student-management/graduates') ?>">Reset</a>
+          <div class="col-12 col-md-4 d-grid d-md-flex gap-2">
+            <button class="btn btn-primary w-100 flex-md-fill" type="submit">Apply</button>
+            <a class="btn btn-outline-secondary w-100 flex-md-fill" href="<?= base_url('admin/student-management/graduates') ?>">Reset</a>
           </div>
         </form>
 
@@ -104,10 +160,22 @@ $filters = $filters ?? ['search' => '', 'grade' => 0, 'section' => 0];
                   $fullName = trim((string) ($graduate['first_name'] ?? '')) . $middleInitial . ' ' . trim((string) ($graduate['last_name'] ?? ''));
                   $graduationDate = trim((string) ($graduate['graduation_date'] ?? ''));
                   $honors = trim((string) ($graduate['honors'] ?? ''));
+                  $graduatePhoto = basename(trim((string) ($graduate['photo'] ?? '')));
                 ?>
                 <tr>
                   <td><?= esc((string) ($graduate['student_no'] ?? 'N/A')) ?></td>
-                  <td><?= esc(trim($fullName)) ?></td>
+                  <td>
+                    <div class="student-name-cell">
+                      <div class="student-avatar-sm">
+                        <?php if ($graduatePhoto !== ''): ?>
+                          <img src="<?= base_url('admin/enrollment/photo/' . rawurlencode($graduatePhoto)) ?>" alt="" />
+                        <?php else: ?>
+                          <i class="fas fa-user"></i>
+                        <?php endif; ?>
+                      </div>
+                      <span><?= esc(trim($fullName)) ?></span>
+                    </div>
+                  </td>
                   <td><?= esc((string) ($graduate['grade_name'] ?? 'N/A')) ?></td>
                   <td><?= esc((string) ($graduate['section_name'] ?? 'N/A')) ?></td>
                   <td><?= esc($graduationDate !== '' ? $graduationDate : 'N/A') ?></td>

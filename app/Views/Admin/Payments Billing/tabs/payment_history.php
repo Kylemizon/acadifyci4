@@ -5,9 +5,9 @@
     <div class="card shadow-none border h-100">
       <div class="card-body">
         <h5 class="fw-semibold mb-3">History Summary</h5>
-        <div class="d-flex justify-content-between mb-2"><span class="text-muted">Bills</span><strong><?= esc((string) ($billingSummary['studentBilling'] ?? 0)) ?></strong></div>
-        <div class="d-flex justify-content-between mb-2"><span class="text-muted">Payments</span><strong><?= esc((string) ($billingSummary['recordedPayments'] ?? 0)) ?></strong></div>
-        <div class="d-flex justify-content-between mb-2"><span class="text-muted">Outstanding</span><strong><?= esc((string) ($billingSummary['outstandingBalances'] ?? 0)) ?></strong></div>
+        <div class="d-flex justify-content-between mb-2"><span class="text-muted">Pending Payments</span><strong><?= esc((string) ($billingSummary['pendingPayments'] ?? 0)) ?></strong></div>
+        <div class="d-flex justify-content-between mb-2"><span class="text-muted">Paid Transactions</span><strong><?= esc((string) ($billingSummary['paidTransactions'] ?? 0)) ?></strong></div>
+        <div class="d-flex justify-content-between mb-2"><span class="text-muted">Overdue Payments</span><strong><?= esc((string) ($billingSummary['overduePayments'] ?? 0)) ?></strong></div>
         <div class="alert alert-info mb-0 mt-3">Use this tab as the audit trail for posted payments.</div>
       </div>
     </div>
@@ -28,7 +28,7 @@
             <tbody>
               <?php foreach ($recentTransactions as $transaction): ?>
                 <tr>
-                  <td><?= esc((string) ($transaction['payment_date'] ?? 'N/A')) ?></td>
+                  <td><?= esc(! empty($transaction['payment_date']) ? date('M d, Y', strtotime((string) $transaction['payment_date'])) : 'N/A') ?></td>
                   <td><?= esc(trim(($transaction['first_name'] ?? '') . ' ' . ($transaction['last_name'] ?? ''))) ?></td>
                   <td class="text-end">PHP <?= esc(number_format((float) ($transaction['amount'] ?? 0), 2)) ?></td>
                 </tr>

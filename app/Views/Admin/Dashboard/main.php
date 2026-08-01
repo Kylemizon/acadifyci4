@@ -1,17 +1,152 @@
+<?php
+$academicContext = is_array($academicContext ?? null) ? $academicContext : [];
+$upcomingMilestones = is_array($upcomingMilestones ?? null) ? $upcomingMilestones : [];
+?>
+<style>
+  .dash-hero {
+    background: linear-gradient(135deg, #0f172a 0%, #334155 55%, #0891b2 100%);
+    color: #fff;
+    border-radius: 24px;
+    padding: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    box-shadow: 0 20px 48px rgba(15, 23, 42, 0.22);
+  }
+
+  .dash-hero-chip {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    padding: 0.8rem 1rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .dash-milestone {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid #f1f5f9;
+  }
+
+  .dash-milestone:last-child { border-bottom: 0; }
+
+  .dash-milestone-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: rgba(8, 145, 178, 0.1);
+    color: #0891b2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .dash-milestone-icon.is-activity { background: rgba(251, 191, 36, 0.15); color: #b45309; }
+
+  .dash-milestone-label { font-weight: 600; color: #0f172a; font-size: 0.92rem; }
+  .dash-milestone-date { color: #64748b; font-size: 0.8rem; }
+
+  .dash-milestone-days {
+    margin-left: auto;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .dash-milestone-days .num { font-weight: 700; font-size: 1.1rem; color: #0f172a; line-height: 1; }
+  .dash-milestone-days .lbl { font-size: 0.68rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.03em; }
+</style>
 <div class="container">
           <div class="page-inner">
-            <div
-              class="d-flex align-items-left align-items-md-center flex-column flex-md-row pt-2 pb-4"
-            >
+            <div class="dash-hero mb-4">
               <div>
-                <h3 class="fw-bold mb-3">Dashboard</h3>
-                <h6 class="op-7 mb-2">Free Bootstrap 5 Admin Dashboard</h6>
+                <div class="text-uppercase fw-semibold small text-white-50 mb-2">Admin Overview</div>
+                <h3 class="fw-bold mb-2 text-white">Dashboard</h3>
+                <p class="mb-0 text-white-75">A quick snapshot of your school's current academic status and activity.</p>
               </div>
-              <div class="ms-md-auto py-2 py-md-0">
-                <a href="#" class="btn btn-label-info btn-round me-2">Manage</a>
-                <a href="#" class="btn btn-primary btn-round">Add Customer</a>
+              <div class="dash-hero-chip">
+                <i class="fas fa-shield-alt me-2"></i> Admin has full system access
               </div>
             </div>
+
+            <div class="card card-round mb-4">
+              <div class="card-body">
+                <div class="text-uppercase fw-semibold small text-muted mb-2">School Year</div>
+
+                <?php if ($academicContext['has_active_school_year'] ?? false): ?>
+                  <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+                    <div>
+                      <div class="fw-bold" style="font-size:1.3rem;"><?= esc((string) $academicContext['school_year']) ?></div>
+                      <div class="d-flex align-items-center gap-2 mt-1">
+                        <span style="width:10px;height:10px;border-radius:50%;background:#22c55e;display:inline-block;"></span>
+                        <span class="fw-semibold">Active</span>
+                      </div>
+                    </div>
+                    <div class="d-flex gap-4">
+                      <div class="text-center">
+                        <div class="text-muted small mb-1">Current Term</div>
+                        <div class="fw-bold" style="font-size:1.1rem;"><?= esc((string) ($academicContext['term_name'] ?? '—')) ?></div>
+                      </div>
+                      <div class="text-center">
+                        <div class="text-muted small mb-1">Phase</div>
+                        <div class="fw-bold" style="font-size:1.1rem;"><?= esc((string) ($academicContext['phase_label'] ?? '—')) ?></div>
+                      </div>
+                      <div class="text-center">
+                        <div class="text-muted small mb-1">Days Remaining</div>
+                        <div class="fw-bold" style="font-size:1.1rem;"><?= $academicContext['remaining_days'] !== null ? esc((string) $academicContext['remaining_days']) : '—' ?></div>
+                      </div>
+                      <a href="<?= base_url('admin/academic-calendar') ?>" class="btn btn-outline-primary btn-round align-self-center">Manage</a>
+                    </div>
+                  </div>
+                <?php else: ?>
+                  <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+                    <div>
+                      <div class="d-flex align-items-center gap-2">
+                        <span style="width:10px;height:10px;border-radius:50%;background:#ef4444;display:inline-block;"></span>
+                        <span class="fw-bold" style="font-size:1.1rem;">No Active School Year</span>
+                      </div>
+                      <div class="text-muted small mt-1">Enrollment, Attendance, Grades, and other academic modules are locked until one is activated.</div>
+                    </div>
+                    <div class="d-flex gap-2">
+                      <a href="<?= base_url('admin/academic-calendar') ?>" class="btn btn-outline-secondary btn-round">Create School Year</a>
+                      <a href="<?= base_url('admin/academic-calendar') ?>" class="btn btn-primary btn-round">Activate School Year</a>
+                    </div>
+                  </div>
+                <?php endif; ?>
+              </div>
+            </div>
+
+            <div class="card card-round mb-4">
+              <div class="card-body">
+                <div class="text-uppercase fw-semibold small text-muted mb-3">Calendar Activity</div>
+
+                <?php if (empty($upcomingMilestones)): ?>
+                  <div class="text-muted small">
+                    <?= ($academicContext['has_active_school_year'] ?? false) ? 'No upcoming block/term changes configured yet.' : 'Activate a school year to see upcoming calendar milestones here.' ?>
+                  </div>
+                <?php else: ?>
+                  <?php foreach ($upcomingMilestones as $milestone): ?>
+                    <?php $isActivity = ($milestone['type'] ?? 'block') === 'activity'; ?>
+                    <div class="dash-milestone">
+                      <div class="dash-milestone-icon<?= $isActivity ? ' is-activity' : '' ?>"><i class="<?= $isActivity ? 'fas fa-star' : 'far fa-calendar-alt' ?>"></i></div>
+                      <div>
+                        <div class="dash-milestone-label"><?= esc((string) $milestone['label']) ?></div>
+                        <div class="dash-milestone-date"><?= esc(date('F j, Y', strtotime((string) $milestone['date']))) ?></div>
+                      </div>
+                      <div class="dash-milestone-days">
+                        <div class="num"><?= (int) $milestone['days_until'] ?></div>
+                        <div class="lbl"><?= (int) $milestone['days_until'] === 1 ? 'day' : 'days' ?></div>
+                      </div>
+                    </div>
+                  <?php endforeach; ?>
+                <?php endif; ?>
+              </div>
+            </div>
+
             <div class="row">
               <div class="col-sm-6 col-md-3">
                 <div class="card card-stats card-round">

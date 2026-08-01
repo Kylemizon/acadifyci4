@@ -373,6 +373,16 @@ class StudentManagementModel extends Model
         }
         $row['requirement_uploads'] = $requirementUploads;
 
+        $studentUploadedFiles = [];
+        $credentialUploadDir = WRITEPATH . 'uploads/credentials/' . $studentId . '/';
+        if (is_dir($credentialUploadDir)) {
+            foreach ((array) glob($credentialUploadDir . '*') as $path) {
+                $code = pathinfo((string) $path, PATHINFO_FILENAME);
+                $studentUploadedFiles[$code] = basename((string) $path);
+            }
+        }
+        $row['student_uploaded_files'] = $studentUploadedFiles;
+
         $row['enrollment_form'] = [
             'student_type' => (string) ($row['student_type'] ?? 'N/A'),
             'nickname' => (string) ($row['nickname'] ?? 'N/A'),

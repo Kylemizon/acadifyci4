@@ -10,6 +10,7 @@ $pageMap = [
     'grades'           => 'Parent/Pages/grades',
     'book-reservation' => 'Parent/Pages/book_reservation',
     'announcements'    => 'Parent/Pages/announcements',
+    'payment-billing'  => 'Parent/Pages/payment_billing',
 ];
 
 $pageView = $pageMap[$activeMenu] ?? $pageMap['dashboard'];

@@ -1,0 +1,1516 @@
+ERROR - 2026-07-06 01:16:58 --> Unknown column 's.grade_level_id' in 'on clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != :s.status:
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC', [...], false)
+ 5 APPPATH\Models\Admin_Models\PaymentsBillingModel.php(20): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Admin_Controller\PaymentsBilling.php(20): App\Models\Admin_Models\PaymentsBillingModel->getStudentsForBilling()
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\PaymentsBilling->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\PaymentsBilling))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-06 01:16:58 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 's.grade_level_id' in 'on clause'
+[Method: GET, Route: admin/payments-billing]
+in SYSTEMPATH\Database\BaseConnection.php on line 724.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != :s.status:
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC', [...], false)
+ 2 APPPATH\Models\Admin_Models\PaymentsBillingModel.php(20): CodeIgniter\Database\BaseBuilder->get()
+ 3 APPPATH\Controllers\Admin_Controller\PaymentsBilling.php(20): App\Models\Admin_Models\PaymentsBillingModel->getStudentsForBilling()
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\PaymentsBilling->index()
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\PaymentsBilling))
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-06 01:16:58 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 's.grade_level_id' in 'on clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 310.
+ 1 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC')
+ 2 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != :s.status:
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC', [...], false)
+ 4 APPPATH\Models\Admin_Models\PaymentsBillingModel.php(20): CodeIgniter\Database\BaseBuilder->get()
+ 5 APPPATH\Controllers\Admin_Controller\PaymentsBilling.php(20): App\Models\Admin_Models\PaymentsBillingModel->getStudentsForBilling()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\PaymentsBilling->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\PaymentsBilling))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-06 01:16:58 --> [Caused by] mysqli_sql_exception: Unknown column 's.grade_level_id' in 'on clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != :s.status:
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC', [...], false)
+ 5 APPPATH\Models\Admin_Models\PaymentsBillingModel.php(20): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Admin_Controller\PaymentsBilling.php(20): App\Models\Admin_Models\PaymentsBillingModel->getStudentsForBilling()
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\PaymentsBilling->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\PaymentsBilling))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-06 06:08:44 --> Unknown column 's.grade_level_id' in 'on clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != :s.status:
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC', [...], false)
+ 5 APPPATH\Models\Admin_Models\PaymentsBillingModel.php(20): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Admin_Controller\PaymentsBilling.php(20): App\Models\Admin_Models\PaymentsBillingModel->getStudentsForBilling()
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\PaymentsBilling->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\PaymentsBilling))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-06 06:08:44 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 's.grade_level_id' in 'on clause'
+[Method: GET, Route: admin/payments-billing]
+in SYSTEMPATH\Database\BaseConnection.php on line 724.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != :s.status:
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC', [...], false)
+ 2 APPPATH\Models\Admin_Models\PaymentsBillingModel.php(20): CodeIgniter\Database\BaseBuilder->get()
+ 3 APPPATH\Controllers\Admin_Controller\PaymentsBilling.php(20): App\Models\Admin_Models\PaymentsBillingModel->getStudentsForBilling()
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\PaymentsBilling->index()
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\PaymentsBilling))
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-06 06:08:44 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 's.grade_level_id' in 'on clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 310.
+ 1 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC')
+ 2 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != :s.status:
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC', [...], false)
+ 4 APPPATH\Models\Admin_Models\PaymentsBillingModel.php(20): CodeIgniter\Database\BaseBuilder->get()
+ 5 APPPATH\Controllers\Admin_Controller\PaymentsBilling.php(20): App\Models\Admin_Models\PaymentsBillingModel->getStudentsForBilling()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\PaymentsBilling->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\PaymentsBilling))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-06 06:08:44 --> [Caused by] mysqli_sql_exception: Unknown column 's.grade_level_id' in 'on clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != :s.status:
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC', [...], false)
+ 5 APPPATH\Models\Admin_Models\PaymentsBillingModel.php(20): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Admin_Controller\PaymentsBilling.php(20): App\Models\Admin_Models\PaymentsBillingModel->getStudentsForBilling()
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\PaymentsBilling->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\PaymentsBilling))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-06 06:08:50 --> Unknown column 's.grade_level_id' in 'on clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != :s.status:
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC', [...], false)
+ 5 APPPATH\Models\Admin_Models\PaymentsBillingModel.php(20): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Admin_Controller\PaymentsBilling.php(20): App\Models\Admin_Models\PaymentsBillingModel->getStudentsForBilling()
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\PaymentsBilling->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\PaymentsBilling))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-06 06:08:50 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 's.grade_level_id' in 'on clause'
+[Method: GET, Route: admin/payments-billing]
+in SYSTEMPATH\Database\BaseConnection.php on line 724.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != :s.status:
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC', [...], false)
+ 2 APPPATH\Models\Admin_Models\PaymentsBillingModel.php(20): CodeIgniter\Database\BaseBuilder->get()
+ 3 APPPATH\Controllers\Admin_Controller\PaymentsBilling.php(20): App\Models\Admin_Models\PaymentsBillingModel->getStudentsForBilling()
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\PaymentsBilling->index()
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\PaymentsBilling))
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-06 06:08:50 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 's.grade_level_id' in 'on clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 310.
+ 1 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC')
+ 2 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != :s.status:
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC', [...], false)
+ 4 APPPATH\Models\Admin_Models\PaymentsBillingModel.php(20): CodeIgniter\Database\BaseBuilder->get()
+ 5 APPPATH\Controllers\Admin_Controller\PaymentsBilling.php(20): App\Models\Admin_Models\PaymentsBillingModel->getStudentsForBilling()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\PaymentsBilling->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\PaymentsBilling))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-06 06:08:50 --> [Caused by] mysqli_sql_exception: Unknown column 's.grade_level_id' in 'on clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != :s.status:
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC', [...], false)
+ 5 APPPATH\Models\Admin_Models\PaymentsBillingModel.php(20): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Admin_Controller\PaymentsBilling.php(20): App\Models\Admin_Models\PaymentsBillingModel->getStudentsForBilling()
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\PaymentsBilling->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\PaymentsBilling))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-06 06:08:55 --> Unknown column 's.grade_level_id' in 'on clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != :s.status:
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC', [...], false)
+ 5 APPPATH\Models\Admin_Models\PaymentsBillingModel.php(20): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Admin_Controller\PaymentsBilling.php(20): App\Models\Admin_Models\PaymentsBillingModel->getStudentsForBilling()
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\PaymentsBilling->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\PaymentsBilling))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-06 06:08:55 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 's.grade_level_id' in 'on clause'
+[Method: GET, Route: admin/payments-billing]
+in SYSTEMPATH\Database\BaseConnection.php on line 724.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != :s.status:
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC', [...], false)
+ 2 APPPATH\Models\Admin_Models\PaymentsBillingModel.php(20): CodeIgniter\Database\BaseBuilder->get()
+ 3 APPPATH\Controllers\Admin_Controller\PaymentsBilling.php(20): App\Models\Admin_Models\PaymentsBillingModel->getStudentsForBilling()
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\PaymentsBilling->index()
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\PaymentsBilling))
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-06 06:08:55 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 's.grade_level_id' in 'on clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 310.
+ 1 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC')
+ 2 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != :s.status:
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC', [...], false)
+ 4 APPPATH\Models\Admin_Models\PaymentsBillingModel.php(20): CodeIgniter\Database\BaseBuilder->get()
+ 5 APPPATH\Controllers\Admin_Controller\PaymentsBilling.php(20): App\Models\Admin_Models\PaymentsBillingModel->getStudentsForBilling()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\PaymentsBilling->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\PaymentsBilling))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-06 06:08:55 --> [Caused by] mysqli_sql_exception: Unknown column 's.grade_level_id' in 'on clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != :s.status:
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC', [...], false)
+ 5 APPPATH\Models\Admin_Models\PaymentsBillingModel.php(20): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Admin_Controller\PaymentsBilling.php(20): App\Models\Admin_Models\PaymentsBillingModel->getStudentsForBilling()
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\PaymentsBilling->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\PaymentsBilling))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-06 07:18:57 --> Column 'status' in field list is ambiguous
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = :status:
+ORDER BY `posted_date` DESC
+ LIMIT 5', [...], false)
+ 5 APPPATH\Models\Student_Models\DashboardModel.php(264): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Student_Controller\Home.php(40): App\Models\Student_Models\DashboardModel->getAnnouncements()
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Student_Controller\Home->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Student_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-06 07:19:14 --> Column 'status' in field list is ambiguous
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = :status:
+ORDER BY `posted_date` DESC
+ LIMIT 5', [...], false)
+ 5 APPPATH\Models\Student_Models\DashboardModel.php(264): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Student_Controller\Home.php(40): App\Models\Student_Models\DashboardModel->getAnnouncements()
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Student_Controller\Home->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Student_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-06 07:19:18 --> Column 'status' in field list is ambiguous
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = :status:
+ORDER BY `posted_date` DESC
+ LIMIT 5', [...], false)
+ 5 APPPATH\Models\Student_Models\DashboardModel.php(264): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Student_Controller\Home.php(40): App\Models\Student_Models\DashboardModel->getAnnouncements()
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Student_Controller\Home->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Student_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-06 07:21:33 --> Column 'status' in field list is ambiguous
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = :status:
+ORDER BY `posted_date` DESC
+ LIMIT 5', [...], false)
+ 5 APPPATH\Models\Student_Models\DashboardModel.php(264): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Student_Controller\Home.php(40): App\Models\Student_Models\DashboardModel->getAnnouncements()
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Student_Controller\Home->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Student_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-06 08:47:09 --> Column 'status' in field list is ambiguous
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = :status:
+ORDER BY `posted_date` DESC
+ LIMIT 5', [...], false)
+ 5 APPPATH\Models\Student_Models\DashboardModel.php(264): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Student_Controller\Home.php(41): App\Models\Student_Models\DashboardModel->getAnnouncements()
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Student_Controller\Home->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Student_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-06 08:47:09 --> Column 'status' in field list is ambiguous
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = :status:
+ORDER BY `posted_date` DESC
+ LIMIT 5', [...], false)
+ 5 APPPATH\Models\Student_Models\DashboardModel.php(264): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Student_Controller\Home.php(41): App\Models\Student_Models\DashboardModel->getAnnouncements()
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Student_Controller\Home->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Student_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-06 08:48:32 --> Column 'status' in field list is ambiguous
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = :status:
+ORDER BY `posted_date` DESC
+ LIMIT 5', [...], false)
+ 5 APPPATH\Models\Student_Models\DashboardModel.php(264): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Student_Controller\Home.php(41): App\Models\Student_Models\DashboardModel->getAnnouncements()
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Student_Controller\Home->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Student_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-06 08:50:31 --> Column 'status' in field list is ambiguous
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = :status:
+ORDER BY `posted_date` DESC
+ LIMIT 5', [...], false)
+ 5 APPPATH\Models\Student_Models\DashboardModel.php(264): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Student_Controller\Home.php(41): App\Models\Student_Models\DashboardModel->getAnnouncements()
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Student_Controller\Home->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Student_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-06 08:52:18 --> Column 'status' in field list is ambiguous
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = :status:
+ORDER BY `posted_date` DESC
+ LIMIT 5', [...], false)
+ 5 APPPATH\Models\Student_Models\DashboardModel.php(264): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Student_Controller\Home.php(41): App\Models\Student_Models\DashboardModel->getAnnouncements()
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Student_Controller\Home->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Student_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-06 08:52:31 --> Column 'status' in field list is ambiguous
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = :status:
+ORDER BY `posted_date` DESC
+ LIMIT 5', [...], false)
+ 5 APPPATH\Models\Student_Models\DashboardModel.php(264): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Student_Controller\Home.php(41): App\Models\Student_Models\DashboardModel->getAnnouncements()
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Student_Controller\Home->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Student_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-06 08:52:48 --> Column 'status' in field list is ambiguous
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = :status:
+ORDER BY `posted_date` DESC
+ LIMIT 5', [...], false)
+ 5 APPPATH\Models\Student_Models\DashboardModel.php(264): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Student_Controller\Home.php(41): App\Models\Student_Models\DashboardModel->getAnnouncements()
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Student_Controller\Home->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Student_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-06 08:52:49 --> Column 'status' in field list is ambiguous
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = :status:
+ORDER BY `posted_date` DESC
+ LIMIT 5', [...], false)
+ 5 APPPATH\Models\Student_Models\DashboardModel.php(264): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Student_Controller\Home.php(41): App\Models\Student_Models\DashboardModel->getAnnouncements()
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Student_Controller\Home->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Student_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-06 08:55:25 --> Column 'status' in field list is ambiguous
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = :status:
+ORDER BY `posted_date` DESC
+ LIMIT 5', [...], false)
+ 5 APPPATH\Models\Student_Models\DashboardModel.php(264): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Student_Controller\Home.php(41): App\Models\Student_Models\DashboardModel->getAnnouncements()
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Student_Controller\Home->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Student_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-06 08:55:25 --> Column 'status' in field list is ambiguous
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = :status:
+ORDER BY `posted_date` DESC
+ LIMIT 5', [...], false)
+ 5 APPPATH\Models\Student_Models\DashboardModel.php(264): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Student_Controller\Home.php(41): App\Models\Student_Models\DashboardModel->getAnnouncements()
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Student_Controller\Home->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Student_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-06 08:59:21 --> Column 'status' in field list is ambiguous
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = :status:
+ORDER BY `posted_date` DESC
+ LIMIT 5', [...], false)
+ 5 APPPATH\Models\Student_Models\DashboardModel.php(264): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Student_Controller\Home.php(41): App\Models\Student_Models\DashboardModel->getAnnouncements()
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Student_Controller\Home->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Student_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-06 08:59:22 --> Column 'status' in field list is ambiguous
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = :status:
+ORDER BY `posted_date` DESC
+ LIMIT 5', [...], false)
+ 5 APPPATH\Models\Student_Models\DashboardModel.php(264): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Student_Controller\Home.php(41): App\Models\Student_Models\DashboardModel->getAnnouncements()
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Student_Controller\Home->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Student_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-06 09:11:15 --> Column 'status' in field list is ambiguous
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = :status:
+ORDER BY `posted_date` DESC
+ LIMIT 5', [...], false)
+ 5 APPPATH\Models\Student_Models\DashboardModel.php(264): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Student_Controller\Home.php(41): App\Models\Student_Models\DashboardModel->getAnnouncements()
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Student_Controller\Home->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Student_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-06 09:11:15 --> Column 'status' in field list is ambiguous
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = :status:
+ORDER BY `posted_date` DESC
+ LIMIT 5', [...], false)
+ 5 APPPATH\Models\Student_Models\DashboardModel.php(264): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Views\Student\Templates\header.php(2): App\Models\Student_Models\DashboardModel->getAnnouncements(5)
+ 7 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Student\\Templates\\header.php')
+ 8 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 9 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Student/Templates/header', [], true)
+10 APPPATH\Views\Student\Dashboard\main.php(18): view('Student/Templates/header', [...])
+11 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Student\\Dashboard\\main.php')
+12 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+13 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Student/Dashboard/main', [], true)
+14 APPPATH\Controllers\Student_Controller\Home.php(509): view('Student/Dashboard/main', [...])
+15 APPPATH\Controllers\Student_Controller\Home.php(17): App\Controllers\Student_Controller\Home->renderPage(Object(App\Models\Student_Models\DashboardModel), 'dashboard', 'Dashboard', 'Overview of student information.', [...], [...], [...])
+16 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Student_Controller\Home->index()
+17 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Student_Controller\Home))
+18 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+19 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+20 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+21 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-06 09:11:23 --> Column 'status' in field list is ambiguous
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = :status:
+ORDER BY `posted_date` DESC
+ LIMIT 5', [...], false)
+ 5 APPPATH\Models\Student_Models\DashboardModel.php(264): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Student_Controller\Home.php(41): App\Models\Student_Models\DashboardModel->getAnnouncements()
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Student_Controller\Home->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Student_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-06 09:11:23 --> Column 'status' in field list is ambiguous
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = :status:
+ORDER BY `posted_date` DESC
+ LIMIT 5', [...], false)
+ 5 APPPATH\Models\Student_Models\DashboardModel.php(264): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Views\Student\Templates\header.php(2): App\Models\Student_Models\DashboardModel->getAnnouncements(5)
+ 7 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Student\\Templates\\header.php')
+ 8 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 9 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Student/Templates/header', [], true)
+10 APPPATH\Views\Student\Dashboard\main.php(18): view('Student/Templates/header', [...])
+11 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Student\\Dashboard\\main.php')
+12 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+13 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Student/Dashboard/main', [], true)
+14 APPPATH\Controllers\Student_Controller\Home.php(509): view('Student/Dashboard/main', [...])
+15 APPPATH\Controllers\Student_Controller\Home.php(17): App\Controllers\Student_Controller\Home->renderPage(Object(App\Models\Student_Models\DashboardModel), 'dashboard', 'Dashboard', 'Overview of student information.', [...], [...], [...])
+16 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Student_Controller\Home->index()
+17 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Student_Controller\Home))
+18 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+19 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+20 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+21 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-06 09:13:09 --> Column 'status' in field list is ambiguous
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 20', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 20')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 20')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = :status:
+ORDER BY `posted_date` DESC
+ LIMIT 20', [...], false)
+ 5 APPPATH\Models\Student_Models\DashboardModel.php(264): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Student_Controller\Home.php(325): App\Models\Student_Models\DashboardModel->getAnnouncements(20)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Student_Controller\Home->announcements()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Student_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-06 09:13:09 --> Column 'status' in field list is ambiguous
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = :status:
+ORDER BY `posted_date` DESC
+ LIMIT 5', [...], false)
+ 5 APPPATH\Models\Student_Models\DashboardModel.php(264): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Views\Student\Templates\header.php(2): App\Models\Student_Models\DashboardModel->getAnnouncements(5)
+ 7 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Student\\Templates\\header.php')
+ 8 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 9 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Student/Templates/header', [], true)
+10 APPPATH\Views\Student\Dashboard\main.php(18): view('Student/Templates/header', [...])
+11 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Student\\Dashboard\\main.php')
+12 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+13 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Student/Dashboard/main', [], true)
+14 APPPATH\Controllers\Student_Controller\Home.php(509): view('Student/Dashboard/main', [...])
+15 APPPATH\Controllers\Student_Controller\Home.php(312): App\Controllers\Student_Controller\Home->renderPage(Object(App\Models\Student_Models\DashboardModel), 'announcements', 'Announcements', 'View school updates and notices.', [...], [...], [...])
+16 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Student_Controller\Home->announcements()
+17 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Student_Controller\Home))
+18 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+19 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+20 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+21 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-06 09:15:09 --> Column 'status' in field list is ambiguous
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = :status:
+ORDER BY `posted_date` DESC
+ LIMIT 5', [...], false)
+ 5 APPPATH\Models\Student_Models\DashboardModel.php(264): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Config\Routes.php(12): App\Models\Student_Models\DashboardModel->getAnnouncements(5)
+ 7 SYSTEMPATH\CodeIgniter.php(872): CodeIgniter\Router\RouteCollection::{closure}()
+ 8 SYSTEMPATH\CodeIgniter.php(480): CodeIgniter\CodeIgniter->startController()
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-06 09:15:24 --> Column 'status' in field list is ambiguous
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = \'Published\'
+ORDER BY `posted_date` DESC
+ LIMIT 5')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `title`, `message`, `posted_date`, `audience`, `status`, `u`.`username` AS `posted_by_username`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+WHERE (audience = \'All\' OR FIND_IN_SET(\'Students\', audience) > 0)
+AND `status` = :status:
+ORDER BY `posted_date` DESC
+ LIMIT 5', [...], false)
+ 5 APPPATH\Models\Student_Models\DashboardModel.php(264): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Config\Routes.php(12): App\Models\Student_Models\DashboardModel->getAnnouncements(5)
+ 7 SYSTEMPATH\CodeIgniter.php(872): CodeIgniter\Router\RouteCollection::{closure}()
+ 8 SYSTEMPATH\CodeIgniter.php(480): CodeIgniter\CodeIgniter->startController()
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-06 09:51:50 --> Unknown column 'r.read_id IS NOT NULL' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `announcement_tbl`.`announcement_id`, `announcement_tbl`.`title`, `announcement_tbl`.`message`, `announcement_tbl`.`audience`, `announcement_tbl`.`posted_by`, `announcement_tbl`.`posted_date`, `announcement_tbl`.`attachment_path`, `announcement_tbl`.`attachment_name`, `u`.`username` AS `posted_by_username`, `announcement_tbl`.`category`, `r`.`read_id IS NOT NULL` AS `is_read`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+LEFT JOIN `announcement_reads_tbl` `r` ON `r`.`announcement_id` = `announcement_tbl`.`announcement_id` AND `r`.`student_id` = 4
+WHERE (announcement_tbl.audience = \'All\' OR FIND_IN_SET(\'Students\', announcement_tbl.audience) > 0)
+AND `announcement_tbl`.`status` = \'Published\'
+ORDER BY `announcement_tbl`.`posted_date` DESC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `announcement_tbl`.`announcement_id`, `announcement_tbl`.`title`, `announcement_tbl`.`message`, `announcement_tbl`.`audience`, `announcement_tbl`.`posted_by`, `announcement_tbl`.`posted_date`, `announcement_tbl`.`attachment_path`, `announcement_tbl`.`attachment_name`, `u`.`username` AS `posted_by_username`, `announcement_tbl`.`category`, `r`.`read_id IS NOT NULL` AS `is_read`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+LEFT JOIN `announcement_reads_tbl` `r` ON `r`.`announcement_id` = `announcement_tbl`.`announcement_id` AND `r`.`student_id` = 4
+WHERE (announcement_tbl.audience = \'All\' OR FIND_IN_SET(\'Students\', announcement_tbl.audience) > 0)
+AND `announcement_tbl`.`status` = \'Published\'
+ORDER BY `announcement_tbl`.`posted_date` DESC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `announcement_tbl`.`announcement_id`, `announcement_tbl`.`title`, `announcement_tbl`.`message`, `announcement_tbl`.`audience`, `announcement_tbl`.`posted_by`, `announcement_tbl`.`posted_date`, `announcement_tbl`.`attachment_path`, `announcement_tbl`.`attachment_name`, `u`.`username` AS `posted_by_username`, `announcement_tbl`.`category`, `r`.`read_id IS NOT NULL` AS `is_read`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+LEFT JOIN `announcement_reads_tbl` `r` ON `r`.`announcement_id` = `announcement_tbl`.`announcement_id` AND `r`.`student_id` = 4
+WHERE (announcement_tbl.audience = \'All\' OR FIND_IN_SET(\'Students\', announcement_tbl.audience) > 0)
+AND `announcement_tbl`.`status` = \'Published\'
+ORDER BY `announcement_tbl`.`posted_date` DESC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `announcement_tbl`.`announcement_id`, `announcement_tbl`.`title`, `announcement_tbl`.`message`, `announcement_tbl`.`audience`, `announcement_tbl`.`posted_by`, `announcement_tbl`.`posted_date`, `announcement_tbl`.`attachment_path`, `announcement_tbl`.`attachment_name`, `u`.`username` AS `posted_by_username`, `announcement_tbl`.`category`, `r`.`read_id IS NOT NULL` AS `is_read`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+LEFT JOIN `announcement_reads_tbl` `r` ON `r`.`announcement_id` = `announcement_tbl`.`announcement_id` AND `r`.`student_id` = 4
+WHERE (announcement_tbl.audience = \'All\' OR FIND_IN_SET(\'Students\', announcement_tbl.audience) > 0)
+AND `announcement_tbl`.`status` = :announcement_tbl.status:
+ORDER BY `announcement_tbl`.`posted_date` DESC', [...], false)
+ 5 APPPATH\Models\Student_Models\AnnouncementsModel.php(34): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Student_Controller\Home.php(330): App\Models\Student_Models\AnnouncementsModel->getForStudent(4)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Student_Controller\Home->announcements()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Student_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-06 09:51:50 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'r.read_id IS NOT NULL' in 'field list'
+[Method: GET, Route: student/announcements]
+in SYSTEMPATH\Database\BaseConnection.php on line 724.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `announcement_tbl`.`announcement_id`, `announcement_tbl`.`title`, `announcement_tbl`.`message`, `announcement_tbl`.`audience`, `announcement_tbl`.`posted_by`, `announcement_tbl`.`posted_date`, `announcement_tbl`.`attachment_path`, `announcement_tbl`.`attachment_name`, `u`.`username` AS `posted_by_username`, `announcement_tbl`.`category`, `r`.`read_id IS NOT NULL` AS `is_read`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+LEFT JOIN `announcement_reads_tbl` `r` ON `r`.`announcement_id` = `announcement_tbl`.`announcement_id` AND `r`.`student_id` = 4
+WHERE (announcement_tbl.audience = \'All\' OR FIND_IN_SET(\'Students\', announcement_tbl.audience) > 0)
+AND `announcement_tbl`.`status` = :announcement_tbl.status:
+ORDER BY `announcement_tbl`.`posted_date` DESC', [...], false)
+ 2 APPPATH\Models\Student_Models\AnnouncementsModel.php(34): CodeIgniter\Database\BaseBuilder->get()
+ 3 APPPATH\Controllers\Student_Controller\Home.php(330): App\Models\Student_Models\AnnouncementsModel->getForStudent(4)
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Student_Controller\Home->announcements()
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Student_Controller\Home))
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-06 09:51:50 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'r.read_id IS NOT NULL' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 310.
+ 1 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `announcement_tbl`.`announcement_id`, `announcement_tbl`.`title`, `announcement_tbl`.`message`, `announcement_tbl`.`audience`, `announcement_tbl`.`posted_by`, `announcement_tbl`.`posted_date`, `announcement_tbl`.`attachment_path`, `announcement_tbl`.`attachment_name`, `u`.`username` AS `posted_by_username`, `announcement_tbl`.`category`, `r`.`read_id IS NOT NULL` AS `is_read`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+LEFT JOIN `announcement_reads_tbl` `r` ON `r`.`announcement_id` = `announcement_tbl`.`announcement_id` AND `r`.`student_id` = 4
+WHERE (announcement_tbl.audience = \'All\' OR FIND_IN_SET(\'Students\', announcement_tbl.audience) > 0)
+AND `announcement_tbl`.`status` = \'Published\'
+ORDER BY `announcement_tbl`.`posted_date` DESC')
+ 2 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `announcement_tbl`.`announcement_id`, `announcement_tbl`.`title`, `announcement_tbl`.`message`, `announcement_tbl`.`audience`, `announcement_tbl`.`posted_by`, `announcement_tbl`.`posted_date`, `announcement_tbl`.`attachment_path`, `announcement_tbl`.`attachment_name`, `u`.`username` AS `posted_by_username`, `announcement_tbl`.`category`, `r`.`read_id IS NOT NULL` AS `is_read`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+LEFT JOIN `announcement_reads_tbl` `r` ON `r`.`announcement_id` = `announcement_tbl`.`announcement_id` AND `r`.`student_id` = 4
+WHERE (announcement_tbl.audience = \'All\' OR FIND_IN_SET(\'Students\', announcement_tbl.audience) > 0)
+AND `announcement_tbl`.`status` = \'Published\'
+ORDER BY `announcement_tbl`.`posted_date` DESC')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `announcement_tbl`.`announcement_id`, `announcement_tbl`.`title`, `announcement_tbl`.`message`, `announcement_tbl`.`audience`, `announcement_tbl`.`posted_by`, `announcement_tbl`.`posted_date`, `announcement_tbl`.`attachment_path`, `announcement_tbl`.`attachment_name`, `u`.`username` AS `posted_by_username`, `announcement_tbl`.`category`, `r`.`read_id IS NOT NULL` AS `is_read`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+LEFT JOIN `announcement_reads_tbl` `r` ON `r`.`announcement_id` = `announcement_tbl`.`announcement_id` AND `r`.`student_id` = 4
+WHERE (announcement_tbl.audience = \'All\' OR FIND_IN_SET(\'Students\', announcement_tbl.audience) > 0)
+AND `announcement_tbl`.`status` = :announcement_tbl.status:
+ORDER BY `announcement_tbl`.`posted_date` DESC', [...], false)
+ 4 APPPATH\Models\Student_Models\AnnouncementsModel.php(34): CodeIgniter\Database\BaseBuilder->get()
+ 5 APPPATH\Controllers\Student_Controller\Home.php(330): App\Models\Student_Models\AnnouncementsModel->getForStudent(4)
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Student_Controller\Home->announcements()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Student_Controller\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-06 09:51:50 --> [Caused by] mysqli_sql_exception: Unknown column 'r.read_id IS NOT NULL' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `announcement_tbl`.`announcement_id`, `announcement_tbl`.`title`, `announcement_tbl`.`message`, `announcement_tbl`.`audience`, `announcement_tbl`.`posted_by`, `announcement_tbl`.`posted_date`, `announcement_tbl`.`attachment_path`, `announcement_tbl`.`attachment_name`, `u`.`username` AS `posted_by_username`, `announcement_tbl`.`category`, `r`.`read_id IS NOT NULL` AS `is_read`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+LEFT JOIN `announcement_reads_tbl` `r` ON `r`.`announcement_id` = `announcement_tbl`.`announcement_id` AND `r`.`student_id` = 4
+WHERE (announcement_tbl.audience = \'All\' OR FIND_IN_SET(\'Students\', announcement_tbl.audience) > 0)
+AND `announcement_tbl`.`status` = \'Published\'
+ORDER BY `announcement_tbl`.`posted_date` DESC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `announcement_tbl`.`announcement_id`, `announcement_tbl`.`title`, `announcement_tbl`.`message`, `announcement_tbl`.`audience`, `announcement_tbl`.`posted_by`, `announcement_tbl`.`posted_date`, `announcement_tbl`.`attachment_path`, `announcement_tbl`.`attachment_name`, `u`.`username` AS `posted_by_username`, `announcement_tbl`.`category`, `r`.`read_id IS NOT NULL` AS `is_read`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+LEFT JOIN `announcement_reads_tbl` `r` ON `r`.`announcement_id` = `announcement_tbl`.`announcement_id` AND `r`.`student_id` = 4
+WHERE (announcement_tbl.audience = \'All\' OR FIND_IN_SET(\'Students\', announcement_tbl.audience) > 0)
+AND `announcement_tbl`.`status` = \'Published\'
+ORDER BY `announcement_tbl`.`posted_date` DESC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `announcement_tbl`.`announcement_id`, `announcement_tbl`.`title`, `announcement_tbl`.`message`, `announcement_tbl`.`audience`, `announcement_tbl`.`posted_by`, `announcement_tbl`.`posted_date`, `announcement_tbl`.`attachment_path`, `announcement_tbl`.`attachment_name`, `u`.`username` AS `posted_by_username`, `announcement_tbl`.`category`, `r`.`read_id IS NOT NULL` AS `is_read`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+LEFT JOIN `announcement_reads_tbl` `r` ON `r`.`announcement_id` = `announcement_tbl`.`announcement_id` AND `r`.`student_id` = 4
+WHERE (announcement_tbl.audience = \'All\' OR FIND_IN_SET(\'Students\', announcement_tbl.audience) > 0)
+AND `announcement_tbl`.`status` = \'Published\'
+ORDER BY `announcement_tbl`.`posted_date` DESC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `announcement_tbl`.`announcement_id`, `announcement_tbl`.`title`, `announcement_tbl`.`message`, `announcement_tbl`.`audience`, `announcement_tbl`.`posted_by`, `announcement_tbl`.`posted_date`, `announcement_tbl`.`attachment_path`, `announcement_tbl`.`attachment_name`, `u`.`username` AS `posted_by_username`, `announcement_tbl`.`category`, `r`.`read_id IS NOT NULL` AS `is_read`
+FROM `announcement_tbl`
+LEFT JOIN `users_tbl` `u` ON `u`.`user_id` = `announcement_tbl`.`posted_by`
+LEFT JOIN `announcement_reads_tbl` `r` ON `r`.`announcement_id` = `announcement_tbl`.`announcement_id` AND `r`.`student_id` = 4
+WHERE (announcement_tbl.audience = \'All\' OR FIND_IN_SET(\'Students\', announcement_tbl.audience) > 0)
+AND `announcement_tbl`.`status` = :announcement_tbl.status:
+ORDER BY `announcement_tbl`.`posted_date` DESC', [...], false)
+ 5 APPPATH\Models\Student_Models\AnnouncementsModel.php(34): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Student_Controller\Home.php(330): App\Models\Student_Models\AnnouncementsModel->getForStudent(4)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Student_Controller\Home->announcements()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Student_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))

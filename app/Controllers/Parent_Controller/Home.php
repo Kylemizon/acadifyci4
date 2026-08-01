@@ -4,17 +4,68 @@ namespace App\Controllers\Parent_Controller;
 
 use App\Controllers\BaseController;
 use App\Models\Parent_Models\DashboardModel;
+// Book catalog/reservation and payment/billing logic are student-agnostic
+// (keyed by student_id), so the Parent portal reuses them instead of
+// duplicating near-identical models.
+use App\Models\Student_Models\BookReservationModel;
+use App\Models\Student_Models\PaymentBillingModel;
 
 class Home extends BaseController
 {
+    public function uploadChildPhoto()
+    {
+        $model    = new DashboardModel();
+        $parent   = $model->getParentByUserId((int) session()->get('user_id'));
+        $parentId = (int) ($parent['parent_id'] ?? 0);
+        $child    = $model->getLinkedStudent($parentId);
+        $childId  = (int) ($child['student_id'] ?? 0);
+
+        if ($childId <= 0) {
+            return redirect()->to(site_url('parent/dashboard'))->with('error', 'No linked child found.');
+        }
+
+        $file = $this->request->getFile('photo');
+
+        if (! $file || ! $file->isValid() || $file->hasMoved()) {
+            return redirect()->to(site_url('parent/dashboard'))->with('error', 'No valid file uploaded.');
+        }
+
+        $allowed = ['jpg', 'jpeg', 'png', 'webp'];
+        $ext     = strtolower($file->getClientExtension());
+
+        if (! in_array($ext, $allowed, true)) {
+            return redirect()->to(site_url('parent/dashboard'))->with('error', 'Only JPG, PNG, and WEBP images are allowed.');
+        }
+
+        if ($file->getSize() > 2 * 1024 * 1024) {
+            return redirect()->to(site_url('parent/dashboard'))->with('error', 'Photo must be 2 MB or smaller.');
+        }
+
+        $newName = time() . '_' . bin2hex(random_bytes(8)) . '.' . $ext;
+        $dest    = WRITEPATH . 'uploads/students/';
+
+        if (! is_dir($dest)) {
+            mkdir($dest, 0755, true);
+        }
+
+        $file->move($dest, $newName);
+
+        $model->updateStudentPhoto($childId, 'writable/uploads/students/' . $newName);
+
+        return redirect()->to(site_url('parent/dashboard'))->with('success', 'Photo updated successfully.');
+    }
+
     public function index()
     {
         $model          = new DashboardModel();
         $parent         = $model->getParentByUserId((int) session()->get('user_id'));
         $parentId       = (int) ($parent['parent_id'] ?? 0);
         $linkedChildren = $model->getLinkedStudents($parentId);
-        $child          = $model->getLinkedStudent($parentId);
+        $child          = $this->pickLinkedChild($linkedChildren, (int) $this->request->getGet('child'));
         $childId        = (int) ($child['student_id'] ?? 0);
+        $child          = $childId > 0 ? ($model->getStudentFullData($childId) ?? $child) : $child;
+        $childGradeLevelId = (int) ($child['grade_level_id'] ?? 0);
+        $childSectionId = (int) ($child['section_id'] ?? 0);
 
         return $this->renderPage(
             $model,
@@ -39,8 +90,9 @@ class Home extends BaseController
                 'profile'          => $childId > 0 ? $model->getStudentProfile($childId) : null,
                 'enrollment'       => $childId > 0 ? $model->getLatestEnrollment($childId) : null,
                 'attendanceSummary' => $childId > 0 ? $model->getAttendanceSummary($childId) : [],
-                'attendanceRows'   => $childId > 0 ? $model->getAttendanceRows($childId, 5) : [],
                 'grades'           => $childId > 0 ? $model->getGradeRows($childId) : [],
+                'subjectCount'     => $model->getSubjectCountForGrade($childGradeLevelId),
+                'adviserName'      => $childSectionId > 0 ? $model->getSectionAdviser($childSectionId) : null,
                 'bookReservations' => $parentId > 0 ? $model->getBookReservations($parentId, 5) : [],
                 'announcements'    => $model->getAnnouncements(),
             ]
@@ -53,8 +105,9 @@ class Home extends BaseController
         $parent         = $model->getParentByUserId((int) session()->get('user_id'));
         $parentId       = (int) ($parent['parent_id'] ?? 0);
         $linkedChildren = $model->getLinkedStudents($parentId);
-        $child          = $model->getLinkedStudent($parentId);
+        $child          = $this->pickLinkedChild($linkedChildren, (int) $this->request->getGet('child'));
         $childId        = (int) ($child['student_id'] ?? 0);
+        $child          = $childId > 0 ? ($model->getStudentFullData($childId) ?? $child) : $child;
 
         return $this->renderPage(
             $model,
@@ -87,8 +140,9 @@ class Home extends BaseController
         $model = new DashboardModel();
         $parent = $model->getParentByUserId((int) session()->get('user_id'));
         $linkedChildren = $model->getLinkedStudents((int) ($parent['parent_id'] ?? 0));
-        $child = $model->getLinkedStudent((int) ($parent['parent_id'] ?? 0));
+        $child = $this->pickLinkedChild($linkedChildren, (int) $this->request->getGet('child'));
         $childId = (int) ($child['student_id'] ?? 0);
+        $child = $childId > 0 ? ($model->getStudentFullData($childId) ?? $child) : $child;
 
         return $this->renderPage(
             $model,
@@ -118,8 +172,9 @@ class Home extends BaseController
         $model = new DashboardModel();
         $parent = $model->getParentByUserId((int) session()->get('user_id'));
         $linkedChildren = $model->getLinkedStudents((int) ($parent['parent_id'] ?? 0));
-        $child = $model->getLinkedStudent((int) ($parent['parent_id'] ?? 0));
+        $child = $this->pickLinkedChild($linkedChildren, (int) $this->request->getGet('child'));
         $childId = (int) ($child['student_id'] ?? 0);
+        $child = $childId > 0 ? ($model->getStudentFullData($childId) ?? $child) : $child;
 
         return $this->renderPage(
             $model,
@@ -146,8 +201,9 @@ class Home extends BaseController
         $model = new DashboardModel();
         $parent = $model->getParentByUserId((int) session()->get('user_id'));
         $linkedChildren = $model->getLinkedStudents((int) ($parent['parent_id'] ?? 0));
-        $child = $model->getLinkedStudent((int) ($parent['parent_id'] ?? 0));
+        $child = $this->pickLinkedChild($linkedChildren, (int) $this->request->getGet('child'));
         $childId = (int) ($child['student_id'] ?? 0);
+        $child = $childId > 0 ? ($model->getStudentFullData($childId) ?? $child) : $child;
 
         return $this->renderPage(
             $model,
@@ -173,16 +229,32 @@ class Home extends BaseController
 
     public function bookReservation()
     {
-        $model = new DashboardModel();
-        $parent = $model->getParentByUserId((int) session()->get('user_id'));
-        $linkedChildren = $model->getLinkedStudents((int) ($parent['parent_id'] ?? 0));
-        $child = $model->getLinkedStudent((int) ($parent['parent_id'] ?? 0));
+        $model          = new DashboardModel();
+        $bookModel      = new BookReservationModel();
+        $parent         = $model->getParentByUserId((int) session()->get('user_id'));
+        $parentId       = (int) ($parent['parent_id'] ?? 0);
+        $linkedChildren = $model->getLinkedStudents($parentId);
+
+        $requestedChildId = (int) ($this->request->getGet('child') ?? 0);
+        $selectedChild    = $this->pickLinkedChild($linkedChildren, $requestedChildId);
+        $childId          = (int) ($selectedChild['student_id'] ?? 0);
+        $childGradeLevelId = (int) ($selectedChild['grade_level_id'] ?? 0);
+
+        $gradeLevelId = (int) ($this->request->getGet('grade') ?? 0);
+
+        if ($gradeLevelId > 0 && $gradeLevelId !== $childGradeLevelId) {
+            return redirect()
+                ->to(site_url('parent/book-reservation') . ($childId > 0 ? '?child=' . $childId : ''))
+                ->with('error', "You can only view and reserve books for your child's own grade level.");
+        }
+
+        $selectedGrade = $gradeLevelId > 0 ? $bookModel->getGradeLevelById($gradeLevelId) : null;
 
         return $this->renderPage(
             $model,
             'book-reservation',
             'Book Reservation',
-            'Reserve books for child.',
+            'Reserve school books for your child and track approval status.',
             [
                 'View available books',
                 'Reserve books for child',
@@ -194,12 +266,152 @@ class Home extends BaseController
                 'book_reservation_items_tbl',
             ],
             [
-                'parent' => $parent,
-                'linkedChildren' => $linkedChildren,
-                'child' => $child,
-                'bookReservations' => isset($parent['parent_id']) ? $model->getBookReservations((int) $parent['parent_id']) : [],
+                'parent'           => $parent,
+                'linkedChildren'   => $linkedChildren,
+                'selectedChild'    => $selectedChild,
+                'gradeLevels'      => $bookModel->getGradeLevelSummaries(),
+                'selectedGrade'    => $selectedGrade,
+                'books'            => $selectedGrade !== null ? $bookModel->getBooksByGrade($gradeLevelId) : [],
+                'bookReservations' => $parentId > 0 ? $model->getBookReservations($parentId) : [],
             ]
         );
+    }
+
+    public function reserveBookForChild()
+    {
+        $bookId           = (int) ($this->request->getPost('book_id') ?? 0);
+        $gradeLevelId     = (int) ($this->request->getPost('grade_level_id') ?? 0);
+        $requestedChildId = (int) ($this->request->getPost('child_id') ?? 0);
+        $redirectUrl      = site_url('parent/book-reservation')
+            . '?child=' . $requestedChildId
+            . ($gradeLevelId > 0 ? '&grade=' . $gradeLevelId : '');
+
+        $model          = new DashboardModel();
+        $parent         = $model->getParentByUserId((int) session()->get('user_id'));
+        $parentId       = (int) ($parent['parent_id'] ?? 0);
+        $linkedChildren = $model->getLinkedStudents($parentId);
+        $selectedChild  = $this->pickLinkedChild($linkedChildren, $requestedChildId, false);
+
+        if ($selectedChild === null || $bookId <= 0) {
+            return redirect()->to(site_url('parent/book-reservation'))->with('error', 'Unable to process your reservation.');
+        }
+
+        $childId           = (int) $selectedChild['student_id'];
+        $childGradeLevelId = (int) ($selectedChild['grade_level_id'] ?? 0);
+
+        $bookModel = new BookReservationModel();
+        $book      = $bookModel->getBookById($bookId);
+
+        if ($book === null || $childGradeLevelId <= 0 || (int) ($book['grade_level_id'] ?? 0) !== $childGradeLevelId) {
+            return redirect()->to($redirectUrl)->with('error', "You can only reserve books for your child's own grade level.");
+        }
+
+        $performedBy = (int) (session()->get('user_id') ?? 0);
+
+        $result = $bookModel->reserveBook($childId, $bookId, $performedBy > 0 ? $performedBy : null);
+
+        if (! ($result['ok'] ?? false)) {
+            return redirect()->to($redirectUrl)->with('error', (string) ($result['error'] ?? 'Unable to process your reservation.'));
+        }
+
+        $reservationId = (int) $result['reservation_id'];
+        (new PaymentBillingModel())->syncReservationBillingItem($childId, $reservationId);
+
+        $childName = trim((string) ($selectedChild['first_name'] ?? 'your child'));
+
+        return redirect()->to($redirectUrl)->with('success', "Reservation submitted for {$childName}!");
+    }
+
+    public function paymentBilling()
+    {
+        $model          = new DashboardModel();
+        $billingModel   = new PaymentBillingModel();
+        $parent         = $model->getParentByUserId((int) session()->get('user_id'));
+        $parentId       = (int) ($parent['parent_id'] ?? 0);
+        $linkedChildren = $model->getLinkedStudents($parentId);
+        $child          = $this->pickLinkedChild($linkedChildren, (int) $this->request->getGet('child'));
+        $childId        = (int) ($child['student_id'] ?? 0);
+        $child          = $childId > 0 ? ($model->getStudentFullData($childId) ?? $child) : $child;
+
+        $billing   = $childId > 0 ? $billingModel->getBilling($childId) : null;
+        $billingId = (int) ($billing['billing_id'] ?? 0);
+        $summary   = $billingModel->getBillingSummary($billing);
+
+        return $this->renderPage(
+            $model,
+            'payment-billing',
+            'Payment & Billing',
+            'View your tuition, miscellaneous fees, and book reservation billing status.',
+            [
+                'View billing summary',
+                'Track payment history',
+            ],
+            [
+                'student_billing_tbl',
+                'billing_items_tbl',
+                'billing_installments_tbl',
+                'payment_transactions_tbl',
+            ],
+            [
+                'parent'          => $parent,
+                'linkedChildren'  => $linkedChildren,
+                'child'           => $child,
+                'summary'         => $summary,
+                'categories'      => $billingModel->getCategoryBreakdown($billingId ?: null, $summary['paid_amount']),
+                'assessmentItems' => $billingModel->getAssessmentItems($billingId ?: null),
+                'installments'    => $billingModel->getInstallments($billingId ?: null),
+                'paymentHistory'  => $childId > 0 ? $billingModel->getPaymentHistory($childId) : [],
+                'reservationRows' => $childId > 0 ? $billingModel->getReservationFeeRows($childId) : [],
+            ]
+        );
+    }
+
+    public function viewReceipt(int $transactionId)
+    {
+        $model          = new DashboardModel();
+        $billingModel   = new PaymentBillingModel();
+        $parent         = $model->getParentByUserId((int) session()->get('user_id'));
+        $parentId       = (int) ($parent['parent_id'] ?? 0);
+        $linkedChildren = $model->getLinkedStudents($parentId);
+
+        $receipt = null;
+        $student = null;
+        foreach ($linkedChildren as $candidate) {
+            $sid     = (int) ($candidate['student_id'] ?? 0);
+            $receipt = $billingModel->getReceiptById($sid, $transactionId);
+            if ($receipt !== null) {
+                $student = $model->getStudentFullData($sid) ?? $candidate;
+                break;
+            }
+        }
+
+        if ($receipt === null) {
+            return redirect()->to(site_url('parent/payment-billing'))->with('error', 'Receipt not found.');
+        }
+
+        return view('Parent/Pages/payment_receipt', [
+            'receipt' => $receipt,
+            'student' => $student,
+        ]);
+    }
+
+    /**
+     * Only ever returns a child from the parent's own guardians_tbl-linked
+     * list — a requested id that isn't in $linkedChildren is never trusted.
+     */
+    private function pickLinkedChild(array $linkedChildren, int $requestedChildId, bool $fallbackToPrimary = true): ?array
+    {
+        foreach ($linkedChildren as $candidate) {
+            if ((int) ($candidate['student_id'] ?? 0) === $requestedChildId) {
+                return $candidate;
+            }
+        }
+
+        if ($fallbackToPrimary && ! empty($linkedChildren)) {
+            return $linkedChildren[0];
+        }
+
+        return null;
     }
 
     public function announcements()
@@ -207,7 +419,7 @@ class Home extends BaseController
         $model = new DashboardModel();
         $parent = $model->getParentByUserId((int) session()->get('user_id'));
         $linkedChildren = $model->getLinkedStudents((int) ($parent['parent_id'] ?? 0));
-        $child = $model->getLinkedStudent((int) ($parent['parent_id'] ?? 0));
+        $child = $this->pickLinkedChild($linkedChildren, (int) $this->request->getGet('child'));
 
         return $this->renderPage(
             $model,

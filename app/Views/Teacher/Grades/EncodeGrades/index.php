@@ -26,14 +26,119 @@
         'subject_id' => $subjectId > 0 ? $subjectId : null,
     ], static fn($value) => $value !== null && $value !== '');
 ?>
-<div class="container">
+<style>
+  .encode-page { padding-bottom: 2rem; }
+
+  .encode-shell {
+    position: relative;
+    overflow: hidden;
+    border-radius: 28px;
+    padding: 1.5rem;
+    color: #f8fafc;
+    background: linear-gradient(135deg, #0f172a 0%, #12385a 46%, #0f766e 100%);
+    box-shadow: 0 28px 60px rgba(15, 23, 42, 0.26);
+    margin-bottom: 1.5rem;
+  }
+
+  .encode-shell::before,
+  .encode-shell::after {
+    content: '';
+    position: absolute;
+    border-radius: 999px;
+    pointer-events: none;
+    filter: blur(12px);
+    opacity: 0.18;
+  }
+
+  .encode-shell::before { width: 220px; height: 220px; right: -40px; top: -50px; background: #fbbf24; }
+  .encode-shell::after { width: 160px; height: 160px; left: -20px; bottom: -50px; background: #34d399; }
+
+  .encode-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.8rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    position: relative;
+  }
+
+  .encode-shell h3, .encode-shell .text-white-50 { position: relative; }
+
+  .encode-card, .encode-page .card {
+    border: 0;
+    border-radius: 22px;
+    box-shadow: 0 18px 34px rgba(15, 23, 42, 0.08);
+  }
+
+  .encode-page .table thead th {
+    background: #0f172a;
+    color: #f8fafc;
+    border-color: rgba(255, 255, 255, 0.08);
+    font-size: 0.79rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .encode-page .table tbody tr:hover { background: #f8fafc; }
+
+  .encode-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.76rem;
+  }
+
+  .encode-status-saved { background: rgba(34, 197, 94, 0.12); color: #15803d; }
+  .encode-status-missing { background: rgba(100, 116, 139, 0.12); color: #475569; }
+
+  .encode-locked-banner {
+    border: 0;
+    border-radius: 16px;
+    background: rgba(245, 158, 11, 0.12);
+    color: #92400e;
+    font-weight: 600;
+  }
+
+  .encode-section-title { font-size: 0.92rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #0f172a; }
+
+  /* The theme forces 16px/24px cell padding on every table. Combined with
+     this table's always-visible grade <input> (Gradebook only shows an
+     input once "Edit Mode" is toggled; this table's whole purpose is
+     inline encoding, so it can't hide it the same way), that makes these
+     rows visibly taller than the read-only tables around it. Tighten just
+     the vertical padding to fix that -- keep the horizontal padding the
+     same as every other table (Class Roster, class list) so the columns
+     don't lose their side breathing room. */
+  #encode-section .table > tbody > tr > td,
+  #encode-section .table > tbody > tr > th {
+    padding: 6px 24px !important;
+    vertical-align: middle;
+  }
+
+  #encode-section .grade-input {
+    max-width: 100px;
+    height: 30px;
+    padding: 2px 8px;
+    font-size: 0.85rem;
+  }
+</style>
+<div class="container encode-page">
   <div class="page-inner">
-    <div class="page-header">
-      <h3 class="fw-bold mb-1">My Assigned Classes</h3><p></p>
-      <div class="text-muted small">Select a class before encoding grades.</div>
+    <div class="encode-shell">
+      <div class="encode-eyebrow"><i class="fas fa-book"></i> Grades</div>
+      <h3 class="fw-bold mt-2 mb-1 text-white">My Assigned Classes</h3>
+      <div class="text-white-50">Select a class before encoding grades.</div>
     </div>
 
-    <div class="card mb-4">
+    <div class="card mb-4 encode-card">
       <div class="card-body">
         <form class="row g-2 align-items-end mb-3" method="get" action="<?= current_url() ?>">
           <input type="hidden" name="grade_tab" value="encode">
@@ -148,16 +253,17 @@
 
     <?php if (($selectedScheduleId > 0 || $selectedAssignId > 0) && ! empty($selectedClass)) : ?>
       <?php if ($isSubmissionLocked) : ?>
-        <div class="alert alert-warning d-flex align-items-center gap-2 mb-4" role="alert">
+        <div class="alert encode-locked-banner d-flex align-items-center gap-2 mb-4" role="alert">
           <i class="fas fa-lock"></i>
           <div>Editing locked: this class is currently <?= esc($gradeSubmissionStatus) ?>.</div>
         </div>
       <?php endif; ?>
-      <div class="card mb-4">
+      <div class="card mb-4 encode-card">
         <div class="card-body">
           <div class="d-flex flex-wrap align-items-center justify-content-between mb-3">
             <div>
-              <h4 class="fw-bold mb-1">Class: <?= esc($classLabel !== '' ? $classLabel : 'Class') ?><?= $subjectLabel !== '' ? ' | ' . esc($subjectLabel) : '' ?></h4>
+              <div class="encode-section-title mb-1">Class Roster</div>
+              <h4 class="fw-bold mb-1"><?= esc($classLabel !== '' ? $classLabel : 'Class') ?><?= $subjectLabel !== '' ? ' | ' . esc($subjectLabel) : '' ?></h4>
               <div class="text-muted small">Select a student to encode or edit grades.</div>
             </div>
             <div class="d-flex gap-2">
@@ -170,6 +276,7 @@
             </div>
           </div>
 
+          <div class="table-responsive">
             <table class="table table-striped">
               <thead>
                 <tr>
@@ -189,10 +296,12 @@
                     $studentId = (int) ($row['student_id'] ?? 0);
                     $studentName = trim((string) ($row['student_name'] ?? ''));
                     $statusLabel = (string) ($row['status'] ?? 'Not yet');
+                    $statusPillClass = $statusLabel === 'Saved' ? 'encode-status-saved' : 'encode-status-missing';
+                    $statusIcon = $statusLabel === 'Saved' ? 'fa-check-circle' : 'fa-hourglass-half';
                     ?>
                     <tr>
                       <td><?= esc($studentName !== '' ? $studentName : 'Unknown') ?></td>
-                      <td><?= esc($statusLabel) ?></td>
+                      <td><span class="encode-status-pill <?= esc($statusPillClass, 'attr') ?>"><i class="fas <?= esc($statusIcon, 'attr') ?>"></i> <?= esc($statusLabel) ?></span></td>
                       <td>
                         <a href="#encode-section" class="btn btn-sm btn-outline-primary<?= $isSubmissionLocked ? ' disabled' : '' ?>" data-encode-target="grade-<?= $studentId ?>"<?= $isSubmissionLocked ? ' aria-disabled="true" tabindex="-1"' : '' ?>>Encode</a>
                         <button
@@ -218,11 +327,13 @@
         </div>
       </div>
 
-      <div class="card" id="encode-section">
+      <div class="card encode-card" id="encode-section">
         <div class="card-body">
           <div class="d-flex flex-wrap align-items-center justify-content-between mb-3">
-            <h4 class="fw-bold mb-0">Encode Grades</h4>
-            <span class="text-muted small">Inline input with auto remarks.</span>
+            <div>
+              <div class="encode-section-title mb-1">Encode Grades</div>
+              <span class="text-muted small">Inline input with auto remarks.</span>
+            </div>
           </div>
           <form method="post" action="<?= base_url('teacher/grades/save') ?>" id="saveAllGradesForm">
             <input type="hidden" name="schedule_id" value="<?= $selectedScheduleId ?>">
@@ -236,7 +347,6 @@
                     <th>Final Grade</th>
                     <th>Remarks</th>
                     <th>Status</th>
-                    <th>Action</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -268,8 +378,10 @@
                       <td>
                         <span id="remarks-<?= $studentId ?>" class="text-muted"><?= esc($remarksValue) ?></span>
                       </td>
-                      <td><?= esc($statusLabel) ?></td>
-                      <td class="text-muted">Save All</td>
+                      <td>
+                        <?php $inlineStatusPillClass = $statusLabel === 'Saved' ? 'encode-status-saved' : 'encode-status-missing'; ?>
+                        <span class="encode-status-pill <?= esc($inlineStatusPillClass, 'attr') ?>"><?= esc($statusLabel) ?></span>
+                      </td>
                     </tr>
                   <?php endforeach; ?>
                 </tbody>

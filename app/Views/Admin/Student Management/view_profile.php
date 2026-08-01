@@ -27,6 +27,7 @@
   $documents = is_array($studentProfile['documents'] ?? null) ? $studentProfile['documents'] : [];
   $enrollmentForm = is_array($studentProfile['enrollment_form'] ?? null) ? $studentProfile['enrollment_form'] : [];
   $requirementUploads = is_array($studentProfile['requirement_uploads'] ?? null) ? $studentProfile['requirement_uploads'] : [];
+  $studentUploadedFiles = is_array($studentProfile['student_uploaded_files'] ?? null) ? $studentProfile['student_uploaded_files'] : [];
   $gradeLevels = is_array($gradeLevels ?? null) ? $gradeLevels : [];
   $sections = is_array($sections ?? null) ? $sections : [];
   $subjectGrades = is_array($studentProfile['subject_grade_rows'] ?? null) ? $studentProfile['subject_grade_rows'] : [];
@@ -723,6 +724,7 @@
         'documents' => $documents,
         'enrollmentForm' => $enrollmentForm,
         'requirementUploads' => $requirementUploads,
+        'studentUploadedFiles' => $studentUploadedFiles,
         'enrollPhotoUrl' => $enrollPhotoUrl,
       ]) ?>
     </div>

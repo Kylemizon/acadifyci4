@@ -79,18 +79,18 @@ if ($activeGradeTab === 0 && !empty($gradeLevelsWithContent)) {
                   ?>
                   <tr>
                     <td><?= $subIdx + 1 ?></td>
-                    <td><span class="badge bg-primary-subtle text-primary-emphasis"><?= esc($subjectCode !== '' ? $subjectCode : ('SUBJ' . str_pad((string) $subjectId, 3, '0', STR_PAD_LEFT))) ?></span></td>
-                    <td><?= esc($subjectName) ?></td>
+                    <td><span class="am-chip am-chip-code"><?= esc($subjectCode !== '' ? $subjectCode : ('SUBJ' . str_pad((string) $subjectId, 3, '0', STR_PAD_LEFT))) ?></span></td>
+                    <td class="fw-semibold"><?= esc($subjectName) ?></td>
                     <td>
-                      <span class="badge <?= $type === 'Core' ? 'bg-success' : 'bg-secondary' ?>" style="font-size: 0.75rem;">
+                      <span class="am-chip <?= $type === 'Core' ? 'am-chip-core' : 'am-chip-elective' ?>">
                         <?= esc($type) ?>
                       </span>
                     </td>
-                    <td class="text-end">
-                      <button class="btn btn-xs btn-outline-primary" data-bs-toggle="modal" data-bs-target="#subjectEditModal<?= $subjectId ?>" style="font-size: 0.75rem; padding: 0.25rem 0.5rem;">Edit</button>
+                    <td class="text-end am-row-actions">
+                      <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#subjectEditModal<?= $subjectId ?>" title="Edit subject"><i class="fas fa-pen"></i></button>
                       <form action="<?= base_url('admin/academic-management/subjects/delete/' . $subjectId) ?>" method="post" class="d-inline">
                         <?= csrf_field() ?>
-                        <button class="btn btn-xs btn-outline-danger" type="submit" onclick="return confirm('Delete this subject?')" style="font-size: 0.75rem; padding: 0.25rem 0.5rem;">Del</button>
+                        <button class="btn btn-sm btn-outline-danger" type="submit" title="Delete subject" onclick="return confirm('Delete this subject?')"><i class="fas fa-trash"></i></button>
                       </form>
                     </td>
                   </tr>
@@ -135,19 +135,19 @@ if ($activeGradeTab === 0 && !empty($gradeLevelsWithContent)) {
                   ?>
                   <tr>
                     <td><?= $index + 1 ?></td>
-                    <td><?= esc($sectionName) ?></td>
+                    <td class="fw-semibold"><?= esc($sectionName) ?></td>
                     <td>
                       <?php if ($roomName !== ''): ?>
-                        <span class="badge bg-secondary-subtle text-secondary-emphasis"><?= esc($roomName) ?></span>
+                        <span class="am-chip am-chip-room"><i class="fas fa-door-open"></i> <?= esc($roomName) ?></span>
                       <?php else: ?>
-                        <span class="text-muted" style="font-size:0.8rem;">—</span>
+                        <span class="am-chip am-chip-noroom"><i class="fas fa-exclamation-triangle"></i> No room</span>
                       <?php endif; ?>
                     </td>
-                    <td class="text-end">
-                      <button class="btn btn-xs btn-outline-primary" data-bs-toggle="modal" data-bs-target="#sectionEditModal<?= $sectionId ?>" style="font-size: 0.75rem; padding: 0.25rem 0.5rem;">Edit</button>
+                    <td class="text-end am-row-actions">
+                      <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#sectionEditModal<?= $sectionId ?>" title="Edit section"><i class="fas fa-pen"></i></button>
                       <form action="<?= base_url('admin/academic-management/sections/delete/' . $sectionId) ?>" method="post" class="d-inline">
                         <?= csrf_field() ?>
-                        <button class="btn btn-xs btn-outline-danger" type="submit" onclick="return confirm('Delete this section?')" style="font-size: 0.75rem; padding: 0.25rem 0.5rem;">Del</button>
+                        <button class="btn btn-sm btn-outline-danger" type="submit" title="Delete section" onclick="return confirm('Delete this section?')"><i class="fas fa-trash"></i></button>
                       </form>
                     </td>
                   </tr>

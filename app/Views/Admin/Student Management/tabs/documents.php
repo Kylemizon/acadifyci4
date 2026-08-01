@@ -3,6 +3,7 @@
   $documents = $documents ?? [];
   $enrollmentForm = is_array($enrollmentForm ?? null) ? $enrollmentForm : [];
   $requirementUploads = is_array($requirementUploads ?? null) ? $requirementUploads : [];
+  $studentUploadedFiles = is_array($studentUploadedFiles ?? null) ? $studentUploadedFiles : [];
   $enrollPhotoUrl = $enrollPhotoUrl ?? '';
 
   $groups = [
@@ -58,28 +59,42 @@
   $missingCount = $totalCount - $presentCount;
   $completionPct = $totalCount > 0 ? (int) round(($presentCount / $totalCount) * 100) : 0;
 
-  $fileForItem = static function (array $item) use ($requirementUploads, $enrollPhotoUrl): ?array {
+  $fileForItem = static function (array $item) use ($requirementUploads, $studentUploadedFiles, $enrollPhotoUrl, $studentId): ?array {
     if ($item['code'] === 'id_picture') {
       if ($enrollPhotoUrl === '') {
         return null;
       }
 
-      return ['url' => $enrollPhotoUrl, 'download' => 'ID-Picture'];
+      return ['url' => $enrollPhotoUrl, 'download' => 'ID-Picture', 'source' => 'admin'];
     }
 
     $upload = $requirementUploads[$item['code']] ?? null;
     $storedFileName = trim((string) ($upload['stored_file_name'] ?? ''));
 
-    if ($storedFileName === '') {
+    if ($storedFileName !== '') {
+      $extension = pathinfo($storedFileName, PATHINFO_EXTENSION);
+      $downloadName = preg_replace('/[^A-Za-z0-9]+/', '-', $item['label']) . ($extension !== '' ? '.' . $extension : '');
+
+      return [
+        'url' => base_url('admin/enrollment/requirement-file/' . rawurlencode($storedFileName)),
+        'download' => $downloadName,
+        'source' => 'admin',
+      ];
+    }
+
+    $studentFileName = trim((string) ($studentUploadedFiles[$item['code']] ?? ''));
+
+    if ($studentFileName === '') {
       return null;
     }
 
-    $extension = pathinfo($storedFileName, PATHINFO_EXTENSION);
+    $extension = pathinfo($studentFileName, PATHINFO_EXTENSION);
     $downloadName = preg_replace('/[^A-Za-z0-9]+/', '-', $item['label']) . ($extension !== '' ? '.' . $extension : '');
 
     return [
-      'url' => base_url('admin/enrollment/requirement-file/' . rawurlencode($storedFileName)),
+      'url' => base_url('admin/student-management/credential-file/' . $studentId . '/' . rawurlencode($item['code'])),
       'download' => $downloadName,
+      'source' => 'student',
     ];
   };
 ?>
@@ -140,7 +155,9 @@
                     </button>
                     <?php if ($item['present']): ?>
                       <span class="doc-chip ok" title="<?= esc($item['label']) ?> is on file"><i class="fas fa-check"></i>On file</span>
-                      <?php if (! $file): ?>
+                      <?php if ($file && ($file['source'] ?? '') === 'student'): ?>
+                        <span class="doc-chip student" title="Uploaded by the student through the student portal"><i class="fas fa-user-graduate"></i>From student</span>
+                      <?php elseif (! $file): ?>
                         <span class="doc-chip nofile" title="Marked as presented, but no digital copy has been uploaded yet"><i class="fas fa-exclamation-circle"></i>No copy uploaded</span>
                       <?php endif; ?>
                     <?php elseif ($item['code'] === 'id_picture'): ?>
@@ -379,6 +396,12 @@
     color: #92650c;
     background: #fdf3e0;
     border-color: #f2dba8;
+  }
+
+  .doc-chip.student {
+    color: #1d4ed8;
+    background: #eff6ff;
+    border-color: #bfdbfe;
   }
 </style>
 

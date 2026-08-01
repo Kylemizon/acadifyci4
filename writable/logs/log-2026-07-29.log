@@ -1,0 +1,77 @@
+ERROR - 2026-07-29 15:31:59 --> Unknown column 'DISTINCT' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `DISTINCT` `teacher_id`
+FROM `schedule_tbl`
+WHERE `status` = \'Active\'', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `DISTINCT` `teacher_id`
+FROM `schedule_tbl`
+WHERE `status` = \'Active\'')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `DISTINCT` `teacher_id`
+FROM `schedule_tbl`
+WHERE `status` = \'Active\'')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `DISTINCT` `teacher_id`
+FROM `schedule_tbl`
+WHERE `status` = :status:', [...], false)
+ 5 APPPATH\Models\Admin_Models\AdminNotificationsModel.php(92): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Models\Admin_Models\AdminNotificationsModel.php(24): App\Models\Admin_Models\AdminNotificationsModel->getAttendanceAlerts()
+ 7 APPPATH\Commands\TestAdminNotifications.php(19): App\Models\Admin_Models\AdminNotificationsModel->getAlerts()
+ 8 SYSTEMPATH\CLI\Commands.php(74): App\Commands\TestAdminNotifications->run([])
+ 9 SYSTEMPATH\CLI\Console.php(47): CodeIgniter\CLI\Commands->run('test:admin-notifications', [])
+10 SYSTEMPATH\Boot.php(442): CodeIgniter\CLI\Console->run()
+11 SYSTEMPATH\Boot.php(166): CodeIgniter\Boot::runCommand(Object(CodeIgniter\CLI\Console))
+12 ROOTPATH\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+CRITICAL - 2026-07-29 15:31:59 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'DISTINCT' in 'field list'
+[Method: CLI, Route: test:admin-notifications]
+in SYSTEMPATH\Database\BaseConnection.php on line 724.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `DISTINCT` `teacher_id`
+FROM `schedule_tbl`
+WHERE `status` = :status:', [...], false)
+ 2 APPPATH\Models\Admin_Models\AdminNotificationsModel.php(92): CodeIgniter\Database\BaseBuilder->get()
+ 3 APPPATH\Models\Admin_Models\AdminNotificationsModel.php(24): App\Models\Admin_Models\AdminNotificationsModel->getAttendanceAlerts()
+ 4 APPPATH\Commands\TestAdminNotifications.php(19): App\Models\Admin_Models\AdminNotificationsModel->getAlerts()
+ 5 SYSTEMPATH\CLI\Commands.php(74): App\Commands\TestAdminNotifications->run([])
+ 6 SYSTEMPATH\CLI\Console.php(47): CodeIgniter\CLI\Commands->run('test:admin-notifications', [])
+ 7 SYSTEMPATH\Boot.php(442): CodeIgniter\CLI\Console->run()
+ 8 SYSTEMPATH\Boot.php(166): CodeIgniter\Boot::runCommand(Object(CodeIgniter\CLI\Console))
+ 9 ROOTPATH\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+CRITICAL - 2026-07-29 15:31:59 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'DISTINCT' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 310.
+ 1 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `DISTINCT` `teacher_id`
+FROM `schedule_tbl`
+WHERE `status` = \'Active\'')
+ 2 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `DISTINCT` `teacher_id`
+FROM `schedule_tbl`
+WHERE `status` = \'Active\'')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `DISTINCT` `teacher_id`
+FROM `schedule_tbl`
+WHERE `status` = :status:', [...], false)
+ 4 APPPATH\Models\Admin_Models\AdminNotificationsModel.php(92): CodeIgniter\Database\BaseBuilder->get()
+ 5 APPPATH\Models\Admin_Models\AdminNotificationsModel.php(24): App\Models\Admin_Models\AdminNotificationsModel->getAttendanceAlerts()
+ 6 APPPATH\Commands\TestAdminNotifications.php(19): App\Models\Admin_Models\AdminNotificationsModel->getAlerts()
+ 7 SYSTEMPATH\CLI\Commands.php(74): App\Commands\TestAdminNotifications->run([])
+ 8 SYSTEMPATH\CLI\Console.php(47): CodeIgniter\CLI\Commands->run('test:admin-notifications', [])
+ 9 SYSTEMPATH\Boot.php(442): CodeIgniter\CLI\Console->run()
+10 SYSTEMPATH\Boot.php(166): CodeIgniter\Boot::runCommand(Object(CodeIgniter\CLI\Console))
+11 ROOTPATH\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+CRITICAL - 2026-07-29 15:31:59 --> [Caused by] mysqli_sql_exception: Unknown column 'DISTINCT' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `DISTINCT` `teacher_id`
+FROM `schedule_tbl`
+WHERE `status` = \'Active\'', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `DISTINCT` `teacher_id`
+FROM `schedule_tbl`
+WHERE `status` = \'Active\'')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `DISTINCT` `teacher_id`
+FROM `schedule_tbl`
+WHERE `status` = \'Active\'')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `DISTINCT` `teacher_id`
+FROM `schedule_tbl`
+WHERE `status` = :status:', [...], false)
+ 5 APPPATH\Models\Admin_Models\AdminNotificationsModel.php(92): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Models\Admin_Models\AdminNotificationsModel.php(24): App\Models\Admin_Models\AdminNotificationsModel->getAttendanceAlerts()
+ 7 APPPATH\Commands\TestAdminNotifications.php(19): App\Models\Admin_Models\AdminNotificationsModel->getAlerts()
+ 8 SYSTEMPATH\CLI\Commands.php(74): App\Commands\TestAdminNotifications->run([])
+ 9 SYSTEMPATH\CLI\Console.php(47): CodeIgniter\CLI\Commands->run('test:admin-notifications', [])
+10 SYSTEMPATH\Boot.php(442): CodeIgniter\CLI\Console->run()
+11 SYSTEMPATH\Boot.php(166): CodeIgniter\Boot::runCommand(Object(CodeIgniter\CLI\Console))
+12 ROOTPATH\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))

@@ -6,15 +6,20 @@ $gradeLevelName = (string) ($gradeLevelName ?? '');
 $sectionName = (string) ($sectionName ?? '');
 $attendanceDate = (string) ($attendanceDate ?? '');
 $statusLabel = (string) ($statusLabel ?? 'Ongoing');
-$statusBadge = (string) ($statusBadge ?? 'bg-warning text-dark');
 $updatedAt = (string) ($updatedAt ?? '');
 $rejectionReason = (string) ($rejectionReason ?? '');
 $studentRows = $studentRows ?? [];
 $summary = $summary ?? ['total_students' => 0, 'present' => 0, 'absent' => 0, 'late' => 0, 'attendance_rate' => 0];
 $history = $history ?? [];
-$isSubmitted = $statusLabel === 'Submitted';
-$isApproved = $statusLabel === 'Approved';
 $isRejected = $statusLabel === 'Rejected';
+
+$statusChipMap = [
+    'Ongoing' => 'at-chip-neutral',
+    'Submitted' => 'at-chip-warn',
+    'Approved' => 'at-chip-good',
+    'Rejected' => 'at-chip-bad',
+];
+$statusChipClass = $statusChipMap[$statusLabel] ?? 'at-chip-muted';
 ?>
 
 <div class="container">
@@ -89,13 +94,30 @@ $isRejected = $statusLabel === 'Rejected';
         background: #0f172a;
         color: #fff;
       }
+
+      .at-chip {
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        padding: 0.35rem 0.8rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        white-space: nowrap;
+      }
+
+      .at-chip-neutral { background: #fef3c7; color: #92400e; }
+      .at-chip-warn { background: #dbeafe; color: #1d4ed8; }
+      .at-chip-good { background: #dcfce7; color: #15803d; }
+      .at-chip-bad { background: #fee2e2; color: #b91c1c; }
+      .at-chip-muted { background: #f5f5f4; color: #57534e; }
     </style>
 
     <div class="card review-shell">
       <div class="review-header">
         <div class="d-flex align-items-start justify-content-between flex-wrap gap-3">
           <div>
-            <div class="mb-2"><span class="badge <?= esc($statusBadge) ?> text-uppercase">Status: <?= esc($statusLabel) ?></span></div>
+            <div class="mb-2"><span class="at-chip <?= esc($statusChipClass) ?> text-uppercase">Status: <?= esc($statusLabel) ?></span></div>
             <div class="d-flex flex-wrap">
               <span class="review-chip"><i class="fas fa-user-tie"></i> Teacher: <?= esc($teacherName !== '' ? $teacherName : 'N/A') ?></span>
               <span class="review-chip"><i class="fas fa-book"></i> Subject: <?= esc($subjectName !== '' ? $subjectName : 'N/A') ?></span>
@@ -137,6 +159,7 @@ $isRejected = $statusLabel === 'Rejected';
               <table class="table table-hover align-middle attendance-table mb-0">
                 <thead>
                   <tr>
+                    <th style="width:40px">#</th>
                     <th>Student Name</th>
                     <th>Status</th>
                     <th>Time In</th>
@@ -144,12 +167,16 @@ $isRejected = $statusLabel === 'Rejected';
                   </tr>
                 </thead>
                 <tbody>
-                  <?php foreach ($studentRows as $row): ?>
-                    <?php $attendanceStatus = (string) ($row['status'] ?? 'No Record'); ?>
+                  <?php foreach ($studentRows as $attIdx => $row): ?>
+                    <?php
+                      $attendanceStatus = (string) ($row['status'] ?? 'No Record');
+                      $attChipClass = $attendanceStatus === 'Present' ? 'at-chip-good' : ($attendanceStatus === 'Absent' ? 'at-chip-bad' : ($attendanceStatus === 'Late' ? 'at-chip-neutral' : 'at-chip-muted'));
+                    ?>
                     <tr>
-                      <td><?= esc((string) ($row['student_name'] ?? 'N/A')) ?></td>
+                      <td><?= $attIdx + 1 ?></td>
+                      <td class="fw-semibold"><?= esc((string) ($row['student_name'] ?? 'N/A')) ?></td>
                       <td>
-                        <span class="badge <?= $attendanceStatus === 'Present' ? 'bg-success' : ($attendanceStatus === 'Absent' ? 'bg-danger' : ($attendanceStatus === 'Late' ? 'bg-warning text-dark' : 'bg-secondary')) ?>">
+                        <span class="at-chip <?= $attChipClass ?>">
                           <?= esc($attendanceStatus) ?>
                         </span>
                       </td>
@@ -158,7 +185,7 @@ $isRejected = $statusLabel === 'Rejected';
                     </tr>
                   <?php endforeach; ?>
                   <?php if (empty($studentRows)): ?>
-                    <tr><td colspan="4" class="text-center text-muted py-4">No attendance records found.</td></tr>
+                    <tr><td colspan="5" class="text-center text-muted py-4">No attendance records found.</td></tr>
                   <?php endif; ?>
                 </tbody>
               </table>
@@ -198,54 +225,7 @@ $isRejected = $statusLabel === 'Rejected';
           </div>
         </div>
 
-        <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
-          <div>
-            <?php if ($isApproved): ?>
-              <span class="badge bg-success px-3 py-2">Attendance Finalized (Locked)</span>
-            <?php elseif ($isRejected): ?>
-              <span class="badge bg-danger px-3 py-2">Needs Correction</span>
-            <?php else: ?>
-              <span class="badge bg-primary px-3 py-2">Waiting for Admin Decision</span>
-            <?php endif; ?>
-          </div>
-          <div class="d-flex flex-wrap gap-2">
-            <?php if ($isSubmitted): ?>
-              <form method="post" action="<?= base_url('admin/attendance-monitoring/approve/' . $submissionId) ?>">
-                <?= csrf_field() ?>
-                <button type="submit" class="btn btn-success" onclick="return confirm('Approve and lock this attendance record?');">Approve Attendance</button>
-              </form>
-              <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#rejectModal">Reject</button>
-            <?php elseif ($isRejected): ?>
-              <form method="post" action="<?= base_url('admin/attendance-monitoring/return/' . $submissionId) ?>">
-                <?= csrf_field() ?>
-                <button type="submit" class="btn btn-warning" onclick="return confirm('Send this record back to the teacher?');">Send Back to Teacher</button>
-              </form>
-            <?php endif; ?>
-          </div>
-        </div>
       </div>
-    </div>
-  </div>
-</div>
-
-<div class="modal fade" id="rejectModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title">Reject Attendance</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <form method="post" action="<?= base_url('admin/attendance-monitoring/reject/' . $submissionId) ?>">
-        <?= csrf_field() ?>
-        <div class="modal-body">
-          <label class="form-label fw-semibold">Reason</label>
-          <textarea name="reason" rows="4" class="form-control" placeholder="Missing entries / incorrect attendance data" required></textarea>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
-          <button type="submit" class="btn btn-danger">Submit</button>
-        </div>
-      </form>
     </div>
   </div>
 </div>

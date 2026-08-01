@@ -1,0 +1,1826 @@
+ERROR - 2026-07-08 07:11:10 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Parent_Controller\Home.php(13): App\Models\Parent_Models\DashboardModel->getParentByUserId(52)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 07:11:13 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Parent_Controller\Home.php(53): App\Models\Parent_Models\DashboardModel->getParentByUserId(52)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->childInformation()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 07:11:14 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Parent_Controller\Home.php(88): App\Models\Parent_Models\DashboardModel->getParentByUserId(52)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->enrollment()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 07:11:16 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Parent_Controller\Home.php(119): App\Models\Parent_Models\DashboardModel->getParentByUserId(52)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->attendance()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 07:11:17 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Parent_Controller\Home.php(147): App\Models\Parent_Models\DashboardModel->getParentByUserId(52)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->grades()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 07:11:20 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Parent_Controller\Home.php(208): App\Models\Parent_Models\DashboardModel->getParentByUserId(52)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->announcements()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 07:11:26 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Parent_Controller\Home.php(53): App\Models\Parent_Models\DashboardModel->getParentByUserId(52)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->childInformation()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 07:11:27 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Parent_Controller\Home.php(53): App\Models\Parent_Models\DashboardModel->getParentByUserId(52)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->childInformation()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 07:11:29 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Parent_Controller\Home.php(53): App\Models\Parent_Models\DashboardModel->getParentByUserId(52)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->childInformation()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 07:11:29 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Parent_Controller\Home.php(53): App\Models\Parent_Models\DashboardModel->getParentByUserId(52)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->childInformation()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 07:11:30 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Parent_Controller\Home.php(53): App\Models\Parent_Models\DashboardModel->getParentByUserId(52)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->childInformation()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 07:11:30 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Parent_Controller\Home.php(53): App\Models\Parent_Models\DashboardModel->getParentByUserId(52)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->childInformation()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 07:11:30 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Parent_Controller\Home.php(53): App\Models\Parent_Models\DashboardModel->getParentByUserId(52)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->childInformation()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 07:11:30 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Parent_Controller\Home.php(53): App\Models\Parent_Models\DashboardModel->getParentByUserId(52)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->childInformation()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 07:11:31 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Parent_Controller\Home.php(53): App\Models\Parent_Models\DashboardModel->getParentByUserId(52)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->childInformation()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 07:11:31 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Parent_Controller\Home.php(53): App\Models\Parent_Models\DashboardModel->getParentByUserId(52)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->childInformation()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 07:11:31 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Parent_Controller\Home.php(53): App\Models\Parent_Models\DashboardModel->getParentByUserId(52)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->childInformation()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 07:11:31 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Parent_Controller\Home.php(53): App\Models\Parent_Models\DashboardModel->getParentByUserId(52)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->childInformation()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 07:44:44 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Parent_Controller\Home.php(53): App\Models\Parent_Models\DashboardModel->getParentByUserId(52)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->childInformation()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 07:44:44 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Views\Parent\Templates\header.php(3): App\Models\Parent_Models\DashboardModel->getParentByUserId(52)
+ 7 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Parent\\Templates\\header.php')
+ 8 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 9 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Parent/Templates/header', [], true)
+10 APPPATH\Views\Parent\Dashboard\main.php(18): view('Parent/Templates/header', [...])
+11 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Parent\\Dashboard\\main.php')
+12 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+13 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Parent/Dashboard/main', [], true)
+14 APPPATH\Controllers\Parent_Controller\Home.php(252): view('Parent/Dashboard/main', [...])
+15 APPPATH\Controllers\Parent_Controller\Home.php(59): App\Controllers\Parent_Controller\Home->renderPage(Object(App\Models\Parent_Models\DashboardModel), 'child-information', 'Child Information', 'View child details and school profile.', [...], [...], [...])
+16 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->childInformation()
+17 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+18 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+19 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+20 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+21 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 07:44:54 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Parent_Controller\Home.php(13): App\Models\Parent_Models\DashboardModel->getParentByUserId(52)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 07:44:54 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Views\Parent\Templates\header.php(3): App\Models\Parent_Models\DashboardModel->getParentByUserId(52)
+ 7 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Parent\\Templates\\header.php')
+ 8 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 9 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Parent/Templates/header', [], true)
+10 APPPATH\Views\Parent\Dashboard\main.php(18): view('Parent/Templates/header', [...])
+11 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Parent\\Dashboard\\main.php')
+12 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+13 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Parent/Dashboard/main', [], true)
+14 APPPATH\Controllers\Parent_Controller\Home.php(252): view('Parent/Dashboard/main', [...])
+15 APPPATH\Controllers\Parent_Controller\Home.php(19): App\Controllers\Parent_Controller\Home->renderPage(Object(App\Models\Parent_Models\DashboardModel), 'dashboard', 'Dashboard', 'Overview of child status.', [...], [...], [...])
+16 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->index()
+17 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+18 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+19 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+20 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+21 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 07:45:05 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Parent_Controller\Home.php(208): App\Models\Parent_Models\DashboardModel->getParentByUserId(52)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->announcements()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 07:45:05 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Views\Parent\Templates\header.php(3): App\Models\Parent_Models\DashboardModel->getParentByUserId(52)
+ 7 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Parent\\Templates\\header.php')
+ 8 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 9 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Parent/Templates/header', [], true)
+10 APPPATH\Views\Parent\Dashboard\main.php(18): view('Parent/Templates/header', [...])
+11 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Parent\\Dashboard\\main.php')
+12 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+13 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Parent/Dashboard/main', [], true)
+14 APPPATH\Controllers\Parent_Controller\Home.php(252): view('Parent/Dashboard/main', [...])
+15 APPPATH\Controllers\Parent_Controller\Home.php(212): App\Controllers\Parent_Controller\Home->renderPage(Object(App\Models\Parent_Models\DashboardModel), 'announcements', 'Announcements', 'Stay updated with school notices.', [...], [...], [...])
+16 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->announcements()
+17 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+18 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+19 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+20 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+21 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 07:57:10 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Parent_Controller\Home.php(208): App\Models\Parent_Models\DashboardModel->getParentByUserId(52)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->announcements()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 07:57:10 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Views\Parent\Templates\header.php(3): App\Models\Parent_Models\DashboardModel->getParentByUserId(52)
+ 7 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Parent\\Templates\\header.php')
+ 8 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 9 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Parent/Templates/header', [], true)
+10 APPPATH\Views\Parent\Dashboard\main.php(18): view('Parent/Templates/header', [...])
+11 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Parent\\Dashboard\\main.php')
+12 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+13 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Parent/Dashboard/main', [], true)
+14 APPPATH\Controllers\Parent_Controller\Home.php(252): view('Parent/Dashboard/main', [...])
+15 APPPATH\Controllers\Parent_Controller\Home.php(212): App\Controllers\Parent_Controller\Home->renderPage(Object(App\Models\Parent_Models\DashboardModel), 'announcements', 'Announcements', 'Stay updated with school notices.', [...], [...], [...])
+16 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->announcements()
+17 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+18 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+19 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+20 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+21 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 07:57:13 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Parent_Controller\Home.php(13): App\Models\Parent_Models\DashboardModel->getParentByUserId(52)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 07:57:13 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Views\Parent\Templates\header.php(3): App\Models\Parent_Models\DashboardModel->getParentByUserId(52)
+ 7 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Parent\\Templates\\header.php')
+ 8 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 9 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Parent/Templates/header', [], true)
+10 APPPATH\Views\Parent\Dashboard\main.php(18): view('Parent/Templates/header', [...])
+11 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Parent\\Dashboard\\main.php')
+12 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+13 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Parent/Dashboard/main', [], true)
+14 APPPATH\Controllers\Parent_Controller\Home.php(252): view('Parent/Dashboard/main', [...])
+15 APPPATH\Controllers\Parent_Controller\Home.php(19): App\Controllers\Parent_Controller\Home->renderPage(Object(App\Models\Parent_Models\DashboardModel), 'dashboard', 'Dashboard', 'Overview of child status.', [...], [...], [...])
+16 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->index()
+17 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+18 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+19 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+20 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+21 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 07:57:18 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Parent_Controller\Home.php(53): App\Models\Parent_Models\DashboardModel->getParentByUserId(52)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->childInformation()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 07:57:18 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Views\Parent\Templates\header.php(3): App\Models\Parent_Models\DashboardModel->getParentByUserId(52)
+ 7 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Parent\\Templates\\header.php')
+ 8 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 9 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Parent/Templates/header', [], true)
+10 APPPATH\Views\Parent\Dashboard\main.php(18): view('Parent/Templates/header', [...])
+11 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Parent\\Dashboard\\main.php')
+12 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+13 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Parent/Dashboard/main', [], true)
+14 APPPATH\Controllers\Parent_Controller\Home.php(252): view('Parent/Dashboard/main', [...])
+15 APPPATH\Controllers\Parent_Controller\Home.php(59): App\Controllers\Parent_Controller\Home->renderPage(Object(App\Models\Parent_Models\DashboardModel), 'child-information', 'Child Information', 'View child details and school profile.', [...], [...], [...])
+16 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->childInformation()
+17 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+18 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+19 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+20 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+21 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 07:59:10 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Parent_Controller\Home.php(53): App\Models\Parent_Models\DashboardModel->getParentByUserId(52)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->childInformation()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 07:59:10 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Views\Parent\Templates\header.php(3): App\Models\Parent_Models\DashboardModel->getParentByUserId(52)
+ 7 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Parent\\Templates\\header.php')
+ 8 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 9 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Parent/Templates/header', [], true)
+10 APPPATH\Views\Parent\Dashboard\main.php(18): view('Parent/Templates/header', [...])
+11 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Parent\\Dashboard\\main.php')
+12 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+13 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Parent/Dashboard/main', [], true)
+14 APPPATH\Controllers\Parent_Controller\Home.php(252): view('Parent/Dashboard/main', [...])
+15 APPPATH\Controllers\Parent_Controller\Home.php(59): App\Controllers\Parent_Controller\Home->renderPage(Object(App\Models\Parent_Models\DashboardModel), 'child-information', 'Child Information', 'View child details and school profile.', [...], [...], [...])
+16 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->childInformation()
+17 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+18 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+19 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+20 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+21 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 08:06:09 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 3', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 3')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 3')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Parent_Controller\Home.php(13): App\Models\Parent_Models\DashboardModel->getParentByUserId(3)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 08:06:09 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 3', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 3')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 3')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Views\Parent\Templates\header.php(3): App\Models\Parent_Models\DashboardModel->getParentByUserId(3)
+ 7 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Parent\\Templates\\header.php')
+ 8 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 9 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Parent/Templates/header', [], true)
+10 APPPATH\Views\Parent\Dashboard\main.php(18): view('Parent/Templates/header', [...])
+11 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Parent\\Dashboard\\main.php')
+12 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+13 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Parent/Dashboard/main', [], true)
+14 APPPATH\Controllers\Parent_Controller\Home.php(252): view('Parent/Dashboard/main', [...])
+15 APPPATH\Controllers\Parent_Controller\Home.php(19): App\Controllers\Parent_Controller\Home->renderPage(Object(App\Models\Parent_Models\DashboardModel), 'dashboard', 'Dashboard', 'Overview of child status.', [...], [...], [...])
+16 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->index()
+17 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+18 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+19 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+20 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+21 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 08:06:43 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 3', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 3')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 3')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Parent_Controller\Home.php(13): App\Models\Parent_Models\DashboardModel->getParentByUserId(3)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 08:06:43 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 3', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 3')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 3')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Views\Parent\Templates\header.php(3): App\Models\Parent_Models\DashboardModel->getParentByUserId(3)
+ 7 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Parent\\Templates\\header.php')
+ 8 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 9 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Parent/Templates/header', [], true)
+10 APPPATH\Views\Parent\Dashboard\main.php(18): view('Parent/Templates/header', [...])
+11 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Parent\\Dashboard\\main.php')
+12 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+13 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Parent/Dashboard/main', [], true)
+14 APPPATH\Controllers\Parent_Controller\Home.php(252): view('Parent/Dashboard/main', [...])
+15 APPPATH\Controllers\Parent_Controller\Home.php(19): App\Controllers\Parent_Controller\Home->renderPage(Object(App\Models\Parent_Models\DashboardModel), 'dashboard', 'Dashboard', 'Overview of child status.', [...], [...], [...])
+16 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->index()
+17 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+18 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+19 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+20 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+21 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 08:06:45 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 3', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 3')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 3')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Parent_Controller\Home.php(53): App\Models\Parent_Models\DashboardModel->getParentByUserId(3)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->childInformation()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 08:06:45 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 3', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 3')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 3')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Views\Parent\Templates\header.php(3): App\Models\Parent_Models\DashboardModel->getParentByUserId(3)
+ 7 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Parent\\Templates\\header.php')
+ 8 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 9 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Parent/Templates/header', [], true)
+10 APPPATH\Views\Parent\Dashboard\main.php(18): view('Parent/Templates/header', [...])
+11 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Parent\\Dashboard\\main.php')
+12 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+13 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Parent/Dashboard/main', [], true)
+14 APPPATH\Controllers\Parent_Controller\Home.php(252): view('Parent/Dashboard/main', [...])
+15 APPPATH\Controllers\Parent_Controller\Home.php(59): App\Controllers\Parent_Controller\Home->renderPage(Object(App\Models\Parent_Models\DashboardModel), 'child-information', 'Child Information', 'View child details and school profile.', [...], [...], [...])
+16 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->childInformation()
+17 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+18 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+19 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+20 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+21 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 08:06:46 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 3', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 3')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 3')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Parent_Controller\Home.php(88): App\Models\Parent_Models\DashboardModel->getParentByUserId(3)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->enrollment()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 08:06:46 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 3', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 3')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 3')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Views\Parent\Templates\header.php(3): App\Models\Parent_Models\DashboardModel->getParentByUserId(3)
+ 7 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Parent\\Templates\\header.php')
+ 8 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 9 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Parent/Templates/header', [], true)
+10 APPPATH\Views\Parent\Dashboard\main.php(18): view('Parent/Templates/header', [...])
+11 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Parent\\Dashboard\\main.php')
+12 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+13 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Parent/Dashboard/main', [], true)
+14 APPPATH\Controllers\Parent_Controller\Home.php(252): view('Parent/Dashboard/main', [...])
+15 APPPATH\Controllers\Parent_Controller\Home.php(93): App\Controllers\Parent_Controller\Home->renderPage(Object(App\Models\Parent_Models\DashboardModel), 'enrollment', 'Enrollment', 'Submit enrollment for child and track progress.', [...], [...], [...])
+16 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->enrollment()
+17 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+18 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+19 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+20 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+21 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 08:06:47 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 3', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 3')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 3')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Parent_Controller\Home.php(119): App\Models\Parent_Models\DashboardModel->getParentByUserId(3)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->attendance()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 08:06:47 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 3', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 3')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 3')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Views\Parent\Templates\header.php(3): App\Models\Parent_Models\DashboardModel->getParentByUserId(3)
+ 7 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Parent\\Templates\\header.php')
+ 8 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 9 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Parent/Templates/header', [], true)
+10 APPPATH\Views\Parent\Dashboard\main.php(18): view('Parent/Templates/header', [...])
+11 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Parent\\Dashboard\\main.php')
+12 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+13 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Parent/Dashboard/main', [], true)
+14 APPPATH\Controllers\Parent_Controller\Home.php(252): view('Parent/Dashboard/main', [...])
+15 APPPATH\Controllers\Parent_Controller\Home.php(124): App\Controllers\Parent_Controller\Home->renderPage(Object(App\Models\Parent_Models\DashboardModel), 'attendance', 'Attendance Monitoring', 'Check child attendance records.', [...], [...], [...])
+16 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->attendance()
+17 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+18 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+19 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+20 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+21 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 08:06:49 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 3', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 3')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 3')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Parent_Controller\Home.php(147): App\Models\Parent_Models\DashboardModel->getParentByUserId(3)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->grades()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 08:06:49 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 3', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 3')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 3')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Views\Parent\Templates\header.php(3): App\Models\Parent_Models\DashboardModel->getParentByUserId(3)
+ 7 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Parent\\Templates\\header.php')
+ 8 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 9 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Parent/Templates/header', [], true)
+10 APPPATH\Views\Parent\Dashboard\main.php(18): view('Parent/Templates/header', [...])
+11 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Parent\\Dashboard\\main.php')
+12 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+13 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Parent/Dashboard/main', [], true)
+14 APPPATH\Controllers\Parent_Controller\Home.php(252): view('Parent/Dashboard/main', [...])
+15 APPPATH\Controllers\Parent_Controller\Home.php(152): App\Controllers\Parent_Controller\Home->renderPage(Object(App\Models\Parent_Models\DashboardModel), 'grades', 'Grades Monitoring', 'View child grades per quarter.', [...], [...], [...])
+16 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->grades()
+17 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+18 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+19 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+20 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+21 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 08:06:50 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 3', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 3')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 3')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Parent_Controller\Home.php(177): App\Models\Parent_Models\DashboardModel->getParentByUserId(3)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->bookReservation()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 08:06:50 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 3', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 3')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 3')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Views\Parent\Templates\header.php(3): App\Models\Parent_Models\DashboardModel->getParentByUserId(3)
+ 7 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Parent\\Templates\\header.php')
+ 8 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 9 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Parent/Templates/header', [], true)
+10 APPPATH\Views\Parent\Dashboard\main.php(18): view('Parent/Templates/header', [...])
+11 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Parent\\Dashboard\\main.php')
+12 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+13 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Parent/Dashboard/main', [], true)
+14 APPPATH\Controllers\Parent_Controller\Home.php(252): view('Parent/Dashboard/main', [...])
+15 APPPATH\Controllers\Parent_Controller\Home.php(181): App\Controllers\Parent_Controller\Home->renderPage(Object(App\Models\Parent_Models\DashboardModel), 'book-reservation', 'Book Reservation', 'Reserve books for child.', [...], [...], [...])
+16 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->bookReservation()
+17 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+18 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+19 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+20 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+21 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 08:06:51 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 3', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 3')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 3')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Parent_Controller\Home.php(208): App\Models\Parent_Models\DashboardModel->getParentByUserId(3)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->announcements()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 08:06:51 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 3', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 3')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 3')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Views\Parent\Templates\header.php(3): App\Models\Parent_Models\DashboardModel->getParentByUserId(3)
+ 7 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Parent\\Templates\\header.php')
+ 8 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 9 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Parent/Templates/header', [], true)
+10 APPPATH\Views\Parent\Dashboard\main.php(18): view('Parent/Templates/header', [...])
+11 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Parent\\Dashboard\\main.php')
+12 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+13 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Parent/Dashboard/main', [], true)
+14 APPPATH\Controllers\Parent_Controller\Home.php(252): view('Parent/Dashboard/main', [...])
+15 APPPATH\Controllers\Parent_Controller\Home.php(212): App\Controllers\Parent_Controller\Home->renderPage(Object(App\Models\Parent_Models\DashboardModel), 'announcements', 'Announcements', 'Stay updated with school notices.', [...], [...], [...])
+16 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->announcements()
+17 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+18 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+19 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+20 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+21 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 08:11:00 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Parent_Controller\Home.php(53): App\Models\Parent_Models\DashboardModel->getParentByUserId(52)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->childInformation()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 08:11:00 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Views\Parent\Templates\header.php(3): App\Models\Parent_Models\DashboardModel->getParentByUserId(52)
+ 7 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Parent\\Templates\\header.php')
+ 8 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 9 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Parent/Templates/header', [], true)
+10 APPPATH\Views\Parent\Dashboard\main.php(18): view('Parent/Templates/header', [...])
+11 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Parent\\Dashboard\\main.php')
+12 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+13 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Parent/Dashboard/main', [], true)
+14 APPPATH\Controllers\Parent_Controller\Home.php(252): view('Parent/Dashboard/main', [...])
+15 APPPATH\Controllers\Parent_Controller\Home.php(59): App\Controllers\Parent_Controller\Home->renderPage(Object(App\Models\Parent_Models\DashboardModel), 'child-information', 'Child Information', 'View child details and school profile.', [...], [...], [...])
+16 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->childInformation()
+17 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+18 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+19 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+20 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+21 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 08:12:58 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Parent_Controller\Home.php(13): App\Models\Parent_Models\DashboardModel->getParentByUserId(52)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 08:12:58 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Views\Parent\Templates\header.php(3): App\Models\Parent_Models\DashboardModel->getParentByUserId(52)
+ 7 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Parent\\Templates\\header.php')
+ 8 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 9 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Parent/Templates/header', [], true)
+10 APPPATH\Views\Parent\Dashboard\main.php(18): view('Parent/Templates/header', [...])
+11 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Parent\\Dashboard\\main.php')
+12 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+13 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Parent/Dashboard/main', [], true)
+14 APPPATH\Controllers\Parent_Controller\Home.php(252): view('Parent/Dashboard/main', [...])
+15 APPPATH\Controllers\Parent_Controller\Home.php(19): App\Controllers\Parent_Controller\Home->renderPage(Object(App\Models\Parent_Models\DashboardModel), 'dashboard', 'Dashboard', 'Overview of child status.', [...], [...], [...])
+16 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->index()
+17 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+18 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+19 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+20 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+21 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 08:13:03 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Parent_Controller\Home.php(119): App\Models\Parent_Models\DashboardModel->getParentByUserId(52)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->attendance()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 08:13:03 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Views\Parent\Templates\header.php(3): App\Models\Parent_Models\DashboardModel->getParentByUserId(52)
+ 7 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Parent\\Templates\\header.php')
+ 8 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 9 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Parent/Templates/header', [], true)
+10 APPPATH\Views\Parent\Dashboard\main.php(18): view('Parent/Templates/header', [...])
+11 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Parent\\Dashboard\\main.php')
+12 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+13 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Parent/Dashboard/main', [], true)
+14 APPPATH\Controllers\Parent_Controller\Home.php(252): view('Parent/Dashboard/main', [...])
+15 APPPATH\Controllers\Parent_Controller\Home.php(124): App\Controllers\Parent_Controller\Home->renderPage(Object(App\Models\Parent_Models\DashboardModel), 'attendance', 'Attendance Monitoring', 'Check child attendance records.', [...], [...], [...])
+16 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->attendance()
+17 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+18 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+19 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+20 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+21 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 08:13:11 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Parent_Controller\Home.php(147): App\Models\Parent_Models\DashboardModel->getParentByUserId(52)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->grades()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 08:13:11 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Views\Parent\Templates\header.php(3): App\Models\Parent_Models\DashboardModel->getParentByUserId(52)
+ 7 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Parent\\Templates\\header.php')
+ 8 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 9 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Parent/Templates/header', [], true)
+10 APPPATH\Views\Parent\Dashboard\main.php(18): view('Parent/Templates/header', [...])
+11 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Parent\\Dashboard\\main.php')
+12 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+13 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Parent/Dashboard/main', [], true)
+14 APPPATH\Controllers\Parent_Controller\Home.php(252): view('Parent/Dashboard/main', [...])
+15 APPPATH\Controllers\Parent_Controller\Home.php(152): App\Controllers\Parent_Controller\Home->renderPage(Object(App\Models\Parent_Models\DashboardModel), 'grades', 'Grades Monitoring', 'View child grades per quarter.', [...], [...], [...])
+16 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->grades()
+17 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+18 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+19 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+20 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+21 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 08:13:12 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Parent_Controller\Home.php(177): App\Models\Parent_Models\DashboardModel->getParentByUserId(52)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->bookReservation()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 08:13:12 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Views\Parent\Templates\header.php(3): App\Models\Parent_Models\DashboardModel->getParentByUserId(52)
+ 7 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Parent\\Templates\\header.php')
+ 8 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 9 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Parent/Templates/header', [], true)
+10 APPPATH\Views\Parent\Dashboard\main.php(18): view('Parent/Templates/header', [...])
+11 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Parent\\Dashboard\\main.php')
+12 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+13 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Parent/Dashboard/main', [], true)
+14 APPPATH\Controllers\Parent_Controller\Home.php(252): view('Parent/Dashboard/main', [...])
+15 APPPATH\Controllers\Parent_Controller\Home.php(181): App\Controllers\Parent_Controller\Home->renderPage(Object(App\Models\Parent_Models\DashboardModel), 'book-reservation', 'Book Reservation', 'Reserve books for child.', [...], [...], [...])
+16 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->bookReservation()
+17 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+18 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+19 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+20 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+21 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 08:13:29 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Parent_Controller\Home.php(13): App\Models\Parent_Models\DashboardModel->getParentByUserId(52)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 08:13:29 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Views\Parent\Templates\header.php(3): App\Models\Parent_Models\DashboardModel->getParentByUserId(52)
+ 7 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Parent\\Templates\\header.php')
+ 8 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 9 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Parent/Templates/header', [], true)
+10 APPPATH\Views\Parent\Dashboard\main.php(18): view('Parent/Templates/header', [...])
+11 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Parent\\Dashboard\\main.php')
+12 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+13 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Parent/Dashboard/main', [], true)
+14 APPPATH\Controllers\Parent_Controller\Home.php(252): view('Parent/Dashboard/main', [...])
+15 APPPATH\Controllers\Parent_Controller\Home.php(19): App\Controllers\Parent_Controller\Home->renderPage(Object(App\Models\Parent_Models\DashboardModel), 'dashboard', 'Dashboard', 'Overview of child status.', [...], [...], [...])
+16 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->index()
+17 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+18 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+19 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+20 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+21 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 08:13:35 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Parent_Controller\Home.php(53): App\Models\Parent_Models\DashboardModel->getParentByUserId(52)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->childInformation()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 08:13:35 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Views\Parent\Templates\header.php(3): App\Models\Parent_Models\DashboardModel->getParentByUserId(52)
+ 7 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Parent\\Templates\\header.php')
+ 8 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 9 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Parent/Templates/header', [], true)
+10 APPPATH\Views\Parent\Dashboard\main.php(18): view('Parent/Templates/header', [...])
+11 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Parent\\Dashboard\\main.php')
+12 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+13 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Parent/Dashboard/main', [], true)
+14 APPPATH\Controllers\Parent_Controller\Home.php(252): view('Parent/Dashboard/main', [...])
+15 APPPATH\Controllers\Parent_Controller\Home.php(59): App\Controllers\Parent_Controller\Home->renderPage(Object(App\Models\Parent_Models\DashboardModel), 'child-information', 'Child Information', 'View child details and school profile.', [...], [...], [...])
+16 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->childInformation()
+17 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+18 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+19 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+20 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+21 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 08:13:36 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Parent_Controller\Home.php(13): App\Models\Parent_Models\DashboardModel->getParentByUserId(52)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 08:13:36 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Views\Parent\Templates\header.php(3): App\Models\Parent_Models\DashboardModel->getParentByUserId(52)
+ 7 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Parent\\Templates\\header.php')
+ 8 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 9 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Parent/Templates/header', [], true)
+10 APPPATH\Views\Parent\Dashboard\main.php(18): view('Parent/Templates/header', [...])
+11 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Parent\\Dashboard\\main.php')
+12 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+13 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Parent/Dashboard/main', [], true)
+14 APPPATH\Controllers\Parent_Controller\Home.php(252): view('Parent/Dashboard/main', [...])
+15 APPPATH\Controllers\Parent_Controller\Home.php(19): App\Controllers\Parent_Controller\Home->renderPage(Object(App\Models\Parent_Models\DashboardModel), 'dashboard', 'Dashboard', 'Overview of child status.', [...], [...], [...])
+16 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->index()
+17 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+18 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+19 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+20 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+21 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 08:13:41 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Parent_Controller\Home.php(53): App\Models\Parent_Models\DashboardModel->getParentByUserId(52)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->childInformation()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 08:13:41 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Views\Parent\Templates\header.php(3): App\Models\Parent_Models\DashboardModel->getParentByUserId(52)
+ 7 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Parent\\Templates\\header.php')
+ 8 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 9 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Parent/Templates/header', [], true)
+10 APPPATH\Views\Parent\Dashboard\main.php(18): view('Parent/Templates/header', [...])
+11 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Parent\\Dashboard\\main.php')
+12 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+13 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Parent/Dashboard/main', [], true)
+14 APPPATH\Controllers\Parent_Controller\Home.php(252): view('Parent/Dashboard/main', [...])
+15 APPPATH\Controllers\Parent_Controller\Home.php(59): App\Controllers\Parent_Controller\Home->renderPage(Object(App\Models\Parent_Models\DashboardModel), 'child-information', 'Child Information', 'View child details and school profile.', [...], [...], [...])
+16 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->childInformation()
+17 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+18 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+19 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+20 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+21 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 08:17:15 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Parent_Controller\Home.php(53): App\Models\Parent_Models\DashboardModel->getParentByUserId(52)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->childInformation()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 08:17:15 --> Table 'acadify_db.parents_tbl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = 52')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `parents_tbl`
+WHERE `user_id` = :user_id:', [...], false)
+ 5 APPPATH\Models\Parent_Models\DashboardModel.php(35): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Views\Parent\Templates\header.php(3): App\Models\Parent_Models\DashboardModel->getParentByUserId(52)
+ 7 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Parent\\Templates\\header.php')
+ 8 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 9 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Parent/Templates/header', [], true)
+10 APPPATH\Views\Parent\Dashboard\main.php(18): view('Parent/Templates/header', [...])
+11 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Parent\\Dashboard\\main.php')
+12 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+13 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Parent/Dashboard/main', [], true)
+14 APPPATH\Controllers\Parent_Controller\Home.php(252): view('Parent/Dashboard/main', [...])
+15 APPPATH\Controllers\Parent_Controller\Home.php(59): App\Controllers\Parent_Controller\Home->renderPage(Object(App\Models\Parent_Models\DashboardModel), 'child-information', 'Child Information', 'View child details and school profile.', [...], [...], [...])
+16 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Parent_Controller\Home->childInformation()
+17 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Parent_Controller\Home))
+18 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+19 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+20 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+21 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-08 15:13:12 --> Unknown column 'section_id' in 'where clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT COUNT(*) AS `numrows`
+FROM `attendance_tbl`
+WHERE `section_id` = 4
+AND `attendance_date` = \'2026-07-08\'
+AND `status` = \'Present\'', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT COUNT(*) AS `numrows`
+FROM `attendance_tbl`
+WHERE `section_id` = 4
+AND `attendance_date` = \'2026-07-08\'
+AND `status` = \'Present\'')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT COUNT(*) AS `numrows`
+FROM `attendance_tbl`
+WHERE `section_id` = 4
+AND `attendance_date` = \'2026-07-08\'
+AND `status` = \'Present\'')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1733): CodeIgniter\Database\BaseConnection->query('SELECT COUNT(*) AS `numrows`
+FROM `attendance_tbl`
+WHERE `section_id` = :section_id:
+AND `attendance_date` = :attendance_date:
+AND `status` = :status:', [...], false)
+ 5 APPPATH\Models\Teacher_Models\DashboardModel.php(754): CodeIgniter\Database\BaseBuilder->countAllResults()
+ 6 APPPATH\Models\Teacher_Models\ReportsModel.php(21): App\Models\Teacher_Models\DashboardModel->getReportsData(2)
+ 7 APPPATH\Controllers\Teacher_Controller\Reports.php(20): App\Models\Teacher_Models\ReportsModel->getPageData(2)
+ 8 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Teacher_Controller\Reports->index()
+ 9 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Teacher_Controller\Reports))
+10 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-08 15:13:12 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'section_id' in 'where clause'
+[Method: GET, Route: teacher/reports/school-register]
+in SYSTEMPATH\Database\BaseConnection.php on line 724.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1733): CodeIgniter\Database\BaseConnection->query('SELECT COUNT(*) AS `numrows`
+FROM `attendance_tbl`
+WHERE `section_id` = :section_id:
+AND `attendance_date` = :attendance_date:
+AND `status` = :status:', [...], false)
+ 2 APPPATH\Models\Teacher_Models\DashboardModel.php(754): CodeIgniter\Database\BaseBuilder->countAllResults()
+ 3 APPPATH\Models\Teacher_Models\ReportsModel.php(21): App\Models\Teacher_Models\DashboardModel->getReportsData(2)
+ 4 APPPATH\Controllers\Teacher_Controller\Reports.php(20): App\Models\Teacher_Models\ReportsModel->getPageData(2)
+ 5 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Teacher_Controller\Reports->index()
+ 6 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Teacher_Controller\Reports))
+ 7 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-08 15:13:12 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'section_id' in 'where clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 310.
+ 1 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT COUNT(*) AS `numrows`
+FROM `attendance_tbl`
+WHERE `section_id` = 4
+AND `attendance_date` = \'2026-07-08\'
+AND `status` = \'Present\'')
+ 2 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT COUNT(*) AS `numrows`
+FROM `attendance_tbl`
+WHERE `section_id` = 4
+AND `attendance_date` = \'2026-07-08\'
+AND `status` = \'Present\'')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1733): CodeIgniter\Database\BaseConnection->query('SELECT COUNT(*) AS `numrows`
+FROM `attendance_tbl`
+WHERE `section_id` = :section_id:
+AND `attendance_date` = :attendance_date:
+AND `status` = :status:', [...], false)
+ 4 APPPATH\Models\Teacher_Models\DashboardModel.php(754): CodeIgniter\Database\BaseBuilder->countAllResults()
+ 5 APPPATH\Models\Teacher_Models\ReportsModel.php(21): App\Models\Teacher_Models\DashboardModel->getReportsData(2)
+ 6 APPPATH\Controllers\Teacher_Controller\Reports.php(20): App\Models\Teacher_Models\ReportsModel->getPageData(2)
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Teacher_Controller\Reports->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Teacher_Controller\Reports))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-08 15:13:12 --> [Caused by] mysqli_sql_exception: Unknown column 'section_id' in 'where clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT COUNT(*) AS `numrows`
+FROM `attendance_tbl`
+WHERE `section_id` = 4
+AND `attendance_date` = \'2026-07-08\'
+AND `status` = \'Present\'', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT COUNT(*) AS `numrows`
+FROM `attendance_tbl`
+WHERE `section_id` = 4
+AND `attendance_date` = \'2026-07-08\'
+AND `status` = \'Present\'')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT COUNT(*) AS `numrows`
+FROM `attendance_tbl`
+WHERE `section_id` = 4
+AND `attendance_date` = \'2026-07-08\'
+AND `status` = \'Present\'')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1733): CodeIgniter\Database\BaseConnection->query('SELECT COUNT(*) AS `numrows`
+FROM `attendance_tbl`
+WHERE `section_id` = :section_id:
+AND `attendance_date` = :attendance_date:
+AND `status` = :status:', [...], false)
+ 5 APPPATH\Models\Teacher_Models\DashboardModel.php(754): CodeIgniter\Database\BaseBuilder->countAllResults()
+ 6 APPPATH\Models\Teacher_Models\ReportsModel.php(21): App\Models\Teacher_Models\DashboardModel->getReportsData(2)
+ 7 APPPATH\Controllers\Teacher_Controller\Reports.php(20): App\Models\Teacher_Models\ReportsModel->getPageData(2)
+ 8 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Teacher_Controller\Reports->index()
+ 9 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Teacher_Controller\Reports))
+10 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))

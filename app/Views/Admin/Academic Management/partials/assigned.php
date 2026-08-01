@@ -24,8 +24,7 @@ $supportsAdviserAssignment = $supportsAdviserAssignment ?? false;
             <tr>
               <th style="width:40px">#</th>
               <th>Adviser</th>
-              <th>Grade</th>
-              <th>Section</th>
+              <th>Grade &amp; Section</th>
               <th>School Year</th>
               <th>Term</th>
               <th>Assigned Date</th>
@@ -36,7 +35,10 @@ $supportsAdviserAssignment = $supportsAdviserAssignment ?? false;
             <?php foreach ($adviserAssignments as $advIdx => $assignment): ?>
               <?php
                 $assignmentId = (int) ($assignment['adviser_assignment_id'] ?? 0);
-                $adviserName = trim((string) (($assignment['first_name'] ?? '') . ' ' . ($assignment['last_name'] ?? '')));
+                $firstName = trim((string) ($assignment['first_name'] ?? ''));
+                $lastName = trim((string) ($assignment['last_name'] ?? ''));
+                $adviserName = trim($firstName . ' ' . $lastName);
+                $initials = strtoupper(mb_substr($firstName, 0, 1) . mb_substr($lastName, 0, 1));
                 $assignedDate = (string) ($assignment['assigned_date'] ?? '');
                 $assignedDateLabel = '-';
                 if ($assignedDate !== '') {
@@ -48,23 +50,30 @@ $supportsAdviserAssignment = $supportsAdviserAssignment ?? false;
               ?>
               <tr>
                 <td><?= $advIdx + 1 ?></td>
-                <td><?= esc($adviserName !== '' ? $adviserName : 'N/A') ?></td>
-                <td><?= esc((string) ($assignment['grade_name'] ?? 'N/A')) ?></td>
-                <td><?= esc((string) ($assignment['section_name'] ?? 'N/A')) ?></td>
+                <td>
+                  <div class="d-flex align-items-center gap-2">
+                    <div class="am-avatar"><?= esc($initials !== '' ? $initials : '?') ?></div>
+                    <?= esc($adviserName !== '' ? $adviserName : 'N/A') ?>
+                  </div>
+                </td>
+                <td>
+                  <?= esc((string) ($assignment['grade_name'] ?? 'N/A')) ?>
+                  <span class="am-chip am-chip-code ms-1"><?= esc((string) ($assignment['section_name'] ?? 'N/A')) ?></span>
+                </td>
                 <td><?= esc((string) ($assignment['school_year'] ?? 'N/A')) ?></td>
                 <td><?= esc((string) ($assignment['term'] ?? 'N/A')) ?></td>
                 <td><?= esc($assignedDateLabel) ?></td>
                 <td class="text-end">
                   <form action="<?= base_url('admin/academic-management/advisers/unassign/' . $assignmentId) ?>" method="post" class="d-inline" onsubmit="return confirm('Remove this adviser assignment?');">
                     <?= csrf_field() ?>
-                    <button class="btn btn-sm btn-outline-danger" type="submit">Unassign</button>
+                    <button class="btn btn-sm btn-outline-danger" type="submit"><i class="fas fa-user-minus me-1"></i>Unassign</button>
                   </form>
                 </td>
               </tr>
             <?php endforeach; ?>
             <?php if (empty($adviserAssignments)): ?>
               <tr>
-                <td colspan="8" class="text-center text-muted py-4">No advisers assigned yet.</td>
+                <td colspan="7" class="text-center text-muted py-4">No advisers assigned yet.</td>
               </tr>
             <?php endif; ?>
           </tbody>

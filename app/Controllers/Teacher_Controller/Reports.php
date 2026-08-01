@@ -7,7 +7,7 @@ use App\Models\Teacher_Models\ReportsModel;
 
 class Reports extends BaseController
 {
-    public function index()
+    public function index(?string $reportTab = null)
     {
         $model = new ReportsModel();
         $teacher = $this->resolveTeacher($model);
@@ -16,10 +16,15 @@ class Reports extends BaseController
             return redirect()->to(site_url('auth/logout'))->with('error', 'Teacher account not found.');
         }
 
-        $reportTab = (string) ($this->request->getGet('report_tab') ?? 'school-register');
+        $reportTab = $reportTab ?? (string) ($this->request->getGet('report_tab') ?? 'school-register');
+        if (! in_array($reportTab, ['school-register', 'daily-attendance', 'promotion', 'learner-progress'], true)) {
+            $reportTab = 'school-register';
+        }
+
         $data = $model->getPageData((int) $teacher['teacher_id']);
         $data['teacher'] = $teacher;
         $data['activeMenu'] = 'reports';
+        $data['reportTab'] = $reportTab;
 
         $view = match ($reportTab) {
             'daily-attendance' => 'Teacher/Reports/DailyAttendanceReport/index',

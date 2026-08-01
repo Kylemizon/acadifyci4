@@ -22,6 +22,7 @@ class AnnouncementModel extends Model
     protected $DBGroup = 'default';
 
     private ?bool $announcementFieldsExist = null;
+    private ?bool $categoryColumnExists = null;
 
     public function getAnnouncementById(int $announcementId): ?array
     {
@@ -30,6 +31,10 @@ class AnnouncementModel extends Model
 
         if ($this->hasAnnouncementFields()) {
             $builder->select('a.audience, a.status, a.attachment_path, a.attachment_name');
+        }
+
+        if ($this->hasCategoryColumn()) {
+            $builder->select('a.category');
         }
 
         $row = $builder
@@ -50,6 +55,10 @@ class AnnouncementModel extends Model
             $builder->select('a.audience, a.status, a.attachment_path, a.attachment_name');
         }
 
+        if ($this->hasCategoryColumn()) {
+            $builder->select('a.category');
+        }
+
         return $builder
             ->join('users_tbl u', 'u.user_id = a.posted_by', 'left')
             ->orderBy('a.posted_date', 'DESC')
@@ -67,7 +76,7 @@ class AnnouncementModel extends Model
 
         if ($this->hasAnnouncementFields()) {
             $builder->select('a.audience, a.status, a.attachment_path, a.attachment_name');
-            $builder->whereIn('a.audience', ['All', $audience]);
+            $builder->where("(a.audience = 'All' OR FIND_IN_SET(" . $this->db->escape($audience) . ", a.audience) > 0)", null, false);
             $builder->where('a.status', 'Published');
         }
 
@@ -94,6 +103,10 @@ class AnnouncementModel extends Model
             $data['attachment_name'] = $payload['attachment_name'];
         }
 
+        if ($this->hasCategoryColumn()) {
+            $data['category'] = $payload['category'] ?? 'General';
+        }
+
         return $this->db->table('announcement_tbl')->insert($data);
     }
 
@@ -112,6 +125,7 @@ class AnnouncementModel extends Model
                 'status' => $this->hasAnnouncementFields() ? $payload['status'] : null,
                 'attachment_path' => $this->hasAnnouncementFields() ? $payload['attachment_path'] : null,
                 'attachment_name' => $this->hasAnnouncementFields() ? $payload['attachment_name'] : null,
+                'category' => $this->hasCategoryColumn() ? ($payload['category'] ?? null) : null,
             ], static fn ($value): bool => $value !== null));
     }
 
@@ -136,5 +150,14 @@ class AnnouncementModel extends Model
         }
 
         return $this->announcementFieldsExist;
+    }
+
+    public function hasCategoryColumn(): bool
+    {
+        if ($this->categoryColumnExists === null) {
+            $this->categoryColumnExists = $this->db->fieldExists('category', 'announcement_tbl');
+        }
+
+        return $this->categoryColumnExists;
     }
 }

@@ -7,6 +7,9 @@ $profileErrors = $datasets['profileErrors'] ?? [];
 // Helper: get old input value, fallback to DB value
 $val = fn(string $key, array $src, string $fallback = '') =>
     esc((string) old($key, (string) ($src[$key] ?? $fallback)));
+
+$photoPath = (string) ($profile['photo'] ?? '');
+$photoFile = $photoPath ? basename($photoPath) : '';
 ?>
 
 <?php if (! empty($profileErrors)): ?>
@@ -22,10 +25,17 @@ $val = fn(string $key, array $src, string $fallback = '') =>
 <!-- ── Student Header ─────────────────────────────────────────────── -->
 <div class="card card-soft mb-3">
   <div class="card-body d-flex align-items-center gap-3">
-    <div class="rounded-circle bg-secondary d-flex align-items-center justify-content-center text-white fw-bold"
-         style="width:72px;height:72px;font-size:1.6rem;flex-shrink:0;">
-      <?= esc(strtoupper(substr((string)($student['first_name'] ?? 'S'), 0, 1))) ?>
-    </div>
+    <?php if ($photoFile): ?>
+      <img src="<?= esc(site_url('student/photo/' . rawurlencode($photoFile))) ?>"
+           alt="Photo"
+           class="rounded-circle object-fit-cover border"
+           style="width:72px;height:72px;flex-shrink:0;">
+    <?php else: ?>
+      <div class="rounded-circle bg-secondary d-flex align-items-center justify-content-center text-white fw-bold"
+           style="width:72px;height:72px;font-size:1.6rem;flex-shrink:0;">
+        <?= esc(strtoupper(substr((string)($student['first_name'] ?? 'S'), 0, 1))) ?>
+      </div>
+    <?php endif; ?>
     <div>
       <h5 class="mb-0 fw-semibold">
         <?= esc(trim(($student['first_name'] ?? '') . ' ' . ($student['mid_name'] ?? '') . ' ' . ($student['last_name'] ?? ''))) ?>

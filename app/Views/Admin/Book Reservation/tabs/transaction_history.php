@@ -13,11 +13,28 @@
     </thead>
     <tbody>
       <?php foreach ($transactionHistory as $history): ?>
+        <?php
+          $action = (string) ($history['action'] ?? 'N/A');
+          $actionLower = strtolower($action);
+          if (str_contains($actionLower, 'reject')) {
+            $chipClass = 'book-chip-rejected';
+            $icon = 'fa-times';
+          } elseif (str_contains($actionLower, 'approve')) {
+            $chipClass = 'book-chip-approved';
+            $icon = 'fa-check';
+          } elseif (str_contains($actionLower, 'release')) {
+            $chipClass = 'book-chip-released';
+            $icon = 'fa-hand-holding';
+          } else {
+            $chipClass = 'book-chip-minor';
+            $icon = 'fa-history';
+          }
+        ?>
         <tr>
           <td><?= esc((string) ($history['action_date'] ?? 'N/A')) ?></td>
           <td>#<?= esc((string) ($history['reservation_id'] ?? 0)) ?></td>
-          <td><?= esc((string) ($history['student_name'] ?? 'N/A')) ?></td>
-          <td><?= esc((string) ($history['action'] ?? 'N/A')) ?></td>
+          <td class="fw-semibold"><?= esc((string) ($history['student_name'] ?? 'N/A')) ?></td>
+          <td><span class="book-chip <?= $chipClass ?>"><i class="fas <?= $icon ?>"></i> <?= esc($action) ?></span></td>
           <td><?= esc((string) ($history['performed_by_username'] ?? 'System')) ?></td>
         </tr>
       <?php endforeach; ?>

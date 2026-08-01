@@ -1,5 +1,11 @@
 <?php
-  $currentPath = trim(parse_url(current_url(), PHP_URL_PATH), '/');
+  $sidebarAcademicContext = (new \App\Models\AcademicCalendarModel())->getContext();
+  $sidebarSchoolYearChip = ($sidebarAcademicContext['has_active_school_year'] ?? false)
+    ? 'SY ' . $sidebarAcademicContext['school_year'] . (($sidebarAcademicContext['phase_label'] ?? null) !== null ? ' · ' . $sidebarAcademicContext['term_name'] . ' - ' . $sidebarAcademicContext['phase_label'] : '')
+    : 'No active school year set';
+
+  $currentPath = trim(uri_string(), '/');
+  $isDashboard = $currentPath === 'admin';
   $activeTab = (string) (service('request')->getGet('tab') ?? '');
   $studentTab = (string) (service('request')->getGet('student_tab') ?? 'list');
   $studentStatusFilter = (string) (service('request')->getGet('status') ?? '');
@@ -15,10 +21,11 @@
   $isAcademicManagementMenu = preg_match('#^admin/academic-management(?:/.*)?$#', $currentPath) === 1;
   $isAcademicOverview = $isAcademicManagementMenu && $currentPath === 'admin/academic-management';
   $isAcademicRooms = $isAcademicManagementMenu && preg_match('#^admin/academic-management/rooms$#', $currentPath) === 1;
+  $isAcademicCalendarMenu = preg_match('#^admin/academic-calendar$#', $currentPath) === 1;
+  $isAcademicGroupMenu = $isAcademicManagementMenu || $isAcademicCalendarMenu;
   $isTeacherManagementMenu = preg_match('#^admin/teacher-management(?:/.*)?$#', $currentPath) === 1;
   $isTeacherAdd = $isTeacherManagementMenu && $activeTab === 'add';
   $isTeacherList = $isTeacherManagementMenu && ($activeTab === '' || $activeTab === 'list');
-  $isTeacherSchedule = $isTeacherManagementMenu && $activeTab === 'schedule';
   $isTeacherSubmissions = $isTeacherManagementMenu && $activeTab === 'submissions';
   $isGradesAttendanceMenu = preg_match('#^admin/(?:view-student-grades|attendance-monitoring)(?:/.*)?$#', $currentPath) === 1;
   $isViewStudentGradesIndex = $isGradesAttendanceMenu && $currentPath === 'admin/view-student-grades';
@@ -27,20 +34,32 @@
   $isAttendanceMonitoringReview = $isGradesAttendanceMenu && preg_match('#^admin/attendance-monitoring/review/\d+$#', $currentPath) === 1;
   $isPaymentsBillingMenu = preg_match('#^admin/payments-billing(?:/.*)?$#', $currentPath) === 1;
   $isPaymentsBillingSummary = $isPaymentsBillingMenu && ($activeTab === '' || $activeTab === 'billing');
-  $isPaymentsBillingRecord = $isPaymentsBillingMenu && $activeTab === 'record';
+  $isPaymentsBillingProcess = $isPaymentsBillingMenu && $activeTab === 'process';
   $isPaymentsBillingTransactions = $isPaymentsBillingMenu && $activeTab === 'transactions';
   $isPaymentsBillingHistory = $isPaymentsBillingMenu && $activeTab === 'history';
   $isPaymentsBillingBalances = $isPaymentsBillingMenu && $activeTab === 'balances';
   $isBookReservationMenu = preg_match('#^admin/book-reservation(?:/.*)?$#', $currentPath) === 1;
   $isBookInventory = $isBookReservationMenu && ($activeTab === '' || $activeTab === 'inventory');
   $isBookRequests = $isBookReservationMenu && $activeTab === 'requests';
-  $isBookApproved = $isBookReservationMenu && $activeTab === 'approved';
+  $isBookWalkin = $isBookReservationMenu && $activeTab === 'walkin';
   $isBookHistory = $isBookReservationMenu && $activeTab === 'history';
   $isAnnouncementMenu = preg_match('#^admin/announcement(?:/.*)?$#', $currentPath) === 1;
   $isAnnouncementPost = $isAnnouncementMenu && ($activeTab === '' || $activeTab === 'post');
   $isAnnouncementManage = $isAnnouncementMenu && $activeTab === 'manage';
   $isSystemManagementMenu = preg_match('#^admin/system-management$#', $currentPath) === 1;
   $isSystemUserAccounts = $isSystemManagementMenu && $activeTab === 'accounts';
+  $isNotificationsMenu = preg_match('#^admin/notifications$#', $currentPath) === 1;
+  $isAnnouncementGroupMenu = $isAnnouncementMenu || $isNotificationsMenu;
+
+  $sidebarAdminAlerts = (new \App\Models\Admin_Models\AdminNotificationsModel())->getAlerts();
+
+  $sidebarLoggedInUsername = trim((string) (session()->get('username') ?? ''));
+  $sidebarLoggedInUsername = $sidebarLoggedInUsername !== '' ? $sidebarLoggedInUsername : 'Administrator';
+  $sidebarLoggedInRole = trim((string) (session()->get('role') ?? 'Administrator'));
+
+  $sidebarAdminProfile = (new \App\Models\Admin_Models\AccountModel())->getProfile((int) (session()->get('user_id') ?? 0));
+  $sidebarAdminPhotoFile = basename(trim((string) ($sidebarAdminProfile['photo'] ?? '')));
+  $sidebarAdminPhotoUrl = $sidebarAdminPhotoFile !== '' ? base_url('admin/account/photo/' . rawurlencode($sidebarAdminPhotoFile)) : base_url('assets/') . 'img/profile.jpg';
 ?>
 
 <!-- Sidebar -->
@@ -73,6 +92,13 @@
         <div class="sidebar-wrapper scrollbar scrollbar-inner">
           <div class="sidebar-content">
             <ul class="nav nav-secondary">
+              <li class="nav-item<?= $isDashboard ? ' active' : '' ?>">
+                <a href="<?= base_url('admin') ?>">
+                  <i class="fas fa-tachometer-alt"></i>
+                  <p>Dashboard</p>
+                </a>
+              </li>
+
               <li class="nav-item<?= $isStudentMenu ? ' active submenu' : '' ?>">
                 <a data-bs-toggle="collapse" href="#studentManagement" aria-expanded="<?= $isStudentMenu ? 'true' : 'false' ?>">
                   <i class="fas fa-user-graduate"></i>
@@ -110,7 +136,7 @@
                 <div class="collapse<?= $isPaymentsBillingMenu ? ' show' : '' ?>" id="paymentsBilling">
                   <ul class="nav nav-collapse">
                     <li class="<?= $isPaymentsBillingSummary ? 'active' : '' ?>"><a href="<?= base_url('admin/payments-billing?tab=billing') ?>"><span class="sub-item">Student Billing</span></a></li>
-                    <li class="<?= $isPaymentsBillingRecord ? 'active' : '' ?>"><a href="<?= base_url('admin/payments-billing?tab=record') ?>"><span class="sub-item">Record Payment</span></a></li>
+                    <li class="<?= $isPaymentsBillingProcess ? 'active' : '' ?>"><a href="<?= base_url('admin/payments-billing?tab=process') ?>"><span class="sub-item">Process Payment</span></a></li>
                     <li class="<?= $isPaymentsBillingTransactions ? 'active' : '' ?>"><a href="<?= base_url('admin/payments-billing?tab=transactions') ?>"><span class="sub-item">Payment Transactions</span></a></li>
                     <li class="<?= $isPaymentsBillingHistory ? 'active' : '' ?>"><a href="<?= base_url('admin/payments-billing?tab=history') ?>"><span class="sub-item">Payment History</span></a></li>
                     <li class="<?= $isPaymentsBillingBalances ? 'active' : '' ?>"><a href="<?= base_url('admin/payments-billing?tab=balances') ?>"><span class="sub-item">Outstanding Balances</span></a></li>
@@ -118,16 +144,17 @@
                 </div>
               </li>
 
-              <li class="nav-item<?= $isAcademicManagementMenu ? ' active submenu' : '' ?>">
-                <a data-bs-toggle="collapse" href="#academicManagement" aria-expanded="<?= $isAcademicManagementMenu ? 'true' : 'false' ?>">
+              <li class="nav-item<?= $isAcademicGroupMenu ? ' active submenu' : '' ?>">
+                <a data-bs-toggle="collapse" href="#academicManagement" aria-expanded="<?= $isAcademicGroupMenu ? 'true' : 'false' ?>">
                   <i class="fas fa-book-reader"></i>
                   <p>Academic Management</p>
                   <span class="caret"></span>
                 </a>
-                <div class="collapse<?= $isAcademicManagementMenu ? ' show' : '' ?>" id="academicManagement">
+                <div class="collapse<?= $isAcademicGroupMenu ? ' show' : '' ?>" id="academicManagement">
                   <ul class="nav nav-collapse">
                     <li class="<?= $isAcademicOverview ? 'active' : '' ?>"><a href="<?= base_url('admin/academic-management') ?>"><span class="sub-item">Overview</span></a></li>
                     <li class="<?= $isAcademicRooms ? 'active' : '' ?>"><a href="<?= base_url('admin/academic-management/rooms') ?>"><span class="sub-item">Rooms</span></a></li>
+                    <li class="<?= $isAcademicCalendarMenu ? 'active' : '' ?>"><a href="<?= base_url('admin/academic-calendar') ?>"><span class="sub-item">Academic Calendar</span></a></li>
                   </ul>
                 </div>
               </li>
@@ -142,7 +169,6 @@
                   <ul class="nav nav-collapse">
                     <li class="<?= $isTeacherAdd ? 'active' : '' ?>"><a href="<?= base_url('admin/teacher-management?tab=add') ?>"><span class="sub-item">Add Teacher</span></a></li>
                     <li class="<?= $isTeacherList ? 'active' : '' ?>"><a href="<?= base_url('admin/teacher-management?tab=list') ?>"><span class="sub-item">Teacher List</span></a></li>
-                    <li class="<?= $isTeacherSchedule ? 'active' : '' ?>"><a href="<?= base_url('admin/teacher-management?tab=schedule') ?>"><span class="sub-item">Teacher Schedule</span></a></li>
                     <li class="<?= $isTeacherSubmissions ? 'active' : '' ?>"><a href="<?= base_url('admin/teacher-management?tab=submissions') ?>"><span class="sub-item">Grade Submissions</span></a></li>
                   </ul>
                 </div>
@@ -156,10 +182,8 @@
                 </a>
                 <div class="collapse<?= $isGradesAttendanceMenu ? ' show' : '' ?>" id="gradesAttendance">
                   <ul class="nav nav-collapse">
-                    <li class="disabled"><a href="javascript:void(0);" tabindex="-1" aria-disabled="true"><span class="sub-item text-muted">Encode Grades</span></a></li>
                     <li class="<?= ($isViewStudentGradesIndex || $isViewStudentGradesReview) ? 'active' : '' ?>"><a href="<?= base_url('admin/view-student-grades') ?>"><span class="sub-item">View Student Grades</span></a></li>
                     <li class="<?= ($isAttendanceMonitoringIndex || $isAttendanceMonitoringReview) ? 'active' : '' ?>"><a href="<?= base_url('admin/attendance-monitoring') ?>"><span class="sub-item">Attendance Monitoring</span></a></li>
-                    <li><a href="#"><span class="sub-item">Attendance Reports</span></a></li>
                   </ul>
                 </div>
               </li>
@@ -174,22 +198,30 @@
                   <ul class="nav nav-collapse">
                     <li class="<?= $isBookInventory ? 'active' : '' ?>"><a href="<?= base_url('admin/book-reservation?tab=inventory') ?>"><span class="sub-item">Books Inventory</span></a></li>
                     <li class="<?= $isBookRequests ? 'active' : '' ?>"><a href="<?= base_url('admin/book-reservation?tab=requests') ?>"><span class="sub-item">Book Reservation Requests</span></a></li>
-                    <li class="<?= $isBookApproved ? 'active' : '' ?>"><a href="<?= base_url('admin/book-reservation?tab=approved') ?>"><span class="sub-item">Approved Reservations</span></a></li>
+                    <li class="<?= $isBookWalkin ? 'active' : '' ?>"><a href="<?= base_url('admin/book-reservation?tab=walkin') ?>"><span class="sub-item">Walk-in Reservation</span></a></li>
                     <li class="<?= $isBookHistory ? 'active' : '' ?>"><a href="<?= base_url('admin/book-reservation?tab=history') ?>"><span class="sub-item">Transaction History</span></a></li>
                   </ul>
                 </div>
               </li>
 
-              <li class="nav-item<?= $isAnnouncementMenu ? ' active submenu' : '' ?>">
-                <a data-bs-toggle="collapse" href="#announcementMenu" aria-expanded="<?= $isAnnouncementMenu ? 'true' : 'false' ?>">
+              <li class="nav-item<?= $isAnnouncementGroupMenu ? ' active submenu' : '' ?>">
+                <a data-bs-toggle="collapse" href="#announcementMenu" aria-expanded="<?= $isAnnouncementGroupMenu ? 'true' : 'false' ?>">
                   <i class="fas fa-bullhorn"></i>
                   <p>Announcement</p>
                   <span class="caret"></span>
                 </a>
-                <div class="collapse<?= $isAnnouncementMenu ? ' show' : '' ?>" id="announcementMenu">
+                <div class="collapse<?= $isAnnouncementGroupMenu ? ' show' : '' ?>" id="announcementMenu">
                   <ul class="nav nav-collapse">
                     <li class="<?= $isAnnouncementPost ? 'active' : '' ?>"><a href="<?= base_url('admin/announcement?tab=post') ?>"><span class="sub-item">Post Announcement</span></a></li>
                     <li class="<?= $isAnnouncementManage ? 'active' : '' ?>"><a href="<?= base_url('admin/announcement?tab=manage') ?>"><span class="sub-item">Manage Announcements</span></a></li>
+                    <li class="<?= $isNotificationsMenu ? 'active' : '' ?>">
+                      <a href="<?= base_url('admin/notifications') ?>">
+                        <span class="sub-item">Notifications</span>
+                        <?php if (! empty($sidebarAdminAlerts)): ?>
+                          <span class="badge badge-danger ms-1"><?= esc((string) count($sidebarAdminAlerts)) ?></span>
+                        <?php endif; ?>
+                      </a>
+                    </li>
                   </ul>
                 </div>
               </li>
@@ -219,21 +251,6 @@
                 <div class="collapse<?= $isSystemManagementMenu ? ' show' : '' ?>" id="systemManagement">
                   <ul class="nav nav-collapse">
                     <li class="<?= $isSystemUserAccounts ? 'active' : '' ?>"><a href="<?= base_url('admin/system-management?tab=accounts') ?>"><span class="sub-item">User Accounts</span></a></li>
-                  </ul>
-                </div>
-              </li>
-
-              <li class="nav-item">
-                <a data-bs-toggle="collapse" href="#accountMenu">
-                  <i class="fas fa-user-circle"></i>
-                  <p>Account</p>
-                  <span class="caret"></span>
-                </a>
-                <div class="collapse" id="accountMenu">
-                  <ul class="nav nav-collapse">
-                    <li><a href="#"><span class="sub-item">My Profile</span></a></li>
-                    <li><a href="#"><span class="sub-item">Change Password</span></a></li>
-                    <li><a href="<?= site_url('auth/logout') ?>"><span class="sub-item">Logout</span></a></li>
                   </ul>
                 </div>
               </li>
@@ -278,22 +295,25 @@
               <nav
                 class="navbar navbar-header-left navbar-expand-lg navbar-form nav-search p-0 d-none d-lg-flex"
               >
-                <div class="input-group">
+                <div class="input-group global-search-group">
                   <div class="input-group-prepend">
-                    <button type="submit" class="btn btn-search pe-1">
+                    <button type="button" class="btn btn-search pe-1">
                       <i class="fa fa-search search-icon"></i>
                     </button>
                   </div>
                   <input
                     type="text"
+                    id="globalSearchInput"
                     placeholder="Search students, teachers, payments..."
                     class="form-control"
+                    autocomplete="off"
                   />
+                  <div class="global-search-dropdown" id="globalSearchDropdown"></div>
                 </div>
               </nav>
 
-              <span class="d-none d-lg-inline-block topbar-school-chip me-3">
-                SY 2026-2027 Enrollment Window Open
+              <span class="d-none d-lg-inline-block topbar-school-chip ms-3 me-3">
+                <?= esc($sidebarSchoolYearChip) ?>
               </span>
 
               <ul class="navbar-nav topbar-nav ms-md-auto align-items-center">
@@ -311,106 +331,18 @@
                     <i class="fa fa-search"></i>
                   </a>
                   <ul class="dropdown-menu dropdown-search animated fadeIn">
-                    <form class="navbar-left navbar-form nav-search">
-                      <div class="input-group">
+                    <form class="navbar-left navbar-form nav-search" onsubmit="return false;">
+                      <div class="input-group global-search-group">
                         <input
                           type="text"
+                          id="globalSearchInputMobile"
                           placeholder="Search students, teachers, payments..."
                           class="form-control"
+                          autocomplete="off"
                         />
+                        <div class="global-search-dropdown" id="globalSearchDropdownMobile"></div>
                       </div>
                     </form>
-                  </ul>
-                </li>
-                <li class="nav-item topbar-icon dropdown hidden-caret">
-                  <a
-                    class="nav-link dropdown-toggle"
-                    href="#"
-                    id="messageDropdown"
-                    role="button"
-                    data-bs-toggle="dropdown"
-                    aria-haspopup="true"
-                    aria-expanded="false"
-                  >
-                    <i class="fa fa-envelope"></i>
-                  </a>
-                  <ul
-                    class="dropdown-menu messages-notif-box animated fadeIn"
-                    aria-labelledby="messageDropdown"
-                  >
-                    <li>
-                      <div
-                        class="dropdown-title d-flex justify-content-between align-items-center"
-                      >
-                        School Messages
-                        <a href="#" class="small">Mark all as read</a>
-                      </div>
-                    </li>
-                    <li>
-                      <div class="message-notif-scroll scrollbar-outer">
-                        <div class="notif-center">
-                          <a href="#">
-                            <div class="notif-img">
-                              <img
-                                src="<?= base_url('assets/')?>img/jm_denis.jpg"
-                                alt="Img Profile"
-                              />
-                            </div>
-                            <div class="notif-content">
-                              <span class="subject">Admissions Office</span>
-                              <span class="block"> 12 new applicants need review. </span>
-                              <span class="time">5 minutes ago</span>
-                            </div>
-                          </a>
-                          <a href="#">
-                            <div class="notif-img">
-                              <img
-                                src="<?= base_url('assets/')?>img/chadengle.jpg"
-                                alt="Img Profile"
-                              />
-                            </div>
-                            <div class="notif-content">
-                              <span class="subject">Guidance Office</span>
-                              <span class="block"> Please update section advisories. </span>
-                              <span class="time">12 minutes ago</span>
-                            </div>
-                          </a>
-                          <a href="#">
-                            <div class="notif-img">
-                              <img
-                                src="<?= base_url('assets/')?>img/mlane.jpg"
-                                alt="Img Profile"
-                              />
-                            </div>
-                            <div class="notif-content">
-                              <span class="subject">Principal</span>
-                              <span class="block">
-                                Faculty meeting starts at 3:30 PM.
-                              </span>
-                              <span class="time">12 minutes ago</span>
-                            </div>
-                          </a>
-                          <a href="#">
-                            <div class="notif-img">
-                              <img
-                                src="<?= base_url('assets/')?>img/talha.jpg"
-                                alt="Img Profile"
-                              />
-                            </div>
-                            <div class="notif-content">
-                              <span class="subject">Library</span>
-                              <span class="block"> 8 books are due for return today. </span>
-                              <span class="time">17 minutes ago</span>
-                            </div>
-                          </a>
-                        </div>
-                      </div>
-                    </li>
-                    <li>
-                      <a class="see-all" href="javascript:void(0);"
-                        >Open inbox<i class="fa fa-angle-right"></i>
-                      </a>
-                    </li>
                   </ul>
                 </li>
                 <li class="nav-item topbar-icon dropdown hidden-caret">
@@ -424,7 +356,9 @@
                     aria-expanded="false"
                   >
                     <i class="fa fa-bell"></i>
-                    <span class="notification">4</span>
+                    <?php if (! empty($sidebarAdminAlerts)): ?>
+                      <span class="notification"><?= esc((string) count($sidebarAdminAlerts)) ?></span>
+                    <?php endif; ?>
                   </a>
                   <ul
                     class="dropdown-menu notif-box animated fadeIn"
@@ -432,60 +366,43 @@
                   >
                     <li>
                       <div class="dropdown-title">
-                        You have 4 school notifications
+                        <?= count($sidebarAdminAlerts) > 0
+                          ? 'You have ' . count($sidebarAdminAlerts) . ' alert' . (count($sidebarAdminAlerts) === 1 ? '' : 's')
+                          : 'No pending alerts' ?>
                       </div>
                     </li>
                     <li>
                       <div class="notif-scroll scrollbar-outer">
                         <div class="notif-center">
-                          <a href="#">
-                            <div class="notif-icon notif-primary">
-                              <i class="fa fa-user-plus"></i>
-                            </div>
-                            <div class="notif-content">
-                              <span class="block"> 25 students pre-enrolled today </span>
-                              <span class="time">5 minutes ago</span>
-                            </div>
-                          </a>
-                          <a href="#">
-                            <div class="notif-icon notif-success">
-                              <i class="fa fa-comment"></i>
-                            </div>
-                            <div class="notif-content">
-                              <span class="block">
-                                Grade 10 attendance report is ready
-                              </span>
-                              <span class="time">12 minutes ago</span>
-                            </div>
-                          </a>
-                          <a href="#">
-                            <div class="notif-img">
-                              <img
-                                src="<?= base_url('assets/')?>img/profile2.jpg"
-                                alt="Img Profile"
-                              />
-                            </div>
-                            <div class="notif-content">
-                              <span class="block">
-                                Cashier recorded payment OR-2026-0481
-                              </span>
-                              <span class="time">12 minutes ago</span>
-                            </div>
-                          </a>
-                          <a href="#">
-                            <div class="notif-icon notif-danger">
-                              <i class="fa fa-heart"></i>
-                            </div>
-                            <div class="notif-content">
-                              <span class="block"> Backup completed successfully </span>
-                              <span class="time">17 minutes ago</span>
-                            </div>
-                          </a>
+                          <?php if (empty($sidebarAdminAlerts)): ?>
+                            <a href="javascript:void(0);">
+                              <div class="notif-content">
+                                <span class="block">You're all caught up.</span>
+                              </div>
+                            </a>
+                          <?php else: ?>
+                            <?php foreach ($sidebarAdminAlerts as $sidebarAlert):
+                              $sidebarAlertIconClass = match ($sidebarAlert['priority'] ?? 'low') {
+                                  'high' => 'notif-danger',
+                                  'medium' => 'notif-info',
+                                  default => 'notif-primary',
+                              };
+                            ?>
+                              <a href="<?= esc((string) ($sidebarAlert['action_url'] ?? base_url('admin/notifications'))) ?>">
+                                <div class="notif-icon <?= $sidebarAlertIconClass ?>">
+                                  <i class="fa fa-exclamation-circle"></i>
+                                </div>
+                                <div class="notif-content">
+                                  <span class="block"><?= esc((string) $sidebarAlert['message']) ?></span>
+                                </div>
+                              </a>
+                            <?php endforeach; ?>
+                          <?php endif; ?>
                         </div>
                       </div>
                     </li>
                     <li>
-                      <a class="see-all" href="javascript:void(0);"
+                      <a class="see-all" href="<?= base_url('admin/notifications') ?>"
                         >View notification center<i class="fa fa-angle-right"></i>
                       </a>
                     </li>
@@ -508,7 +425,7 @@
                     <div class="quick-actions-scroll scrollbar-outer">
                       <div class="quick-actions-items">
                         <div class="row m-0">
-                          <a class="col-6 col-md-4 p-0" href="#">
+                          <a class="col-6 col-md-4 p-0" href="<?= base_url('admin/academic-calendar') ?>">
                             <div class="quick-actions-item">
                               <div class="avatar-item bg-danger rounded-circle">
                                 <i class="far fa-calendar-alt"></i>
@@ -516,25 +433,25 @@
                               <span class="text">Class Calendar</span>
                             </div>
                           </a>
-                          <a class="col-6 col-md-4 p-0" href="#">
+                          <a class="col-6 col-md-4 p-0" href="<?= base_url('admin/academic-management') ?>">
                             <div class="quick-actions-item">
                               <div
                                 class="avatar-item bg-warning rounded-circle"
                               >
-                                <i class="fas fa-map"></i>
+                                <i class="fas fa-book-reader"></i>
                               </div>
-                              <span class="text">Campus Map</span>
+                              <span class="text">Academic Management</span>
                             </div>
                           </a>
-                          <a class="col-6 col-md-4 p-0" href="#">
+                          <a class="col-6 col-md-4 p-0" href="<?= base_url('admin/enrollment/history') ?>">
                             <div class="quick-actions-item">
                               <div class="avatar-item bg-info rounded-circle">
-                                <i class="fas fa-file-excel"></i>
+                                <i class="fas fa-file-signature"></i>
                               </div>
-                              <span class="text">Reports</span>
+                              <span class="text">Enrollment History</span>
                             </div>
                           </a>
-                          <a class="col-6 col-md-4 p-0" href="#">
+                          <a class="col-6 col-md-4 p-0" href="<?= base_url('admin/announcement') ?>">
                             <div class="quick-actions-item">
                               <div
                                 class="avatar-item bg-success rounded-circle"
@@ -544,7 +461,7 @@
                               <span class="text">Announcements</span>
                             </div>
                           </a>
-                          <a class="col-6 col-md-4 p-0" href="#">
+                          <a class="col-6 col-md-4 p-0" href="<?= base_url('admin/payments-billing?tab=billing') ?>">
                             <div class="quick-actions-item">
                               <div
                                 class="avatar-item bg-primary rounded-circle"
@@ -554,7 +471,7 @@
                               <span class="text">Billing</span>
                             </div>
                           </a>
-                          <a class="col-6 col-md-4 p-0" href="#">
+                          <a class="col-6 col-md-4 p-0" href="<?= base_url('admin/payments-billing?tab=process') ?>">
                             <div class="quick-actions-item">
                               <div
                                 class="avatar-item bg-secondary rounded-circle"
@@ -579,14 +496,14 @@
                   >
                     <div class="avatar-sm">
                       <img
-                        src="<?= base_url('assets/')?>img/profile.jpg"
+                        src="<?= esc($sidebarAdminPhotoUrl) ?>"
                         alt="..."
                         class="avatar-img rounded-circle"
                       />
                     </div>
                     <span class="profile-username">
                       <span class="op-7">Hi,</span>
-                      <span class="fw-bold">Registrar</span>
+                      <span class="fw-bold"><?= esc($sidebarLoggedInUsername) ?></span>
                     </span>
                   </a>
                   <ul class="dropdown-menu dropdown-user animated fadeIn">
@@ -595,16 +512,16 @@
                         <div class="user-box">
                           <div class="avatar-lg">
                             <img
-                              src="<?= base_url('assets/')?>img/profile.jpg"
+                              src="<?= esc($sidebarAdminPhotoUrl) ?>"
                               alt="image profile"
                               class="avatar-img rounded"
                             />
                           </div>
                           <div class="u-text">
-                            <h4>Registrar Office</h4>
-                            <p class="text-muted">registrar@acadify.edu</p>
+                            <h4><?= esc($sidebarLoggedInUsername) ?></h4>
+                            <p class="text-muted"><?= esc($sidebarLoggedInRole) ?></p>
                             <a
-                              href="#"
+                              href="<?= base_url('admin/account') ?>"
                               class="btn btn-xs btn-secondary btn-sm"
                               >Open Profile</a
                             >
@@ -613,13 +530,9 @@
                       </li>
                       <li>
                         <div class="dropdown-divider"></div>
-                        <a class="dropdown-item" href="#">My Profile</a>
-                        <a class="dropdown-item" href="#">Notifications</a>
-                        <a class="dropdown-item" href="#">Inbox</a>
+                        <a class="dropdown-item" href="<?= base_url('admin/account') ?>">My Profile</a>
                         <div class="dropdown-divider"></div>
-                        <a class="dropdown-item" href="#">Account Settings</a>
-                        <div class="dropdown-divider"></div>
-                        <a class="dropdown-item" href="#">Logout</a>
+                        <a class="dropdown-item" href="<?= site_url('auth/logout') ?>">Logout</a>
                       </li>
                     </div>
                   </ul>
@@ -628,4 +541,159 @@
             </div>
           </nav>
           <!-- End Navbar -->
+
+          <script>
+            (function () {
+              const SEARCH_URL = <?= json_encode(base_url('admin/search-suggest')) ?>;
+              const GROUP_LABELS = { students: 'Students', teachers: 'Teachers', payments: 'Payments' };
+              const GROUP_ORDER = ['students', 'teachers', 'payments'];
+
+              function attachGlobalSearch(inputId, dropdownId) {
+                const input = document.getElementById(inputId);
+                const dropdown = document.getElementById(dropdownId);
+
+                if (!input || !dropdown) {
+                  return;
+                }
+
+                let debounceTimer = null;
+                let activeIndex = -1;
+                let items = [];
+                let requestToken = 0;
+
+                function closeDropdown() {
+                  dropdown.classList.remove('is-open');
+                  dropdown.innerHTML = '';
+                  activeIndex = -1;
+                  items = [];
+                }
+
+                function renderMessage(text) {
+                  dropdown.innerHTML = '<div class="global-search-empty">' + text + '</div>';
+                  dropdown.classList.add('is-open');
+                }
+
+                function renderResults(data) {
+                  const fragments = [];
+                  items = [];
+
+                  GROUP_ORDER.forEach(function (group) {
+                    const rows = data[group] || [];
+
+                    if (rows.length === 0) {
+                      return;
+                    }
+
+                    fragments.push('<div class="global-search-group-label">' + GROUP_LABELS[group] + '</div>');
+
+                    rows.forEach(function (row) {
+                      const idx = items.length;
+                      items.push(row);
+                      fragments.push(
+                        '<a href="' + row.url + '" class="global-search-item" data-idx="' + idx + '">' +
+                          '<span class="gs-title"></span>' +
+                          '<span class="gs-subtitle"></span>' +
+                        '</a>'
+                      );
+                    });
+                  });
+
+                  if (items.length === 0) {
+                    renderMessage('No matches found.');
+                    return;
+                  }
+
+                  dropdown.innerHTML = fragments.join('');
+                  dropdown.classList.add('is-open');
+
+                  const anchors = dropdown.querySelectorAll('.global-search-item');
+                  anchors.forEach(function (anchor) {
+                    const row = items[parseInt(anchor.getAttribute('data-idx'), 10)];
+                    anchor.querySelector('.gs-title').textContent = row.label;
+                    anchor.querySelector('.gs-subtitle').textContent = row.subtitle;
+                  });
+                }
+
+                function updateActiveHighlight() {
+                  const anchors = dropdown.querySelectorAll('.global-search-item');
+                  anchors.forEach(function (anchor, idx) {
+                    anchor.classList.toggle('is-active', idx === activeIndex);
+                  });
+                }
+
+                function runSearch(query) {
+                  const token = ++requestToken;
+
+                  fetch(SEARCH_URL + '?q=' + encodeURIComponent(query), { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+                    .then(function (res) { return res.json(); })
+                    .then(function (data) {
+                      if (token !== requestToken) {
+                        return;
+                      }
+                      renderResults(data);
+                    })
+                    .catch(function () {
+                      if (token !== requestToken) {
+                        return;
+                      }
+                      renderMessage('Search is unavailable right now.');
+                    });
+                }
+
+                input.addEventListener('input', function () {
+                  const query = input.value.trim();
+
+                  clearTimeout(debounceTimer);
+                  activeIndex = -1;
+
+                  if (query.length < 2) {
+                    closeDropdown();
+                    if (query.length > 0) {
+                      renderMessage('Keep typing (2+ characters)...');
+                    }
+                    return;
+                  }
+
+                  renderMessage('Searching...');
+                  debounceTimer = setTimeout(function () { runSearch(query); }, 300);
+                });
+
+                input.addEventListener('keydown', function (e) {
+                  const anchors = dropdown.querySelectorAll('.global-search-item');
+
+                  if (!dropdown.classList.contains('is-open') || anchors.length === 0) {
+                    return;
+                  }
+
+                  if (e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    activeIndex = Math.min(activeIndex + 1, anchors.length - 1);
+                    updateActiveHighlight();
+                  } else if (e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    activeIndex = Math.max(activeIndex - 1, 0);
+                    updateActiveHighlight();
+                  } else if (e.key === 'Enter') {
+                    e.preventDefault();
+                    const target = activeIndex >= 0 ? anchors[activeIndex] : anchors[0];
+                    if (target) {
+                      window.location.href = target.getAttribute('href');
+                    }
+                  } else if (e.key === 'Escape') {
+                    closeDropdown();
+                    input.blur();
+                  }
+                });
+
+                document.addEventListener('click', function (e) {
+                  if (!input.contains(e.target) && !dropdown.contains(e.target)) {
+                    closeDropdown();
+                  }
+                });
+              }
+
+              attachGlobalSearch('globalSearchInput', 'globalSearchDropdown');
+              attachGlobalSearch('globalSearchInputMobile', 'globalSearchDropdownMobile');
+            })();
+          </script>
         </div>

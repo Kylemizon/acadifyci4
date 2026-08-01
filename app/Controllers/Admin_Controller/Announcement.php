@@ -20,10 +20,27 @@ class Announcement extends BaseController
         $requestedTab = (string) ($this->request->getGet('tab') ?? 'post');
         $activeTab = in_array($requestedTab, $allowedTabs, true) ? $requestedTab : 'post';
 
+        $announcements = $this->model->getAnnouncements();
+
+        $publishedCount = 0;
+        $draftCount = 0;
+        foreach ($announcements as $announcement) {
+            if ((string) ($announcement['status'] ?? 'Published') === 'Draft') {
+                $draftCount++;
+            } else {
+                $publishedCount++;
+            }
+        }
+
         $data = [
             'activeTab' => $activeTab,
-            'announcements' => $this->model->getAnnouncements(),
+            'announcements' => $announcements,
             'supportsAnnouncementFields' => $this->model->hasAnnouncementFields(),
+            'summary' => [
+                'total' => count($announcements),
+                'published' => $publishedCount,
+                'draft' => $draftCount,
+            ],
         ];
 
         return view('Admin/Templates/header')
@@ -98,20 +115,30 @@ class Announcement extends BaseController
     {
         $title = trim((string) $this->request->getPost('title'));
         $message = trim((string) $this->request->getPost('message'));
-        $audience = trim((string) $this->request->getPost('audience'));
+        $audienceInput = $this->request->getPost('audience');
         $status = trim((string) $this->request->getPost('status'));
+        $category = trim((string) $this->request->getPost('category'));
 
         if ($title === '' || $message === '') {
             return null;
         }
 
         $allowedAudience = ['All', 'Administrators', 'Teachers', 'Parents', 'Students'];
-        if (! in_array($audience, $allowedAudience, true)) {
+        $selectedAudience = array_values(array_intersect($allowedAudience, (array) $audienceInput));
+
+        if (in_array('All', $selectedAudience, true) || $selectedAudience === []) {
             $audience = 'All';
+        } else {
+            $audience = implode(',', $selectedAudience);
         }
 
         if (! in_array($status, ['Draft', 'Published'], true)) {
             $status = 'Published';
+        }
+
+        $allowedCategories = ['General', 'Important', 'Academic', 'Event', 'Holiday', 'Emergency'];
+        if (! in_array($category, $allowedCategories, true)) {
+            $category = 'General';
         }
 
         $attachmentPath = null;
@@ -139,6 +166,7 @@ class Announcement extends BaseController
             'posted_by' => $postedBy,
             'audience' => $audience,
             'status' => $status,
+            'category' => $category,
             'attachment_path' => $attachmentPath,
             'attachment_name' => $attachmentName,
         ];

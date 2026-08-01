@@ -27,16 +27,50 @@ class DashboardModel extends Model
         return $summary;
     }
 
+    /**
+     * A parent account has no dedicated parents_tbl in this schema — the login
+     * (users_tbl.user_id) is linked to a student directly through
+     * guardians_tbl.users_id. "parent_id" below is kept as an alias for the
+     * user id so the rest of the model/controller can stay unchanged.
+     */
     public function getParentByUserId(int $userId): ?array
     {
         try {
-            return $this->db->table('parents_tbl')
-                ->where('user_id', $userId)
+            $row = $this->db->table('guardians_tbl')
+                ->where('users_id', $userId)
+                ->orderBy('guardian_id', 'ASC')
                 ->get()
                 ->getRowArray();
+
+            if (! $row) {
+                return null;
+            }
+
+            return [
+                'parent_id'      => $userId,
+                'user_id'        => $userId,
+                'full_name'      => trim(($row['fname'] ?? '') . ' ' . ($row['mname'] ?? '') . ' ' . ($row['lname'] ?? '')),
+                'contact_number' => $row['contact_number'] ?? null,
+                'guardian_type'  => $row['guardian_type'] ?? null,
+            ];
         } catch (\Throwable $e) {
             return null;
         }
+    }
+
+    /**
+     * students_tbl has no grade_level_id/section_id of its own — a student's
+     * current grade/section comes from their latest enrollment_tbl row.
+     */
+    private function gradeLevelSubquery(): string
+    {
+        return '(SELECT e1.student_id, e1.grade_level_id, e1.section_id
+            FROM enrollment_tbl e1
+            INNER JOIN (
+                SELECT student_id, MAX(enrollment_id) AS latest_id
+                FROM enrollment_tbl GROUP BY student_id
+            ) le ON le.latest_id = e1.enrollment_id
+        ) le';
     }
 
     public function getLinkedStudent(?int $parentId): ?array
@@ -45,66 +79,40 @@ class DashboardModel extends Model
             return null;
         }
 
-        $hasGradeCol   = in_array('grade_level_id', $this->db->getFieldNames('students_tbl'), true);
-        $hasSectionCol = in_array('section_id',     $this->db->getFieldNames('students_tbl'), true);
-        $gradeSub = '(SELECT e1.student_id, e1.grade_level_id, e1.section_id
-            FROM enrollment_tbl e1
-            INNER JOIN (
-                SELECT student_id, MAX(enrollment_id) AS latest_id
-                FROM enrollment_tbl GROUP BY student_id
-            ) le ON le.latest_id = e1.enrollment_id
-        ) le';
-
-        $addGradeJoins = function($builder) use ($hasGradeCol, $hasSectionCol, $gradeSub) {
-            if ($hasGradeCol && $hasSectionCol) {
-                return $builder
-                    ->select('gl.grade_name, sec.section_name')
-                    ->join('grade_level_tbl gl',  'gl.grade_level_id = s.grade_level_id', 'left')
-                    ->join('section_tbl sec',      'sec.section_id = s.section_id',        'left');
-            }
-            return $builder
-                ->select('gl.grade_name, sec.section_name')
-                ->join($gradeSub,                'le.student_id = s.student_id',          'left', false)
-                ->join('grade_level_tbl gl',     'gl.grade_level_id = le.grade_level_id', 'left')
-                ->join('section_tbl sec',        'sec.section_id = le.section_id',        'left');
-        };
-
         try {
-            $builder = $this->db->table('parent_student_map_tbl m')
-                ->select('s.student_id, s.student_no, s.first_name, s.mid_name, s.last_name, s.status')
-                ->join('students_tbl s', 's.student_id = m.student_id', 'inner')
-                ->where('m.parent_id', $parentId)
-                ->orderBy('m.is_primary', 'DESC')
-                ->orderBy('m.map_id', 'ASC')
-                ->limit(1);
-
-            $mappedStudent = $addGradeJoins($builder)->get()->getRowArray();
-
-            if ($mappedStudent) {
-                return $mappedStudent;
-            }
-        } catch (\Throwable $e) {
-            // Fallback below keeps compatibility for environments that have no mapping table yet.
-        }
-
-        try {
-            $reservation = $this->db->table('books_reservation_tbl')
-                ->select('student_id')
-                ->where('parent_id', $parentId)
-                ->orderBy('reservation_date', 'DESC')
+            $self = $this->db->table('guardians_tbl')
+                ->select('fname, lname, guardian_type')
+                ->where('users_id', $parentId)
                 ->limit(1)
                 ->get()
                 ->getRowArray();
 
-            if (! $reservation || empty($reservation['student_id'])) {
-                return null;
+            $builder = $this->db->table('guardians_tbl g')
+                ->select('s.student_id, s.student_no, s.first_name, s.mid_name, s.last_name, s.status, gl.grade_level_id, gl.grade_name, sec.section_id, sec.section_name, r.room_name')
+                ->join('students_tbl s',            's.student_id = g.student_id',           'inner')
+                ->join($this->gradeLevelSubquery(), 'le.student_id = s.student_id',           'left', false)
+                ->join('grade_level_tbl gl',        'gl.grade_level_id = le.grade_level_id', 'left')
+                ->join('section_tbl sec',           'sec.section_id = le.section_id',        'left')
+                ->join('rooms_tbl r',               'r.room_id = sec.room_id',               'left')
+                ->groupBy('s.student_id');
+
+            if ($self) {
+                $builder->groupStart()
+                    ->where('g.users_id', $parentId)
+                    ->orGroupStart()
+                        ->where('g.fname', $self['fname'])
+                        ->where('g.lname', $self['lname'])
+                        ->where('g.guardian_type', $self['guardian_type'])
+                    ->groupEnd()
+                ->groupEnd();
+            } else {
+                $builder->where('g.users_id', $parentId);
             }
 
-            $builder = $this->db->table('students_tbl s')
-                ->select('s.student_id, s.student_no, s.first_name, s.mid_name, s.last_name, s.status')
-                ->where('s.student_id', (int) $reservation['student_id']);
-
-            return $addGradeJoins($builder)->get()->getRowArray();
+            return $builder->orderBy('s.student_id', 'ASC')
+                ->limit(1)
+                ->get()
+                ->getRowArray();
         } catch (\Throwable $e) {
             return null;
         }
@@ -117,17 +125,62 @@ class DashboardModel extends Model
         }
 
         try {
-            return $this->db->table('parent_student_map_tbl m')
-                ->select('s.student_id, s.student_no, s.first_name, s.last_name, m.is_primary')
-                ->join('students_tbl s', 's.student_id = m.student_id', 'inner')
-                ->where('m.parent_id', $parentId)
-                ->orderBy('m.is_primary', 'DESC')
-                ->orderBy('s.last_name', 'ASC')
-                ->orderBy('s.first_name', 'ASC')
+            $self = $this->db->table('guardians_tbl')
+                ->select('fname, lname, guardian_type')
+                ->where('users_id', $parentId)
+                ->limit(1)
+                ->get()
+                ->getRowArray();
+
+            $builder = $this->db->table('guardians_tbl g')
+                ->select('s.student_id, s.student_no, s.first_name, s.last_name, gl.grade_level_id, gl.grade_name')
+                ->join('students_tbl s',            's.student_id = g.student_id',           'inner')
+                ->join($this->gradeLevelSubquery(), 'le.student_id = s.student_id',           'left', false)
+                ->join('grade_level_tbl gl',        'gl.grade_level_id = le.grade_level_id', 'left')
+                ->groupBy('s.student_id');
+
+            if ($self) {
+                $builder->groupStart()
+                    ->where('g.users_id', $parentId)
+                    ->orGroupStart()
+                        ->where('g.fname', $self['fname'])
+                        ->where('g.lname', $self['lname'])
+                        ->where('g.guardian_type', $self['guardian_type'])
+                    ->groupEnd()
+                ->groupEnd();
+            } else {
+                $builder->where('g.users_id', $parentId);
+            }
+
+            $rows = $builder->orderBy('s.student_id', 'ASC')
                 ->get()
                 ->getResultArray();
+
+            foreach ($rows as $index => &$row) {
+                $row['is_primary'] = $index === 0 ? 1 : 0;
+            }
+            unset($row);
+
+            return $rows;
         } catch (\Throwable $e) {
             return [];
+        }
+    }
+
+    public function getStudentFullData(int $studentId): ?array
+    {
+        try {
+            return $this->db->table('students_tbl s')
+                ->select('s.student_id, s.student_no, s.first_name, s.mid_name, s.last_name, s.status, gl.grade_level_id, gl.grade_name, sec.section_id, sec.section_name, r.room_name')
+                ->join($this->gradeLevelSubquery(), 'le.student_id = s.student_id',           'left', false)
+                ->join('grade_level_tbl gl',        'gl.grade_level_id = le.grade_level_id', 'left')
+                ->join('section_tbl sec',           'sec.section_id = le.section_id',        'left')
+                ->join('rooms_tbl r',               'r.room_id = sec.room_id',               'left')
+                ->where('s.student_id', $studentId)
+                ->get()
+                ->getRowArray();
+        } catch (\Throwable $e) {
+            return null;
         }
     }
 
@@ -138,6 +191,57 @@ class DashboardModel extends Model
                 ->where('student_id', $studentId)
                 ->get()
                 ->getRowArray();
+        } catch (\Throwable $e) {
+            return null;
+        }
+    }
+
+    public function updateStudentPhoto(int $studentId, string $photoPath): bool
+    {
+        try {
+            $existing = $this->db->table('students_profile_tbl')
+                ->where('student_id', $studentId)
+                ->get()->getRowArray();
+
+            if ($existing) {
+                $this->db->table('students_profile_tbl')
+                    ->where('student_id', $studentId)
+                    ->update(['photo' => $photoPath]);
+            } else {
+                $this->db->table('students_profile_tbl')
+                    ->insert(['student_id' => $studentId, 'photo' => $photoPath]);
+            }
+
+            return true;
+        } catch (\Throwable $e) {
+            return false;
+        }
+    }
+
+    public function getSectionAdviser(int $sectionId): ?string
+    {
+        if ($sectionId <= 0) {
+            return null;
+        }
+
+        try {
+            $row = $this->db->table('adviser_assignment_tbl aa')
+                ->select('t.first_name, t.last_name')
+                ->join('teachers_tbl t', 't.teacher_id = aa.teacher_id', 'inner')
+                ->where('aa.section_id', $sectionId)
+                ->where('aa.status', 'Active')
+                ->orderBy('aa.assigned_date', 'DESC')
+                ->limit(1)
+                ->get()
+                ->getRowArray();
+
+            if (! $row) {
+                return null;
+            }
+
+            $name = trim(($row['first_name'] ?? '') . ' ' . ($row['last_name'] ?? ''));
+
+            return $name !== '' ? $name : null;
         } catch (\Throwable $e) {
             return null;
         }
@@ -245,13 +349,41 @@ class DashboardModel extends Model
         }
     }
 
+    public function getSubjectCountForGrade(int $gradeLevelId): int
+    {
+        if ($gradeLevelId <= 0) {
+            return 0;
+        }
+
+        try {
+            return $this->db->table('subjects_tbl')
+                ->where('grade_level_id', $gradeLevelId)
+                ->countAllResults();
+        } catch (\Throwable $e) {
+            return 0;
+        }
+    }
+
     public function getBookReservations(int $parentId, int $limit = 10): array
     {
+        if (! $parentId) {
+            return [];
+        }
+
         try {
+            $studentIds = array_column($this->getLinkedStudents($parentId), 'student_id');
+
+            if (empty($studentIds)) {
+                return [];
+            }
+
             return $this->db->table('books_reservation_tbl br')
-                ->select('br.reservation_date, br.status, s.first_name, s.last_name')
+                ->select('br.reservation_id, br.student_id, br.reservation_date, br.status, s.first_name, s.last_name, COALESCE(SUM(i.quantity * b.price), 0) AS total_amount', false)
                 ->join('students_tbl s', 's.student_id = br.student_id', 'left')
-                ->where('br.parent_id', $parentId)
+                ->join('book_reservation_items_tbl i', 'i.reservation_id = br.reservation_id', 'left')
+                ->join('books_tbl b', 'b.book_id = i.book_id', 'left')
+                ->whereIn('br.student_id', $studentIds)
+                ->groupBy('br.reservation_id')
                 ->orderBy('br.reservation_date', 'DESC')
                 ->limit($limit)
                 ->get()
@@ -269,7 +401,7 @@ class DashboardModel extends Model
 
             if ($this->db->fieldExists('audience', 'announcement_tbl')) {
                 $builder->select('audience');
-                $builder->whereIn('audience', ['All', 'Parents']);
+                $builder->where("(audience = 'All' OR FIND_IN_SET('Parents', audience) > 0)", null, false);
             }
 
             if ($this->db->fieldExists('status', 'announcement_tbl')) {

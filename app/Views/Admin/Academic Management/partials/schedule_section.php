@@ -18,7 +18,7 @@ $defaultSchoolYear = $defaultSchoolYear ?? '';
       </div>
     </div>
 
-    <form class="row g-3 align-items-end mb-4" action="<?= base_url('admin/academic-management/schedules/store') ?>" method="post" data-schedule-form>
+    <form class="row g-3 align-items-end mb-4 am-schedule-form" action="<?= base_url('admin/academic-management/schedules/store') ?>" method="post" data-schedule-form>
       <?= csrf_field() ?>
       <div class="col-md-2">
         <label class="form-label">Grade</label>
@@ -146,43 +146,33 @@ $defaultSchoolYear = $defaultSchoolYear ?? '';
             ?>
             <tr data-schedule-row data-grade-id="<?= (int) ($schedule['grade_level_id'] ?? 0) ?>">
               <td><?= $schedIdx + 1 ?></td>
-              <td><?= esc($teacherName !== '' ? $teacherName : 'N/A') ?></td>
+              <td class="fw-semibold"><?= esc($teacherName !== '' ? $teacherName : 'N/A') ?></td>
               <td><?= esc($subjectName) ?></td>
               <td>
                 <?= esc($sectionName) ?>
                 <?php if ($gradeName !== ''): ?>
-                  <span class="badge bg-primary-subtle text-primary-emphasis ms-2"><?= esc($gradeName) ?></span>
+                  <span class="am-chip am-chip-code ms-1"><?= esc($gradeName) ?></span>
                 <?php endif; ?>
               </td>
-              <td><?= esc($dayPattern !== '' ? $dayPattern : '-') ?></td>
+              <td><span class="am-chip am-chip-room"><i class="fas fa-calendar-alt"></i> <?= esc($dayPattern !== '' ? $dayPattern : '-') ?></span></td>
               <td><?= esc($timeLabel) ?></td>
               <td><?= esc($roomLabel !== '' ? $roomLabel : '-') ?></td>
-              <td class="text-end">
-                <button
-                  class="btn btn-sm <?= ! $isThisTeacherTheAdviser && $isRowDisabled ? 'btn-outline-secondary' : 'btn-outline-success' ?>"
-                  data-bs-toggle="modal"
-                  data-bs-target="#assignAdviserModal<?= $scheduleId ?>"
-                  <?= $isRowDisabled ? 'disabled' : '' ?>
-                  <?php if ($isSectionAdviserTaken && ! $isThisTeacherTheAdviser): ?>
-                    title="This section already has a different adviser assigned."
-                  <?php elseif ($teacherAdvisesElsewhere): ?>
-                    title="This teacher already advises a different section."
-                  <?php endif; ?>
-                >
-                  <?php if ($isThisTeacherTheAdviser): ?>
-                    Assigned
-                  <?php elseif ($isSectionAdviserTaken): ?>
-                    Section Has Adviser
-                  <?php elseif ($teacherAdvisesElsewhere): ?>
-                    Already an Adviser
-                  <?php else: ?>
-                    Assign
-                  <?php endif; ?>
-                </button>
-                <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#scheduleEditModal<?= $scheduleId ?>">Edit</button>
+              <td class="text-end am-row-actions">
+                <?php if ($isThisTeacherTheAdviser): ?>
+                  <span class="am-chip am-chip-adviser-assigned" title="This teacher is the section adviser"><i class="fas fa-star"></i> Adviser</span>
+                <?php elseif ($isSectionAdviserTaken): ?>
+                  <span class="am-chip am-chip-adviser-taken" title="This section already has a different adviser assigned"><i class="fas fa-lock"></i> Has Adviser</span>
+                <?php elseif ($teacherAdvisesElsewhere): ?>
+                  <span class="am-chip am-chip-adviser-elsewhere" title="This teacher already advises a different section"><i class="fas fa-random"></i> Advises Elsewhere</span>
+                <?php else: ?>
+                  <button class="btn btn-sm btn-outline-success" data-bs-toggle="modal" data-bs-target="#assignAdviserModal<?= $scheduleId ?>">
+                    <i class="fas fa-user-check me-1"></i>Assign Adviser
+                  </button>
+                <?php endif; ?>
+                <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#scheduleEditModal<?= $scheduleId ?>" title="Edit schedule"><i class="fas fa-pen"></i></button>
                 <form action="<?= base_url('admin/academic-management/schedules/delete/' . $scheduleId) ?>" method="post" class="d-inline">
                   <?= csrf_field() ?>
-                  <button class="btn btn-sm btn-outline-danger" type="submit" onclick="return confirm('Delete this schedule entry?')">Del</button>
+                  <button class="btn btn-sm btn-outline-danger" type="submit" title="Delete schedule" onclick="return confirm('Delete this schedule entry?')"><i class="fas fa-trash"></i></button>
                 </form>
               </td>
             </tr>

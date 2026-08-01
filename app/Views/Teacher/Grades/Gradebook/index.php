@@ -21,12 +21,6 @@ $subjectLabel = trim((string) ($selectedClass['subject_name'] ?? ''));
 $classLabel = trim($gradeLabel . ($sectionLabel !== '' ? ' - ' . $sectionLabel : ''));
 $contextId = $selectedScheduleId > 0 ? $selectedScheduleId : $selectedAssignId;
 $isLocked = in_array($gradeSubmissionStatus, ['Submitted', 'Approved', 'Locked'], true);
-$statusBadgeClass = match ($gradeSubmissionStatus) {
-  'Submitted' => 'bg-info',
-  'Approved', 'Locked' => 'bg-success',
-  'Rejected' => 'bg-danger',
-  default => 'bg-warning text-dark',
-};
 
 $baseParams = array_filter([
     'search' => $searchTerm !== '' ? $searchTerm : null,
@@ -112,18 +106,119 @@ $filteredRows = array_values(array_filter($gradeRows, static function (array $ro
     return true;
 }));
 ?>
+<style>
+  .gradebook-page { padding-bottom: 2rem; }
+
+  .gradebook-shell {
+    position: relative;
+    overflow: hidden;
+    border-radius: 28px;
+    padding: 1.5rem;
+    color: #f8fafc;
+    background: linear-gradient(135deg, #0f172a 0%, #12385a 46%, #0f766e 100%);
+    box-shadow: 0 28px 60px rgba(15, 23, 42, 0.26);
+    margin-bottom: 1rem;
+  }
+
+  .gradebook-shell::before,
+  .gradebook-shell::after {
+    content: '';
+    position: absolute;
+    border-radius: 999px;
+    pointer-events: none;
+    filter: blur(12px);
+    opacity: 0.18;
+  }
+
+  .gradebook-shell::before { width: 220px; height: 220px; right: -40px; top: -50px; background: #fbbf24; }
+  .gradebook-shell::after { width: 160px; height: 160px; left: -20px; bottom: -50px; background: #34d399; }
+
+  .gradebook-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.8rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .gradebook-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.78rem;
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+  }
+
+  .gradebook-chip-pass { background: rgba(34, 197, 94, 0.22); color: #bbf7d0; }
+  .gradebook-chip-fail { background: rgba(239, 68, 68, 0.22); color: #fecaca; }
+
+  .gradebook-hero, .gradebook-table-card, .gradebook-page .card {
+    border: 0;
+    border-radius: 22px;
+    box-shadow: 0 18px 34px rgba(15, 23, 42, 0.08);
+  }
+
+  .gradebook-table thead th {
+    background: #0f172a;
+    color: #f8fafc;
+    border-color: rgba(255, 255, 255, 0.08);
+    font-size: 0.79rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .gradebook-table tbody tr:hover { background: #f8fafc; }
+
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.76rem;
+  }
+
+  .grade-pill-saved { background: rgba(34, 197, 94, 0.12); color: #15803d; }
+  .grade-pill-warning { background: rgba(245, 158, 11, 0.14); color: #b45309; }
+  .grade-pill-missing { background: rgba(100, 116, 139, 0.12); color: #475569; }
+
+  .status-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 0.45rem; vertical-align: middle; }
+  .status-dot.status-pass { background: #22c55e; }
+  .status-dot.status-fail { background: #ef4444; }
+  .status-dot.status-missing { background: #94a3b8; }
+  .status-dot.status-update { background: #f59e0b; }
+
+  .gradebook-top-list li { border-bottom: 1px solid #e2e8f0; padding: 0.6rem 0; }
+  .gradebook-top-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .gradebook-top-highlight { background: linear-gradient(90deg, rgba(34, 197, 94, 0.08), transparent); border-radius: 10px; padding-left: 0.5rem; padding-right: 0.5rem; }
+
+  .grade-value-display { font-weight: 700; font-size: 1.05rem; }
+  .remarks-badge { font-weight: 600; }
+</style>
 <div class="container">
   <div class="page-inner gradebook-page">
-    <div class="page-header d-flex flex-wrap align-items-center justify-content-between gap-3">
-      <div>
-        <h3 class="fw-bold mb-1">Gradebook</h3>
-        <div class="text-muted small">Overview, editing, and monitoring in one place.</div>
-      </div>
-      <div class="d-flex flex-wrap gap-2 align-items-center">
-        <span class="badge <?= esc($statusBadgeClass, 'attr') ?>"><?= esc($gradeSubmissionStatus) ?></span>
-        <span class="badge bg-secondary">Average: <?= esc(number_format($averageGrade, 2)) ?></span>
-        <span class="badge bg-success">Passed: <?= esc((string) $passedCount) ?></span>
-        <span class="badge bg-danger">Failed: <?= esc((string) $failedCount) ?></span>
+    <div class="gradebook-shell">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div>
+          <div class="gradebook-eyebrow"><i class="fas fa-book-open"></i> Grades</div>
+          <h3 class="fw-bold mt-2 mb-1 text-white">Gradebook</h3>
+          <div class="text-white-50">Overview, editing, and monitoring in one place.</div>
+        </div>
+        <div class="d-flex flex-wrap gap-2 align-items-center">
+          <span class="gradebook-chip"><?= esc($gradeSubmissionStatus) ?></span>
+          <span class="gradebook-chip">Average: <?= esc(number_format($averageGrade, 2)) ?></span>
+          <span class="gradebook-chip gradebook-chip-pass">Passed: <?= esc((string) $passedCount) ?></span>
+          <span class="gradebook-chip gradebook-chip-fail">Failed: <?= esc((string) $failedCount) ?></span>
+        </div>
       </div>
     </div>
 

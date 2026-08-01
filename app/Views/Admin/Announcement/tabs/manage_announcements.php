@@ -1,17 +1,18 @@
 <?php $announcements = $announcements ?? []; ?>
 
 <div class="table-responsive">
-  <table class="table table-hover align-middle mb-0">
+  <table class="table table-hover align-middle mb-0 ann-table">
     <thead>
       <tr>
         <th>Title</th>
+        <th>Category</th>
         <th>Audience</th>
         <th>Status</th>
         <th>Message Preview</th>
         <th>Attachment</th>
         <th>Posted By</th>
         <th>Posted Date</th>
-        <th class="text-end">Actions</th>
+        <th class="text-end" style="width:90px">Actions</th>
       </tr>
     </thead>
     <tbody>
@@ -25,12 +26,34 @@
           $attachmentExtension = strtolower((string) pathinfo($attachmentLabel, PATHINFO_EXTENSION));
           $isImageAttachment = in_array($attachmentExtension, ['jpg', 'jpeg', 'png', 'gif', 'webp', 'bmp', 'svg'], true);
         ?>
+        <?php
+          $audienceValues = array_filter(array_map('trim', explode(',', (string) ($row['audience'] ?? 'All'))));
+          if ($audienceValues === []) {
+              $audienceValues = ['All'];
+          }
+        ?>
+        <?php
+          $category = (string) ($row['category'] ?? 'General');
+          $categoryChipMap = [
+              'Important' => 'ann-chip-important',
+              'Academic' => 'ann-chip-academic',
+              'Event' => 'ann-chip-event',
+              'Holiday' => 'ann-chip-holiday',
+              'Emergency' => 'ann-chip-emergency',
+          ];
+          $categoryChipClass = $categoryChipMap[$category] ?? 'ann-chip-general';
+        ?>
         <tr>
-          <td><?= esc((string) ($row['title'] ?? 'Untitled')) ?></td>
-          <td><span class="badge bg-info text-dark"><?= esc((string) ($row['audience'] ?? 'All')) ?></span></td>
+          <td class="fw-semibold"><?= esc((string) ($row['title'] ?? 'Untitled')) ?></td>
+          <td><span class="ann-chip <?= $categoryChipClass ?>"><?= esc($category) ?></span></td>
+          <td>
+            <?php foreach ($audienceValues as $audienceValue): ?>
+              <span class="ann-chip ann-chip-audience"><?= esc($audienceValue) ?></span>
+            <?php endforeach; ?>
+          </td>
           <td>
             <?php $status = (string) ($row['status'] ?? 'Published'); ?>
-            <span class="badge <?= $status === 'Draft' ? 'bg-secondary' : 'bg-success' ?>"><?= esc($status) ?></span>
+            <span class="ann-chip <?= $status === 'Draft' ? 'ann-chip-draft' : 'ann-chip-published' ?>"><i class="fas <?= $status === 'Draft' ? 'fa-pen' : 'fa-check-circle' ?>"></i> <?= esc($status) ?></span>
           </td>
           <td><?= esc(strlen($message) > 90 ? substr($message, 0, 90) . '...' : $message) ?></td>
           <td>
@@ -62,7 +85,7 @@
           </td>
           <td><?= esc((string) ($row['posted_by_username'] ?? 'System')) ?></td>
           <td><?= esc((string) ($row['posted_date'] ?? 'N/A')) ?></td>
-          <td class="text-end">
+          <td class="text-end ann-row-actions">
             <div class="d-inline-flex gap-1">
               <button
                 type="button"
@@ -72,19 +95,21 @@
                 data-announcement-message="<?= esc((string) $message, 'attr') ?>"
                 data-announcement-audience="<?= esc((string) ($row['audience'] ?? 'All'), 'attr') ?>"
                 data-announcement-status="<?= esc((string) ($row['status'] ?? 'Published'), 'attr') ?>"
+                data-announcement-category="<?= esc($category, 'attr') ?>"
+                title="Edit announcement"
               >
-                Edit
+                <i class="fas fa-pen"></i>
               </button>
               <form method="post" action="<?= base_url('admin/announcement/delete/' . $announcementId) ?>" class="d-inline" onsubmit="return confirm('Delete this announcement?');">
                 <?= csrf_field() ?>
-                <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete announcement"><i class="fas fa-trash"></i></button>
               </form>
             </div>
           </td>
         </tr>
       <?php endforeach; ?>
       <?php if (empty($announcements)): ?>
-        <tr><td colspan="8" class="text-center text-muted py-4">No announcements found.</td></tr>
+        <tr><td colspan="9" class="text-center text-muted py-4">No announcements found.</td></tr>
       <?php endif; ?>
     </tbody>
   </table>
@@ -107,19 +132,35 @@
           <div class="row g-3 mb-3">
             <div class="col-md-6">
               <label class="form-label">Audience</label>
-              <select id="editAnnouncementAudience" name="audience" class="form-select">
-                <option value="All">All</option>
-                <option value="Administrators">Administrators</option>
-                <option value="Teachers">Teachers</option>
-                <option value="Parents">Parents</option>
-                <option value="Students">Students</option>
-              </select>
+              <div class="js-audience-group" id="editAnnouncementAudience">
+                <?php foreach (['All', 'Administrators', 'Teachers', 'Parents', 'Students'] as $audienceOption): ?>
+                  <div class="form-check">
+                    <input
+                      class="form-check-input js-audience-checkbox"
+                      type="checkbox"
+                      name="audience[]"
+                      value="<?= esc($audienceOption, 'attr') ?>"
+                      id="editAudience<?= esc($audienceOption, 'attr') ?>"
+                    >
+                    <label class="form-check-label" for="editAudience<?= esc($audienceOption, 'attr') ?>"><?= esc($audienceOption) ?></label>
+                  </div>
+                <?php endforeach; ?>
+              </div>
             </div>
             <div class="col-md-6">
               <label class="form-label">Status</label>
               <select id="editAnnouncementStatus" name="status" class="form-select">
                 <option value="Published">Published</option>
                 <option value="Draft">Draft</option>
+              </select>
+              <label class="form-label mt-3">Category</label>
+              <select id="editAnnouncementCategory" name="category" class="form-select">
+                <option value="General">General</option>
+                <option value="Important">Important</option>
+                <option value="Academic">Academic</option>
+                <option value="Event">Event</option>
+                <option value="Holiday">Holiday</option>
+                <option value="Emergency">Emergency</option>
               </select>
             </div>
           </div>

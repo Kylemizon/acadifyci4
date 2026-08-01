@@ -1,75 +1,163 @@
 <?php
 $activeTab = $activeTab ?? 'list';
 $teachers = $teachers ?? [];
-$teacherSchedules = $teacherSchedules ?? [];
 $teacherDependencyCounts = $teacherDependencyCounts ?? [];
 $gradeSubmissions = $gradeSubmissions ?? [];
+$summary = $summary ?? ['total' => 0, 'active' => 0, 'inactive' => 0, 'pendingSubmissions' => 0];
 ?>
 
 <div class="container">
   <div class="page-inner">
-    <div class="teacher-mgmt-hero mb-4">
-      <div>
-        <div class="text-uppercase fw-semibold small text-white-50 mb-2">Admin Faculty Directory</div>
-        <h3 class="fw-bold mb-2 text-white">Teacher Management</h3>
-        <p class="mb-0 text-white-75">Manage teacher profiles, directory list, and class schedules in one page.</p>
+    <div class="tm-hero mb-4">
+      <div class="tm-hero-intro">
+        <div class="tm-hero-eyebrow">Admin &middot; Faculty Directory</div>
+        <h3 class="tm-hero-title">Teacher Management</h3>
+        <p class="tm-hero-sub">Onboard teachers, maintain the faculty directory, and govern grade-submission locks.</p>
       </div>
-      <div class="d-flex flex-column align-items-end gap-2">
-        <div class="teacher-mgmt-hero-chip">
-          <i class="fas fa-chalkboard-teacher me-2"></i> Admin has full faculty management access
+      <div class="tm-hero-stats">
+        <div class="tm-stat">
+          <span class="tm-stat-value"><?= esc((string) $summary['total']) ?></span>
+          <span class="tm-stat-label">Teachers</span>
         </div>
-        <button class="btn btn-light fw-semibold" data-bs-toggle="modal" data-bs-target="#addTeacherModal">
-          <i class="fas fa-plus me-1"></i>Add Teacher
-        </button>
+        <div class="tm-stat">
+          <span class="tm-stat-value tm-stat-good"><?= esc((string) $summary['active']) ?></span>
+          <span class="tm-stat-label">Active</span>
+        </div>
+        <div class="tm-stat">
+          <span class="tm-stat-value tm-stat-muted"><?= esc((string) $summary['inactive']) ?></span>
+          <span class="tm-stat-label">Inactive</span>
+        </div>
+        <div class="tm-stat">
+          <span class="tm-stat-value <?= $summary['pendingSubmissions'] > 0 ? 'tm-stat-warn' : 'tm-stat-good' ?>"><?= esc((string) $summary['pendingSubmissions']) ?></span>
+          <span class="tm-stat-label">Awaiting Lock</span>
+        </div>
       </div>
     </div>
 
     <?php if (session()->getFlashdata('success')): ?>
-      <div class="alert alert-success"><?= esc((string) session()->getFlashdata('success')) ?></div>
+      <div class="alert alert-success d-flex align-items-center gap-2"><i class="fas fa-check-circle"></i><?= esc((string) session()->getFlashdata('success')) ?></div>
     <?php endif; ?>
     <?php if (session()->getFlashdata('error')): ?>
-      <div class="alert alert-danger"><?= esc((string) session()->getFlashdata('error')) ?></div>
+      <div class="alert alert-danger d-flex align-items-center gap-2"><i class="fas fa-exclamation-triangle"></i><?= esc((string) session()->getFlashdata('error')) ?></div>
     <?php endif; ?>
 
     <style>
-      .teacher-mgmt-hero {
-        background: linear-gradient(135deg, #0f172a 0%, #b45309 55%, #ea580c 100%);
+      .tm-hero {
+        background: linear-gradient(135deg, #0f172a 0%, #334155 55%, #0891b2 100%);
         color: #fff;
-        border-radius: 24px;
-        padding: 28px;
+        border-radius: 20px;
+        padding: 26px 28px;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 20px;
+        flex-wrap: wrap;
+        gap: 24px;
         box-shadow: 0 20px 48px rgba(15, 23, 42, 0.22);
       }
 
-      .teacher-mgmt-hero-chip {
-        background: rgba(255, 255, 255, 0.12);
-        border: 1px solid rgba(255, 255, 255, 0.18);
-        border-radius: 999px;
-        padding: 0.8rem 1rem;
-        font-weight: 600;
-        white-space: nowrap;
+      .tm-hero-eyebrow {
+        text-transform: uppercase;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: rgba(255, 255, 255, 0.7);
+        margin-bottom: 6px;
+      }
+
+      .tm-hero-title {
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 6px;
+        text-wrap: balance;
+      }
+
+      .tm-hero-sub {
+        margin: 0;
+        color: rgba(255, 255, 255, 0.82);
+        max-width: 46ch;
+      }
+
+      .tm-hero-stats {
+        display: flex;
+        gap: 10px;
+      }
+
+      .tm-stat {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 14px;
+        padding: 10px 18px;
+        min-width: 84px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .tm-stat-value {
+        font-size: 1.4rem;
+        font-weight: 700;
+        line-height: 1.1;
+        font-variant-numeric: tabular-nums;
+        color: #fff;
+      }
+
+      .tm-stat-value.tm-stat-good { color: #86efac; }
+      .tm-stat-value.tm-stat-warn { color: #fde68a; }
+      .tm-stat-value.tm-stat-muted { color: rgba(255, 255, 255, 0.65); }
+
+      .tm-stat-label {
+        text-transform: uppercase;
+        font-size: 0.62rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        color: rgba(255, 255, 255, 0.7);
+        margin-top: 2px;
+      }
+
+      .teacher-card {
+        border: 1px solid #e7e2da;
       }
 
       .teacher-tabs .nav-link {
         border-radius: 10px;
         font-weight: 600;
+        color: #57534e;
+      }
+
+      .teacher-tabs .nav-link .badge {
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
       }
 
       .teacher-tabs .nav-link.active {
-        box-shadow: 0 6px 16px rgba(2, 48, 71, 0.18);
+        background: #b45309;
+        color: #fff;
+        box-shadow: 0 6px 16px rgba(180, 83, 9, 0.28);
       }
 
-      .teacher-card {
-        border: 1px solid #e6edf5;
+      .teacher-tabs .nav-link.active .badge {
+        background: rgba(255, 255, 255, 0.25) !important;
+        color: #fff !important;
       }
 
       .teacher-badge {
         border-radius: 999px;
         font-size: 0.72rem;
-        padding: 0.25rem 0.6rem;
+        padding: 0.3rem 0.7rem;
+        font-weight: 600;
+      }
+
+      .table thead th {
+        background: #0f172a;
+        color: #fff;
+        border-bottom: 0;
+      }
+
+      @media (max-width: 767.98px) {
+        .tm-hero { padding: 22px; }
+        .tm-hero-stats { width: 100%; justify-content: space-between; }
+        .tm-stat { flex: 1; min-width: 0; padding: 10px 8px; }
       }
     </style>
 
@@ -77,16 +165,23 @@ $gradeSubmissions = $gradeSubmissions ?? [];
       <div class="card-header border-bottom-0 pb-0">
         <ul class="nav nav-pills teacher-tabs gap-2" id="teacherTabs" role="tablist">
           <li class="nav-item" role="presentation">
-            <button class="nav-link <?= $activeTab === 'add' ? 'active' : '' ?>" id="teacher-add-tab" data-bs-toggle="pill" data-bs-target="#teacher-add-panel" type="button" role="tab" aria-controls="teacher-add-panel" aria-selected="<?= $activeTab === 'add' ? 'true' : 'false' ?>">Add Teacher</button>
+            <button class="nav-link <?= $activeTab === 'add' ? 'active' : '' ?>" id="teacher-add-tab" data-bs-toggle="pill" data-bs-target="#teacher-add-panel" type="button" role="tab" aria-controls="teacher-add-panel" aria-selected="<?= $activeTab === 'add' ? 'true' : 'false' ?>">
+              <i class="fas fa-user-plus me-1"></i> Add Teacher
+            </button>
           </li>
           <li class="nav-item" role="presentation">
-            <button class="nav-link <?= $activeTab === 'list' ? 'active' : '' ?>" id="teacher-list-tab" data-bs-toggle="pill" data-bs-target="#teacher-list-panel" type="button" role="tab" aria-controls="teacher-list-panel" aria-selected="<?= $activeTab === 'list' ? 'true' : 'false' ?>">Teacher List</button>
+            <button class="nav-link <?= $activeTab === 'list' ? 'active' : '' ?>" id="teacher-list-tab" data-bs-toggle="pill" data-bs-target="#teacher-list-panel" type="button" role="tab" aria-controls="teacher-list-panel" aria-selected="<?= $activeTab === 'list' ? 'true' : 'false' ?>">
+              <i class="fas fa-list-ul me-1"></i> Teacher List
+              <span class="badge bg-light text-dark ms-1"><?= esc((string) $summary['total']) ?></span>
+            </button>
           </li>
           <li class="nav-item" role="presentation">
-            <button class="nav-link <?= $activeTab === 'schedule' ? 'active' : '' ?>" id="teacher-schedule-tab" data-bs-toggle="pill" data-bs-target="#teacher-schedule-panel" type="button" role="tab" aria-controls="teacher-schedule-panel" aria-selected="<?= $activeTab === 'schedule' ? 'true' : 'false' ?>">Teacher Schedule</button>
-          </li>
-          <li class="nav-item" role="presentation">
-            <button class="nav-link <?= $activeTab === 'submissions' ? 'active' : '' ?>" id="teacher-submissions-tab" data-bs-toggle="pill" data-bs-target="#teacher-submissions-panel" type="button" role="tab" aria-controls="teacher-submissions-panel" aria-selected="<?= $activeTab === 'submissions' ? 'true' : 'false' ?>">Grade Submissions</button>
+            <button class="nav-link <?= $activeTab === 'submissions' ? 'active' : '' ?>" id="teacher-submissions-tab" data-bs-toggle="pill" data-bs-target="#teacher-submissions-panel" type="button" role="tab" aria-controls="teacher-submissions-panel" aria-selected="<?= $activeTab === 'submissions' ? 'true' : 'false' ?>">
+              <i class="fas fa-clipboard-check me-1"></i> Grade Submissions
+              <?php if ($summary['pendingSubmissions'] > 0): ?>
+                <span class="badge bg-warning text-dark ms-1"><?= esc((string) $summary['pendingSubmissions']) ?></span>
+              <?php endif; ?>
+            </button>
           </li>
         </ul>
       </div>
@@ -101,66 +196,11 @@ $gradeSubmissions = $gradeSubmissions ?? [];
             <?= view('Admin/Teacher Management/tabs/teacher_list', ['teachers' => $teachers, 'teacherDependencyCounts' => $teacherDependencyCounts]) ?>
           </div>
 
-          <div class="tab-pane fade <?= $activeTab === 'schedule' ? 'show active' : '' ?>" id="teacher-schedule-panel" role="tabpanel" aria-labelledby="teacher-schedule-tab" tabindex="0">
-            <?= view('Admin/Teacher Management/tabs/teacher_schedule', ['teacherSchedules' => $teacherSchedules]) ?>
-          </div>
-
           <div class="tab-pane fade <?= $activeTab === 'submissions' ? 'show active' : '' ?>" id="teacher-submissions-panel" role="tabpanel" aria-labelledby="teacher-submissions-tab" tabindex="0">
             <?= view('Admin/Teacher Management/tabs/grade_submissions', ['gradeSubmissions' => $gradeSubmissions]) ?>
           </div>
         </div>
       </div>
-    </div>
-  </div>
-</div>
-
-<div class="modal fade" id="addTeacherModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-lg modal-dialog-centered">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title">Add Teacher</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <form action="<?= base_url('admin/teacher-management/store') ?>" method="post">
-        <?= csrf_field() ?>
-        <div class="modal-body row g-3">
-          <div class="col-md-4">
-            <label class="form-label">First Name</label>
-            <input type="text" name="first_name" class="form-control" placeholder="e.g. Maria" required>
-          </div>
-          <div class="col-md-4">
-            <label class="form-label">Last Name</label>
-            <input type="text" name="last_name" class="form-control" placeholder="e.g. Cruz" required>
-          </div>
-          <div class="col-md-4">
-            <label class="form-label">Contact Number</label>
-            <input type="text" name="contact_number" class="form-control" placeholder="09XXXXXXXXX">
-          </div>
-          <div class="col-md-6">
-            <label class="form-label">Email</label>
-            <input type="email" name="email" class="form-control" placeholder="teacher@acadify.edu" required>
-          </div>
-          <div class="col-md-6">
-            <label class="form-label">Username (optional)</label>
-            <input type="text" name="username" class="form-control" placeholder="Defaults to email">
-          </div>
-          <div class="col-md-6">
-            <label class="form-label">Password (optional)</label>
-            <input type="text" name="password" class="form-control" placeholder="Defaults to Teacher@123">
-          </div>
-          <div class="col-md-6">
-            <label class="form-label">Status</label>
-            <select name="status" class="form-select" required>
-              <option value="Active">Active</option>
-              <option value="Inactive">Inactive</option>
-            </select>
-          </div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
-          <button type="submit" class="btn btn-primary">Save Teacher</button>
-        </div>
-      </form>
     </div>
   </div>
 </div>
@@ -174,7 +214,6 @@ $gradeSubmissions = $gradeSubmissions ?? [];
         const tabMap = {
           'teacher-add-tab': 'add',
           'teacher-list-tab': 'list',
-          'teacher-schedule-tab': 'schedule',
           'teacher-submissions-tab': 'submissions'
         };
 

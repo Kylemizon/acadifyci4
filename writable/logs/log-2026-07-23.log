@@ -1,0 +1,21 @@
+CRITICAL - 2026-07-23 22:50:44 --> ErrorException: session_start(): Failed to decode session object. Session has been destroyed
+[Method: GET, Route: /]
+in SYSTEMPATH\Session\Session.php on line 625.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'session_start(): Failed to decode session object. Session has been destroyed', 'C:\\xampp\\htdocs\\acadify_ci4\\system\\Session\\Session.php', 625)
+ 2 SYSTEMPATH\Session\Session.php(625): session_start()
+ 3 SYSTEMPATH\Session\Session.php(120): CodeIgniter\Session\Session->startSession()
+ 4 SYSTEMPATH\Config\Services.php(715): CodeIgniter\Session\Session->start()
+ 5 SYSTEMPATH\Config\BaseService.php(325): CodeIgniter\Config\Services::session(Object(Config\Session), false)
+ 6 SYSTEMPATH\Config\BaseService.php(264): CodeIgniter\Config\BaseService::__callStatic('session', [...])
+ 7 SYSTEMPATH\Config\Services.php(668): CodeIgniter\Config\BaseService::getSharedInstance('session', null)
+ 8 SYSTEMPATH\Config\BaseService.php(334): CodeIgniter\Config\Services::session()
+ 9 SYSTEMPATH\Config\BaseService.php(203): CodeIgniter\Config\BaseService::__callStatic('session', [])
+10 SYSTEMPATH\Common.php(1078): CodeIgniter\Config\BaseService::get('session')
+11 SYSTEMPATH\Common.php(1051): service('session')
+12 APPPATH\Controllers\Auth.php(11): session()
+13 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Auth->login()
+14 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Auth))
+15 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+16 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+17 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+18 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))

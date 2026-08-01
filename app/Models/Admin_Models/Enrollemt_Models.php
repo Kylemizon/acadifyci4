@@ -448,32 +448,51 @@ class Enrollemt_Models extends Model
                 continue;
             }
 
-            // Username: firstname.lastname@acadify.edu.ph
-            $firstSlug = strtolower(preg_replace('/\s+/', '', (string) ($firstName ?? '')));
-            $lastSlug  = strtolower(preg_replace('/\s+/', '', (string) ($lastName ?? '')));
-            $nameSlug  = $firstSlug !== '' || $lastSlug !== '' ? $firstSlug . '.' . $lastSlug : strtolower($guardianType);
-            $guardianUsername = $nameSlug . '@acadify.edu.ph';
-            $suffix = 1;
-            while ($this->db->table(self::TABLE_USERS)->where('username', $guardianUsername)->countAllResults() > 0) {
-                $guardianUsername = $nameSlug . '.' . $suffix . '@acadify.edu.ph';
-                $suffix++;
-            }
+            // Reuse existing guardian account if same name already enrolled another child.
+            $existingGuardian = ($firstName !== null && $lastName !== null)
+                ? $this->db->table(self::TABLE_GUARDIANS . ' g')
+                    ->select('g.users_id, u.username')
+                    ->join(self::TABLE_USERS . ' u', 'u.user_id = g.users_id', 'left')
+                    ->where('g.fname', $firstName)
+                    ->where('g.lname', $lastName)
+                    ->where('g.guardian_type', $guardianType)
+                    ->limit(1)
+                    ->get()
+                    ->getRowArray()
+                : null;
 
-            $guardianPassword = $contactNumber !== null ? preg_replace('/\D/', '', $contactNumber) : '';
-            if ($guardianPassword === '') {
-                $guardianPassword = strtolower($guardianType) . '@' . strtolower($studentNo);
-            }
+            if ($existingGuardian !== null && (int) ($existingGuardian['users_id'] ?? 0) > 0) {
+                $guardianUserId   = (int) $existingGuardian['users_id'];
+                $guardianUsername = (string) ($existingGuardian['username'] ?? '');
+                $guardianPassword = '(existing account — same login as first child)';
+            } else {
+                // Username: firstname.lastname@acadify.edu.ph
+                $firstSlug = strtolower(preg_replace('/\s+/', '', (string) ($firstName ?? '')));
+                $lastSlug  = strtolower(preg_replace('/\s+/', '', (string) ($lastName ?? '')));
+                $nameSlug  = $firstSlug !== '' || $lastSlug !== '' ? $firstSlug . '.' . $lastSlug : strtolower($guardianType);
+                $guardianUsername = $nameSlug . '@acadify.edu.ph';
+                $suffix = 1;
+                while ($this->db->table(self::TABLE_USERS)->where('username', $guardianUsername)->countAllResults() > 0) {
+                    $guardianUsername = $nameSlug . '.' . $suffix . '@acadify.edu.ph';
+                    $suffix++;
+                }
 
-            $this->db->table(self::TABLE_USERS)->insert($this->filterDataByExistingColumns(self::TABLE_USERS, [
-                'username' => $guardianUsername,
-                'password' => password_hash($guardianPassword, PASSWORD_DEFAULT),
-                'role'     => 'Parent',
-                'status'   => 'Active',
-            ]));
-            $guardianUserId = (int) $this->db->insertID();
+                $guardianPassword = $contactNumber !== null ? preg_replace('/\D/', '', $contactNumber) : '';
+                if ($guardianPassword === '') {
+                    $guardianPassword = strtolower($guardianType) . '@' . strtolower($studentNo);
+                }
 
-            if ($guardianUserId <= 0) {
-                return ['success' => false, 'accounts' => []];
+                $this->db->table(self::TABLE_USERS)->insert($this->filterDataByExistingColumns(self::TABLE_USERS, [
+                    'username' => $guardianUsername,
+                    'password' => password_hash($guardianPassword, PASSWORD_DEFAULT),
+                    'role'     => 'Parent',
+                    'status'   => 'Active',
+                ]));
+                $guardianUserId = (int) $this->db->insertID();
+
+                if ($guardianUserId <= 0) {
+                    return ['success' => false, 'accounts' => []];
+                }
             }
 
             $guardianInsertData = $this->filterDataByExistingColumns(self::TABLE_GUARDIANS, [

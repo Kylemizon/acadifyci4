@@ -1,0 +1,19 @@
+CRITICAL - 2026-07-07 01:37:24 --> ErrorException: Undefined variable $eColor
+[Method: GET, Route: student/dashboard]
+in APPPATH\Views\Student\Pages\dashboard.php on line 99.
+ 1 APPPATH\Views\Student\Pages\dashboard.php(99): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $eColor', 'C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Student\\Pages\\dashboard.php', 99)
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Student\\Pages\\dashboard.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Student/Pages/dashboard', [], true)
+ 5 APPPATH\Views\Student\Dashboard\main.php(19): view('Student/Pages/dashboard', [...])
+ 6 SYSTEMPATH\View\View.php(238): include('C:\\xampp\\htdocs\\acadify_ci4\\app\\Views\\Student\\Dashboard\\main.php')
+ 7 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 8 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('Student/Dashboard/main', [], true)
+ 9 APPPATH\Controllers\Student_Controller\Home.php(642): view('Student/Dashboard/main', [...])
+10 APPPATH\Controllers\Student_Controller\Home.php(18): App\Controllers\Student_Controller\Home->renderPage(Object(App\Models\Student_Models\DashboardModel), 'dashboard', 'Dashboard', 'Overview of student information.', [...], [...], [...])
+11 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Student_Controller\Home->index()
+12 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Student_Controller\Home))
+13 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+14 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+15 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+16 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))

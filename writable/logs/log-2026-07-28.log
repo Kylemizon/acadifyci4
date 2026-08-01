@@ -1,0 +1,28 @@
+ERROR - 2026-07-28 01:56:28 --> Duplicate entry '2026-2027' for key 'school_year'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('INSERT INTO `academic_school_year_tbl` (`school_year`, `status`, `created_at`) VALUES (\'2026-2027\', \'Inactive\', \'2026-07-28 01:56:28\')', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('INSERT INTO `academic_school_year_tbl` (`school_year`, `status`, `created_at`) VALUES (\'2026-2027\', \'Inactive\', \'2026-07-28 01:56:28\')')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO `academic_school_year_tbl` (`school_year`, `status`, `created_at`) VALUES (\'2026-2027\', \'Inactive\', \'2026-07-28 01:56:28\')')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(2345): CodeIgniter\Database\BaseConnection->query('INSERT INTO `academic_school_year_tbl` (`school_year`, `status`, `created_at`) VALUES (:school_year:, :status:, :created_at:)', [...], false)
+ 5 APPPATH\Models\AcademicCalendarModel.php(105): CodeIgniter\Database\BaseBuilder->insert([...])
+ 6 APPPATH\Controllers\Admin_Controller\AcademicCalendar.php(42): App\Models\AcademicCalendarModel->createSchoolYear('2026-2027')
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\AcademicCalendar->store()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\AcademicCalendar))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-28 01:56:36 --> Duplicate entry '2026-2027' for key 'school_year'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('INSERT INTO `academic_school_year_tbl` (`school_year`, `status`, `created_at`) VALUES (\'2026-2027\', \'Inactive\', \'2026-07-28 01:56:36\')', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('INSERT INTO `academic_school_year_tbl` (`school_year`, `status`, `created_at`) VALUES (\'2026-2027\', \'Inactive\', \'2026-07-28 01:56:36\')')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO `academic_school_year_tbl` (`school_year`, `status`, `created_at`) VALUES (\'2026-2027\', \'Inactive\', \'2026-07-28 01:56:36\')')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(2345): CodeIgniter\Database\BaseConnection->query('INSERT INTO `academic_school_year_tbl` (`school_year`, `status`, `created_at`) VALUES (:school_year:, :status:, :created_at:)', [...], false)
+ 5 APPPATH\Models\AcademicCalendarModel.php(105): CodeIgniter\Database\BaseBuilder->insert([...])
+ 6 APPPATH\Controllers\Admin_Controller\AcademicCalendar.php(42): App\Models\AcademicCalendarModel->createSchoolYear('2026-2027')
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\AcademicCalendar->store()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\AcademicCalendar))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))

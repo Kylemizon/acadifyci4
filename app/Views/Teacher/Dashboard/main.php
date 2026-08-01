@@ -1,13 +1,39 @@
+<?php
+$dashTeacher = isset($teacher) && is_array($teacher) ? $teacher : [];
+$dashTeacherName = trim((string) (($dashTeacher['first_name'] ?? '') . ' ' . ($dashTeacher['last_name'] ?? '')));
+?>
+<style>
+  .dash-hero {
+    background: linear-gradient(135deg, #0f172a 0%, #334155 55%, #0891b2 100%);
+    color: #fff;
+    border-radius: 24px;
+    padding: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    box-shadow: 0 20px 48px rgba(15, 23, 42, 0.22);
+  }
+
+  .dash-hero-chip {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    padding: 0.8rem 1rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+</style>
 <div class="container">
           <div class="page-inner">
-            <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row pt-2 pb-4">
+            <div class="dash-hero mb-4">
               <div>
-                <h3 class="fw-bold mb-3">Dashboard</h3>
-                <h6 class="op-7 mb-2">Free Bootstrap 5 Admin Dashboard</h6>
+                <div class="text-uppercase fw-semibold small text-white-50 mb-2">Teacher Dashboard</div>
+                <h3 class="fw-bold mb-2 text-white"><?= $dashTeacherName !== '' ? 'Welcome back, ' . esc($dashTeacherName) . '!' : 'Welcome back!' ?></h3>
+                <p class="mb-0 text-white-75">Here's what's happening with your classes today.</p>
               </div>
-              <div class="ms-md-auto py-2 py-md-0">
-                <a href="#" class="btn btn-label-info btn-round me-2">Manage</a>
-                <a href="#" class="btn btn-primary btn-round">Add Customer</a>
+              <div class="dash-hero-chip">
+                <i class="fas fa-chalkboard-teacher me-2"></i> Teacher Workspace
               </div>
             </div>
             <div class="row">
@@ -108,7 +134,7 @@
                           class="btn btn-label-success btn-round btn-sm me-2"
                         >
                           <span class="btn-label">
-                            <i class="fa fa-pencil"></i>
+                            <i class="fa fa-pencil-alt"></i>
                           </span>
                           Export
                         </a>

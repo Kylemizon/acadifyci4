@@ -476,3 +476,116 @@ WHERE `student_id` = :student_id:', [...], false)
 10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
 11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
 12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-07-05 02:30:11 --> Unknown column 's.grade_level_id' in 'on clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != :s.status:
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC', [...], false)
+ 5 APPPATH\Models\Admin_Models\PaymentsBillingModel.php(20): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Admin_Controller\PaymentsBilling.php(20): App\Models\Admin_Models\PaymentsBillingModel->getStudentsForBilling()
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\PaymentsBilling->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\PaymentsBilling))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-05 02:30:11 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 's.grade_level_id' in 'on clause'
+[Method: GET, Route: admin/payments-billing]
+in SYSTEMPATH\Database\BaseConnection.php on line 724.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != :s.status:
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC', [...], false)
+ 2 APPPATH\Models\Admin_Models\PaymentsBillingModel.php(20): CodeIgniter\Database\BaseBuilder->get()
+ 3 APPPATH\Controllers\Admin_Controller\PaymentsBilling.php(20): App\Models\Admin_Models\PaymentsBillingModel->getStudentsForBilling()
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\PaymentsBilling->index()
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\PaymentsBilling))
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-05 02:30:11 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 's.grade_level_id' in 'on clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 310.
+ 1 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC')
+ 2 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != :s.status:
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC', [...], false)
+ 4 APPPATH\Models\Admin_Models\PaymentsBillingModel.php(20): CodeIgniter\Database\BaseBuilder->get()
+ 5 APPPATH\Controllers\Admin_Controller\PaymentsBilling.php(20): App\Models\Admin_Models\PaymentsBillingModel->getStudentsForBilling()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\PaymentsBilling->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\PaymentsBilling))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-07-05 02:30:11 --> [Caused by] mysqli_sql_exception: Unknown column 's.grade_level_id' in 'on clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != \'Graduated\'
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `s`.`student_id`, `s`.`student_no`, `s`.`first_name`, `s`.`last_name`, `s`.`status`, `g`.`grade_name`, `sec`.`section_name`
+FROM `students_tbl` `s`
+LEFT JOIN `grade_level_tbl` `g` ON `g`.`grade_level_id` = `s`.`grade_level_id`
+LEFT JOIN `section_tbl` `sec` ON `sec`.`section_id` = `s`.`section_id`
+WHERE `s`.`status` != :s.status:
+ORDER BY `s`.`last_name` ASC, `s`.`first_name` ASC', [...], false)
+ 5 APPPATH\Models\Admin_Models\PaymentsBillingModel.php(20): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Admin_Controller\PaymentsBilling.php(20): App\Models\Admin_Models\PaymentsBillingModel->getStudentsForBilling()
+ 7 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Admin_Controller\PaymentsBilling->index()
+ 8 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin_Controller\PaymentsBilling))
+ 9 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(62): CodeIgniter\Boot::bootWeb(Object(Config\Paths))

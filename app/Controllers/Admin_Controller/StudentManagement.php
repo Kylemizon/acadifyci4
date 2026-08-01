@@ -320,6 +320,40 @@ class StudentManagement extends BaseController
         return redirect()->to($redirectTo)->with('success', 'File uploaded successfully.');
     }
 
+    public function credentialFile(int $studentId, string $key)
+    {
+        if ($studentId <= 0 || ! in_array($key, self::REQUIREMENT_CODES, true) || $key === 'id_picture') {
+            return $this->response->setStatusCode(404);
+        }
+
+        $dir = WRITEPATH . 'uploads/credentials/' . $studentId . '/';
+        $matches = (array) glob($dir . $key . '.*');
+
+        if (empty($matches)) {
+            return $this->response->setStatusCode(404);
+        }
+
+        $absolutePath = (string) $matches[0];
+        $extension = strtolower((string) pathinfo($absolutePath, PATHINFO_EXTENSION));
+
+        $mimeMap = [
+            'jpg'  => 'image/jpeg',
+            'jpeg' => 'image/jpeg',
+            'png'  => 'image/png',
+            'webp' => 'image/webp',
+            'pdf'  => 'application/pdf',
+        ];
+
+        if (! isset($mimeMap[$extension])) {
+            return $this->response->setStatusCode(404);
+        }
+
+        return $this->response
+            ->setHeader('Cache-Control', 'private, max-age=3600')
+            ->setContentType($mimeMap[$extension])
+            ->setBody((string) file_get_contents($absolutePath));
+    }
+
     public function print(int $studentId)
     {
         if ($studentId <= 0) {

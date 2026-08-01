@@ -53,9 +53,39 @@
 
 <div class="container">
   <div class="page-inner">
-    <div class="page-header">
-      <h3 class="fw-bold mb-3">New Enrollment</h3>
+    <div class="enrollment-hero mb-4">
+      <div>
+        <div class="text-uppercase fw-semibold small text-white-50 mb-2">Admin Enrollment Console</div>
+        <h3 class="fw-bold mb-2 text-white">New Enrollment</h3>
+        <p class="mb-0 text-white-75">Register a new student and assign them to a grade level and section.</p>
+      </div>
+      <div class="enrollment-hero-chip">
+        <i class="fas fa-user-plus me-2"></i> Admin can enroll students directly
+      </div>
     </div>
+
+    <style>
+      .enrollment-hero {
+        background: linear-gradient(135deg, #0f172a 0%, #334155 55%, #0891b2 100%);
+        color: #fff;
+        border-radius: 24px;
+        padding: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        box-shadow: 0 20px 48px rgba(15, 23, 42, 0.22);
+      }
+
+      .enrollment-hero-chip {
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 999px;
+        padding: 0.8rem 1rem;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+    </style>
 
     <?php if (session()->getFlashdata('success')): ?>
       <div class="alert alert-success"><?= esc(session()->getFlashdata('success')) ?></div>
@@ -612,11 +642,91 @@
 
           <div class="d-flex justify-content-between mt-4">
             <button type="button" class="btn btn-outline-secondary" id="backStepBtn">Back</button>
-            <button type="submit" class="btn btn-success">Save Enrollment</button>
+            <button type="button" class="btn btn-success" id="reviewBeforeSaveBtn">
+              <i class="fas fa-eye me-1"></i>Review &amp; Save
+            </button>
           </div>
         </div>
       </div>
     </form>
+  </div>
+</div>
+
+<!-- Enrollment Review Modal: summary before final save -->
+<div class="modal fade" id="enrollmentReviewModal" tabindex="-1" aria-labelledby="enrollmentReviewLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header border-0 pb-0">
+        <div class="d-flex align-items-center gap-2">
+          <span class="rounded-circle bg-success-subtle d-flex align-items-center justify-content-center" style="width:38px;height:38px;">
+            <i class="fas fa-clipboard-check text-success" style="font-size:16px;"></i>
+          </span>
+          <h5 class="modal-title fw-bold mb-0" id="enrollmentReviewLabel">Review Enrollment Details</h5>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body pt-3">
+        <p class="text-muted small mb-3">Please review the information below before saving. Click <strong>Confirm &amp; Save</strong> to finalize the enrollment.</p>
+
+        <div class="row g-3">
+          <!-- Student -->
+          <div class="col-md-6">
+            <div class="card border-light shadow-sm h-100">
+              <div class="card-body">
+                <h6 class="fw-semibold text-primary mb-3"><i class="fas fa-user me-1"></i>Student Information</h6>
+                <table class="table table-sm table-borderless mb-0" style="font-size:0.875rem;">
+                  <tbody>
+                    <tr><th class="text-muted fw-normal" style="width:40%">Name</th><td id="rv_name" class="fw-semibold"></td></tr>
+                    <tr><th class="text-muted fw-normal">LRN</th><td id="rv_lrn"></td></tr>
+                    <tr><th class="text-muted fw-normal">Birth Date</th><td id="rv_birth_date"></td></tr>
+                    <tr><th class="text-muted fw-normal">Gender</th><td id="rv_gender"></td></tr>
+                    <tr><th class="text-muted fw-normal">Address</th><td id="rv_address"></td></tr>
+                    <tr><th class="text-muted fw-normal">Grade to Enroll</th><td id="rv_grade_enroll"></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Assignment -->
+          <div class="col-md-6">
+            <div class="card border-light shadow-sm h-100">
+              <div class="card-body">
+                <h6 class="fw-semibold text-success mb-3"><i class="fas fa-chalkboard-teacher me-1"></i>Assignment</h6>
+                <table class="table table-sm table-borderless mb-0" style="font-size:0.875rem;">
+                  <tbody>
+                    <tr><th class="text-muted fw-normal" style="width:40%">School Year</th><td id="rv_school_year"></td></tr>
+                    <tr><th class="text-muted fw-normal">Grade Level</th><td id="rv_assigned_grade"></td></tr>
+                    <tr><th class="text-muted fw-normal">Section</th><td id="rv_assigned_section"></td></tr>
+                    <tr><th class="text-muted fw-normal">Adviser</th><td id="rv_adviser"></td></tr>
+                    <tr><th class="text-muted fw-normal">Seats</th><td id="rv_seats"></td></tr>
+                    <tr><th class="text-muted fw-normal">Photo</th><td id="rv_photo"></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Credentials -->
+          <div class="col-12">
+            <div class="card border-light shadow-sm">
+              <div class="card-body">
+                <h6 class="fw-semibold text-secondary mb-2"><i class="fas fa-file-alt me-1"></i>Credentials Checked</h6>
+                <div id="rv_credentials" class="d-flex flex-wrap gap-2" style="font-size:0.85rem;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer border-0 pt-1 gap-2">
+        <button type="button" class="btn btn-outline-secondary flex-fill" data-bs-dismiss="modal">
+          <i class="fas fa-arrow-left me-1"></i>Go Back &amp; Edit
+        </button>
+        <button type="button" class="btn btn-success flex-fill" id="confirmSaveBtn">
+          <i class="fas fa-check me-1"></i>Confirm &amp; Save
+        </button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -1333,44 +1443,129 @@
     }
 
     form.addEventListener('submit', function (event) {
+      // Only allow submission initiated by confirmSaveBtn (form.submit()).
+      // Block any other submit attempt (e.g. Enter key on step 2).
       if (currentStep !== 2) {
         event.preventDefault();
-        return;
-      }
-
-      if (!form.checkValidity()) {
-        event.preventDefault();
-        showFirstInvalidField(form);
-        return;
-      }
-
-      if (!validateSchoolYear()) {
-        event.preventDefault();
-        return;
-      }
-
-      const selected   = assignedSection.selectedOptions.length > 0 ? assignedSection.selectedOptions[0] : null;
-
-      if (selected && selected.value !== '' && (selected.getAttribute('data-adviser') || '') === '') {
-        event.preventDefault();
-        showAdviserRequiredModal(selected);
-        return;
-      }
-
-      const capacity   = selected ? parseInt(selected.getAttribute('data-capacity') || '0', 10) : 0;
-      const enrolled   = selected ? parseInt(selected.getAttribute('data-enrolled') || '0', 10) : 0;
-      const available  = capacity > 0 ? Math.max(0, capacity - enrolled) : null;
-      const overrideCb = document.getElementById('confirmFullOverride');
-
-      if (available !== null && available === 0 && (!overrideCb || !overrideCb.checked)) {
-        event.preventDefault();
-        const warning = document.getElementById('sectionFullWarning');
-        if (warning) {
-          warning.classList.remove('d-none');
-          warning.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
       }
     });
+
+    // ── Review & Save button ─────────────────────────────────────────
+    const reviewBtn = document.getElementById('reviewBeforeSaveBtn');
+    const confirmSaveBtn = document.getElementById('confirmSaveBtn');
+
+    if (reviewBtn) {
+      reviewBtn.addEventListener('click', function () {
+        // 1. HTML5 validity on step 2
+        if (!form.checkValidity()) {
+          showFirstInvalidField(form);
+          return;
+        }
+
+        // 2. School year consecutive
+        if (!validateSchoolYear()) return;
+
+        // 3. Adviser required
+        const selected = assignedSection.selectedOptions.length > 0 ? assignedSection.selectedOptions[0] : null;
+        if (selected && selected.value !== '' && (selected.getAttribute('data-adviser') || '') === '') {
+          showAdviserRequiredModal(selected);
+          return;
+        }
+
+        // 4. Full room override
+        const capacity  = selected ? parseInt(selected.getAttribute('data-capacity') || '0', 10) : 0;
+        const enrolled  = selected ? parseInt(selected.getAttribute('data-enrolled') || '0', 10) : 0;
+        const available = capacity > 0 ? Math.max(0, capacity - enrolled) : null;
+        const overrideCb = document.getElementById('confirmFullOverride');
+        if (available !== null && available === 0 && (!overrideCb || !overrideCb.checked)) {
+          const warning = document.getElementById('sectionFullWarning');
+          if (warning) { warning.classList.remove('d-none'); warning.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+          return;
+        }
+
+        // 5. Populate review modal
+        const v = function (name) {
+          const el = form.querySelector('[name="' + name + '"]');
+          return el ? el.value.trim() : '';
+        };
+
+        const firstName  = v('first_name');
+        const middleName = v('middle_name');
+        const lastName   = v('last_name');
+        document.getElementById('rv_name').textContent =
+          [firstName, middleName, lastName].filter(Boolean).join(' ') || '—';
+
+        document.getElementById('rv_lrn').textContent        = v('lrn')        || '—';
+        document.getElementById('rv_birth_date').textContent = v('birth_date')  || '—';
+        document.getElementById('rv_gender').textContent     = v('gender')      || '—';
+        document.getElementById('rv_address').textContent    = v('address')     || '—';
+
+        const gradeEnrollEl = form.querySelector('[name="grade_level_to_enroll"]');
+        document.getElementById('rv_grade_enroll').textContent =
+          gradeEnrollEl && gradeEnrollEl.selectedOptions.length > 0
+            ? gradeEnrollEl.selectedOptions[0].textContent.trim() : '—';
+
+        document.getElementById('rv_school_year').textContent    = v('school_year') || '—';
+        document.getElementById('rv_assigned_grade').textContent =
+          (assignedGradeDisplay ? assignedGradeDisplay.value : '') || '—';
+        document.getElementById('rv_assigned_section').textContent =
+          selected && selected.value ? selected.textContent.replace(/\s*—\s*\d+\/\d+\s*seats/, '').trim() : '—';
+        document.getElementById('rv_adviser').textContent =
+          (selected ? selected.getAttribute('data-adviser') : '') || '—';
+
+        const rvSeats = document.getElementById('rv_seats');
+        if (available === null) {
+          rvSeats.textContent = '—';
+        } else if (available === 0) {
+          rvSeats.innerHTML = '<span class="badge bg-danger">Full (' + enrolled + '/' + capacity + ')</span>';
+        } else {
+          rvSeats.innerHTML = '<span class="badge bg-success">' + available + ' available (' + enrolled + '/' + capacity + ')</span>';
+        }
+
+        const photoInput = form.querySelector('[name="student_photo"]');
+        document.getElementById('rv_photo').textContent =
+          photoInput && photoInput.files && photoInput.files.length > 0
+            ? photoInput.files[0].name : 'No photo selected';
+
+        // Credentials checked
+        const credNames = {
+          birth_certificate: 'Birth Certificate', municipal_birth_certificate: 'Municipal Birth Cert.',
+          sf10: 'SF10', sf9: 'SF9', diploma: 'Diploma',
+          good_moral: 'Good Moral', form_138: 'Form 138',
+          for_grade1_ecd: 'ECD', for_grade1_sf9: 'SF9 (G1)', for_grade1_sf10: 'SF10 (G1)',
+          for_grade1_diploma: 'Diploma (G1)', for_grade1_birth_certificate: 'Birth Cert. (G1)',
+        };
+        const rvCreds = document.getElementById('rv_credentials');
+        rvCreds.innerHTML = '';
+        let anyChecked = false;
+        Object.entries(credNames).forEach(function ([code, label]) {
+          const cb = form.querySelector('[name="' + code + '"]');
+          if (cb && cb.checked && !cb.disabled) {
+            anyChecked = true;
+            const badge = document.createElement('span');
+            badge.className = 'badge bg-success-subtle text-success border border-success-subtle';
+            badge.textContent = label;
+            rvCreds.appendChild(badge);
+          }
+        });
+        if (!anyChecked) {
+          rvCreds.innerHTML = '<span class="text-muted small">None checked</span>';
+        }
+
+        // Show modal
+        const modalEl = document.getElementById('enrollmentReviewModal');
+        (bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl)).show();
+      });
+    }
+
+    if (confirmSaveBtn) {
+      confirmSaveBtn.addEventListener('click', function () {
+        const modalEl = document.getElementById('enrollmentReviewModal');
+        const instance = bootstrap.Modal.getInstance(modalEl);
+        if (instance) instance.hide();
+        form.submit();
+      });
+    }
 
     syncSectionOptions();
     syncCredentialApplicability();

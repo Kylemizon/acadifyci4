@@ -5,6 +5,7 @@ namespace App\Controllers\Admin_Controller;
 use App\Controllers\BaseController;
 use App\Models\Admin_Models\Enrollemt_Models;
 use App\Models\Admin_Models\RoomModel;
+use App\Models\AcademicCalendarModel;
 
 class Enrollment extends BaseController
 {
@@ -44,14 +45,27 @@ class Enrollment extends BaseController
 
     public function index()
     {
+        if (! (new AcademicCalendarModel())->hasActiveSchoolYear()) {
+            return view('Admin/Templates/header')
+                . view('Admin/Templates/sidebar')
+                . view('Shared/NoActiveSchoolYear', ['moduleLabel' => 'Enrollment', 'isAdmin' => true])
+                . view('Admin/Templates/footer');
+        }
+
         $model = new Enrollemt_Models();
         $roomModel = new RoomModel();
-        $studentId = (int) $this->request->getGet('student_id');
+        $studentId  = (int) $this->request->getGet('student_id');
+        $siblingOf  = (int) $this->request->getGet('sibling_of');
         $prefill = [];
 
         if ($studentId > 0) {
             $prefill = $model->getEnrollmentFormDataByStudentId($studentId) ?? [];
             $prefill = $this->prepareEnrollmentPrefill($prefill);
+        } elseif ($siblingOf > 0) {
+            $siblingRecord = $model->getEnrollmentExportData($siblingOf);
+            if ($siblingRecord !== null) {
+                $prefill = $this->prepareSiblingPrefill($siblingRecord);
+            }
         }
 
         return view('Admin/Templates/header')
@@ -69,6 +83,10 @@ class Enrollment extends BaseController
 
     public function store()
     {
+        if (! (new AcademicCalendarModel())->hasActiveSchoolYear()) {
+            return redirect()->to(base_url('admin/enrollment'))->with('error', 'No active school year — enrollment is locked until the administrator activates one.');
+        }
+
         if (! $this->validate($this->getValidationRules())) {
             return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
         }
@@ -235,8 +253,19 @@ class Enrollment extends BaseController
         ]);
     }
 
+    /**
+     * Prefers the Academic Calendar's Active school year (the real source
+     * of truth); falls back to a date-based guess for schools that haven't
+     * configured the calendar yet.
+     */
     private function getDefaultSchoolYear(): string
     {
+        $active = (new AcademicCalendarModel())->getActiveSchoolYear();
+        $activeSchoolYear = trim((string) ($active['school_year'] ?? ''));
+        if ($activeSchoolYear !== '') {
+            return $activeSchoolYear;
+        }
+
         $year = (int) date('Y');
 
         return $year . '-' . ($year + 1);
@@ -795,6 +824,32 @@ class Enrollment extends BaseController
             'guardian_middle_name' => $guardianParts['middle'],
             'guardian_last_name' => $guardianParts['last'],
         ]);
+    }
+
+    private function prepareSiblingPrefill(array $record): array
+    {
+        $fatherParts   = $this->splitNameParts((string) ($record['father_name']   ?? ''));
+        $motherParts   = $this->splitNameParts((string) ($record['mother_name']   ?? ''));
+        $guardianParts = $this->splitNameParts((string) ($record['guardian_name'] ?? ''));
+
+        return [
+            'father_first_name'    => $fatherParts['first'],
+            'father_middle_name'   => $fatherParts['middle'],
+            'father_last_name'     => $fatherParts['last'],
+            'father_occupation'    => (string) ($record['father_occupation']  ?? ''),
+            'father_contact'       => (string) ($record['father_contact']     ?? ''),
+            'mother_first_name'    => $motherParts['first'],
+            'mother_middle_name'   => $motherParts['middle'],
+            'mother_last_name'     => $motherParts['last'],
+            'mother_occupation'    => (string) ($record['mother_occupation']  ?? ''),
+            'mother_contact'       => (string) ($record['mother_contact']     ?? ''),
+            'guardian_first_name'  => $guardianParts['first'],
+            'guardian_middle_name' => $guardianParts['middle'],
+            'guardian_last_name'   => $guardianParts['last'],
+            'guardian_occupation'  => (string) ($record['guardian_occupation'] ?? ''),
+            'guardian_contact'     => (string) ($record['guardian_contact']    ?? ''),
+            'guardian_role'        => (string) ($record['guardian_role']       ?? ''),
+        ];
     }
 
     private function normalizeGuardianType(string $guardianType): string

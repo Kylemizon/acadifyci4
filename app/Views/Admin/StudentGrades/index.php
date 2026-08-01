@@ -1,81 +1,53 @@
 <?php
 $search = (string) ($search ?? '');
 $submissionRows = $submissionRows ?? [];
-$statusCounts = $statusCounts ?? ['Draft' => 0, 'Submitted' => 0, 'Approved' => 0, 'Rejected' => 0, 'No Submission' => 0];
 
 $statusMeta = [
-    'Draft' => ['badge' => 'bg-warning text-dark', 'icon' => 'fas fa-pen-fancy', 'label' => 'Draft'],
-    'Submitted' => ['badge' => 'bg-info text-white', 'icon' => 'fas fa-paper-plane', 'label' => 'Submitted'],
-    'Approved' => ['badge' => 'bg-success text-white', 'icon' => 'fas fa-check-circle', 'label' => 'Approved'],
-    'Rejected' => ['badge' => 'bg-danger text-white', 'icon' => 'fas fa-times-circle', 'label' => 'Rejected'],
-    'No Submission' => ['badge' => 'bg-secondary text-white', 'icon' => 'fas fa-ban', 'label' => 'No Submission'],
+    'Draft' => ['chip' => 'gr-chip-neutral', 'icon' => 'fas fa-pen-fancy', 'label' => 'Draft'],
+    'Submitted' => ['chip' => 'gr-chip-warn', 'icon' => 'fas fa-paper-plane', 'label' => 'Submitted'],
+    'Approved' => ['chip' => 'gr-chip-good', 'icon' => 'fas fa-check-circle', 'label' => 'Approved'],
+    'Rejected' => ['chip' => 'gr-chip-bad', 'icon' => 'fas fa-times-circle', 'label' => 'Rejected'],
+    'No Submission' => ['chip' => 'gr-chip-muted', 'icon' => 'fas fa-ban', 'label' => 'No Submission'],
 ];
 ?>
 
 <div class="container">
   <div class="page-inner">
     <div class="grade-admin-hero mb-4">
-      <div>
-        <div class="text-uppercase fw-semibold small text-white-50 mb-2">Admin Grade Review</div>
+      <div class="grade-hero-intro">
+        <div class="text-uppercase fw-semibold small text-white-50 mb-2">Admin &middot; Grade Review</div>
         <h3 class="fw-bold mb-2 text-white">View Student Grades</h3>
-        <p class="mb-0 text-white-75">Monitor teacher submissions, review student grades, and approve or reject records from one control screen.</p>
-      </div>
-      <div class="grade-admin-hero-chip">
-        <i class="fas fa-shield-alt me-2"></i> Admin has view and approval access only
+        <p class="mb-0 text-white-75">Monitor teacher submissions and review student grades from one screen.</p>
       </div>
     </div>
 
     <?php if (session()->getFlashdata('success')): ?>
-      <div class="alert alert-success shadow-sm"><?= esc((string) session()->getFlashdata('success')) ?></div>
+      <div class="alert alert-success shadow-sm d-flex align-items-center gap-2"><i class="fas fa-check-circle"></i><?= esc((string) session()->getFlashdata('success')) ?></div>
     <?php endif; ?>
     <?php if (session()->getFlashdata('error')): ?>
-      <div class="alert alert-danger shadow-sm"><?= esc((string) session()->getFlashdata('error')) ?></div>
+      <div class="alert alert-danger shadow-sm d-flex align-items-center gap-2"><i class="fas fa-exclamation-triangle"></i><?= esc((string) session()->getFlashdata('error')) ?></div>
     <?php endif; ?>
 
     <style>
       .grade-admin-hero {
-        background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 55%, #0f766e 100%);
+        background: linear-gradient(135deg, #0f172a 0%, #334155 55%, #0891b2 100%);
         color: #fff;
-        border-radius: 24px;
-        padding: 28px;
+        border-radius: 20px;
+        padding: 26px 28px;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 20px;
+        flex-wrap: wrap;
+        gap: 24px;
         box-shadow: 0 20px 48px rgba(15, 23, 42, 0.22);
       }
 
-      .grade-admin-hero-chip {
-        background: rgba(255, 255, 255, 0.12);
-        border: 1px solid rgba(255, 255, 255, 0.18);
-        border-radius: 999px;
-        padding: 0.8rem 1rem;
-        font-weight: 600;
-        white-space: nowrap;
-      }
+      .grade-hero-intro { max-width: 52ch; }
 
       .grade-admin-card {
         border: 0;
         border-radius: 22px;
         box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
-      }
-
-      .grade-stat {
-        border-radius: 18px;
-        padding: 18px;
-        background: linear-gradient(180deg, #fff, #f8fbff);
-        border: 1px solid #e8eef6;
-        height: 100%;
-        min-height: 120px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-      }
-
-      .grade-stat .value {
-        font-size: 1.7rem;
-        font-weight: 800;
-        line-height: 1;
       }
 
       .grade-table thead th {
@@ -84,16 +56,25 @@ $statusMeta = [
         border-bottom: 0;
       }
 
-      .submission-action-pill {
+      .gr-chip {
         border-radius: 999px;
-        padding: 0.45rem 0.85rem;
+        font-size: 0.75rem;
         font-weight: 700;
+        padding: 0.35rem 0.8rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        white-space: nowrap;
       }
 
-      .status-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-        gap: 1rem;
+      .gr-chip-neutral { background: #fef3c7; color: #92400e; }
+      .gr-chip-warn { background: #dbeafe; color: #1d4ed8; }
+      .gr-chip-good { background: #dcfce7; color: #15803d; }
+      .gr-chip-bad { background: #fee2e2; color: #b91c1c; }
+      .gr-chip-muted { background: #f5f5f4; color: #57534e; }
+
+      @media (max-width: 767.98px) {
+        .grade-admin-hero { padding: 22px; }
       }
     </style>
 
@@ -115,21 +96,6 @@ $statusMeta = [
           </div>
         </form>
       </div>
-    </div>
-
-    <div class="status-grid mb-4">
-      <?php foreach ($statusCounts as $label => $count): ?>
-        <?php $meta = $statusMeta[$label] ?? $statusMeta['Draft']; ?>
-        <div>
-          <div class="grade-stat">
-            <div class="d-flex align-items-center justify-content-between mb-2">
-              <span class="badge <?= esc($meta['badge']) ?> submission-action-pill"><i class="<?= esc($meta['icon']) ?> me-1"></i><?= esc($meta['label']) ?></span>
-              <span class="text-muted small">Records</span>
-            </div>
-            <div class="value"><?= esc((string) $count) ?></div>
-          </div>
-        </div>
-      <?php endforeach; ?>
     </div>
 
     <div class="card grade-admin-card">
@@ -161,22 +127,22 @@ $statusMeta = [
                   $submissionId = (int) ($row['submission_id'] ?? 0);
                   $canReview = (bool) ($row['can_review'] ?? false);
                   $statusLabel = (string) ($row['status_label'] ?? 'Draft');
-                  $statusBadge = (string) ($row['status_badge'] ?? 'bg-warning text-dark');
+                  $statusMetaRow = $statusMeta[$statusLabel] ?? $statusMeta['Draft'];
                   $actionLabel = in_array($statusLabel, ['Submitted', 'Rejected'], true) ? 'Review' : 'View';
                   $actionClass = $actionLabel === 'Review' ? 'btn btn-sm btn-danger' : 'btn btn-sm btn-outline-primary';
                 ?>
                 <tr>
                   <td><?= $subIdx + 1 ?></td>
-                  <td><?= esc((string) ($row['teacher_name'] ?? 'N/A')) ?></td>
+                  <td class="fw-semibold"><?= esc((string) ($row['teacher_name'] ?? 'N/A')) ?></td>
                   <td><?= esc((string) ($row['subject_name'] ?? 'N/A')) ?></td>
                   <td><?= esc((string) ($row['grade_name'] ?? 'N/A')) ?></td>
                   <td><?= esc((string) ($row['section_name'] ?? 'N/A')) ?></td>
-                  <td><span class="badge <?= esc($statusBadge) ?>"><?= esc($statusLabel) ?></span></td>
+                  <td><span class="gr-chip <?= esc($statusMetaRow['chip']) ?>"><i class="<?= esc($statusMetaRow['icon']) ?>"></i> <?= esc($statusLabel) ?></span></td>
                   <td class="text-end">
                     <?php if ($canReview): ?>
                       <a href="<?= base_url('admin/view-student-grades/review/' . $submissionId) ?>" class="<?= esc($actionClass) ?>"><?= esc($actionLabel) ?></a>
                     <?php else: ?>
-                      <span class="badge bg-light text-dark border">No submission yet</span>
+                      <span class="gr-chip gr-chip-muted">No submission yet</span>
                     <?php endif; ?>
                   </td>
                 </tr>

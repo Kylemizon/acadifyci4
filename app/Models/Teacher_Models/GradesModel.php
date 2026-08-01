@@ -14,7 +14,6 @@ class GradesModel extends DashboardModel
         'grade',
         'teacher_id',
     ];
-    private array $tableColumnCache = [];
     private array $lastSaveSummary = [
         'inserted' => 0,
         'updated' => 0,
@@ -108,7 +107,7 @@ class GradesModel extends DashboardModel
                 if ($this->db->tableExists('students_grade_tbl') && $subjectId > 0) {
                     try {
                         $select = ['student_id', 'grade'];
-                        $hasRemarksColumn = $this->tableHasColumn('students_grade_tbl', 'remarks');
+                        $hasRemarksColumn = $this->hasColumn('students_grade_tbl', 'remarks');
                         if ($hasRemarksColumn) {
                             $select[] = 'remarks';
                         }
@@ -216,7 +215,7 @@ class GradesModel extends DashboardModel
 
         $gradeQuarter = $this->mapQuarterForGradeTable($quarter);
         $gradeQuarterAliases = $this->quarterAliases($quarter);
-        $gradePrimaryKey = $this->tableHasColumn('students_grade_tbl', 'grade_id') ? 'grade_id' : 'id';
+        $gradePrimaryKey = $this->hasColumn('students_grade_tbl', 'grade_id') ? 'grade_id' : 'id';
 
         $this->db->transBegin();
 
@@ -250,11 +249,11 @@ class GradesModel extends DashboardModel
                     'grade' => $grade,
                 ];
 
-                if ($this->tableHasColumn('students_grade_tbl', 'remarks')) {
+                if ($this->hasColumn('students_grade_tbl', 'remarks')) {
                     $payload['remarks'] = $remarks;
                 }
 
-                if ($this->tableHasColumn('students_grade_tbl', 'teacher_id')) {
+                if ($this->hasColumn('students_grade_tbl', 'teacher_id')) {
                     $payload['teacher_id'] = $teacherId;
                 }
 
@@ -318,7 +317,14 @@ class GradesModel extends DashboardModel
             return false;
         }
 
-        return $this->saveGradeSubmissionStatus($teacherId, $scheduleId, $quarter, 'Approved', 'Approved', true);
+        // Write 'Locked' (not 'Approved') so this matches the vocabulary
+        // Admin's Grade Submission Control screen checks for exactly
+        // (TeacherManagementModel::setGradeSubmissionStatus only recognizes
+        // Draft/Submitted/Locked) -- the various in_array(...) reads across
+        // this class and the Teacher views already treat 'Approved' as a
+        // synonym for 'Locked', so this is safe to change on the write side
+        // alone.
+        return $this->saveGradeSubmissionStatus($teacherId, $scheduleId, $quarter, 'Locked', 'Locked', true);
     }
 
     public function saveDraftStatus(int $teacherId, int $scheduleId, string $quarter): bool
@@ -412,12 +418,12 @@ class GradesModel extends DashboardModel
 
         try {
             $select = ['status'];
-            if ($this->tableHasColumn('teacher_grade_submission_tbl', 'updated_at')) {
+            if ($this->hasColumn('teacher_grade_submission_tbl', 'updated_at')) {
                 $select[] = 'updated_at';
             }
-            if ($this->tableHasColumn('teacher_grade_submission_tbl', 'reason')) {
+            if ($this->hasColumn('teacher_grade_submission_tbl', 'reason')) {
                 $select[] = 'reason';
-            } elseif ($this->tableHasColumn('teacher_grade_submission_tbl', 'rejection_reason')) {
+            } elseif ($this->hasColumn('teacher_grade_submission_tbl', 'rejection_reason')) {
                 $select[] = 'rejection_reason';
             }
 
@@ -653,33 +659,6 @@ class GradesModel extends DashboardModel
         };
 
         return array_values(array_unique(array_filter($aliases, static fn($item) => trim((string) $item) !== '')));
-    }
-
-    private function tableHasColumn(string $table, string $column): bool
-    {
-        $table = trim($table);
-        $column = trim($column);
-        if ($table === '' || $column === '' || ! $this->db->tableExists($table)) {
-            return false;
-        }
-
-        if (! isset($this->tableColumnCache[$table])) {
-            try {
-                $fields = $this->db->getFieldData($table);
-                $names = [];
-                foreach ($fields as $field) {
-                    $name = isset($field->name) ? strtolower((string) $field->name) : '';
-                    if ($name !== '') {
-                        $names[$name] = true;
-                    }
-                }
-                $this->tableColumnCache[$table] = $names;
-            } catch (\Throwable $e) {
-                $this->tableColumnCache[$table] = [];
-            }
-        }
-
-        return isset($this->tableColumnCache[$table][strtolower($column)]);
     }
 
     private function getAssignmentDetailsById(int $teacherId, int $assignId): ?array

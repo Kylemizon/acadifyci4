@@ -1,58 +1,130 @@
 <?php
 $rooms = $rooms ?? [];
 $filters = $filters ?? ['search' => '', 'min_capacity' => 0];
+$totalCapacity = 0;
+foreach ($rooms as $room) {
+    $totalCapacity += (int) ($room['capacity'] ?? 0);
+}
 ?>
+
+<style>
+  .rm-hero {
+    background: linear-gradient(135deg, #0f172a 0%, #047857 55%, #0ea5e9 100%);
+    color: #fff;
+    border-radius: 20px;
+    padding: 24px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    box-shadow: 0 20px 48px rgba(15, 23, 42, 0.2);
+  }
+
+  .rm-hero-eyebrow {
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 4px;
+  }
+
+  .rm-hero-title { font-weight: 700; color: #fff; margin-bottom: 4px; }
+  .rm-hero-sub { margin: 0; color: rgba(255, 255, 255, 0.82); }
+
+  .rm-hero-stats { display: flex; gap: 10px; }
+
+  .rm-stat {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 14px;
+    padding: 10px 16px;
+    min-width: 78px;
+    text-align: center;
+  }
+
+  .rm-stat-value { font-size: 1.3rem; font-weight: 700; color: #fff; display: block; font-variant-numeric: tabular-nums; }
+  .rm-stat-label { text-transform: uppercase; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.06em; color: rgba(255, 255, 255, 0.7); }
+
+  .rm-chip {
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.3rem 0.7rem;
+    background: #e0f2fe;
+    color: #0369a1;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .table thead th {
+    background: #0f172a;
+    color: #fff;
+    border-bottom: 0;
+  }
+</style>
 
 <div class="container">
   <div class="page-inner">
-    <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4">
+    <div class="rm-hero mb-4">
       <div>
-        <h3 class="fw-bold mb-1">Room Management</h3>
-        <p class="mb-0 text-muted">Maintain room name and capacity.</p>
+        <div class="rm-hero-eyebrow">Academic Management &middot; Rooms</div>
+        <h3 class="rm-hero-title">Room Management</h3>
+        <p class="rm-hero-sub">Maintain room names and seating capacity for scheduling.</p>
       </div>
-      <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#roomCreateModal">
-        <i class="fas fa-plus me-1"></i>Add Room
-      </button>
+      <div class="d-flex align-items-center gap-3">
+        <div class="rm-hero-stats">
+          <div class="rm-stat">
+            <span class="rm-stat-value"><?= esc((string) count($rooms)) ?></span>
+            <span class="rm-stat-label">Rooms</span>
+          </div>
+          <div class="rm-stat">
+            <span class="rm-stat-value"><?= esc((string) $totalCapacity) ?></span>
+            <span class="rm-stat-label">Total Seats</span>
+          </div>
+        </div>
+        <button class="btn btn-light fw-semibold" data-bs-toggle="modal" data-bs-target="#roomCreateModal">
+          <i class="fas fa-plus me-1"></i>Add Room
+        </button>
+      </div>
     </div>
 
     <?php if (session()->getFlashdata('success')): ?>
-      <div class="alert alert-success"><?= esc((string) session()->getFlashdata('success')) ?></div>
+      <div class="alert alert-success d-flex align-items-center gap-2"><i class="fas fa-check-circle"></i><?= esc((string) session()->getFlashdata('success')) ?></div>
     <?php endif; ?>
     <?php if (session()->getFlashdata('error')): ?>
-      <div class="alert alert-danger"><?= esc((string) session()->getFlashdata('error')) ?></div>
+      <div class="alert alert-danger d-flex align-items-center gap-2"><i class="fas fa-exclamation-triangle"></i><?= esc((string) session()->getFlashdata('error')) ?></div>
     <?php endif; ?>
 
     <div class="card card-round mb-3">
       <div class="card-body">
-        <div class="d-flex flex-wrap gap-2 justify-content-between align-items-start mb-3">
-          <div>
-            <p class="text-muted mb-0">Search by room name and filter by minimum capacity.</p>
-          </div>
-        </div>
-
-        <form method="get" action="<?= base_url('admin/academic-management/rooms') ?>" class="row g-2">
-          <div class="col-12 col-md-6">
+        <form method="get" action="<?= base_url('admin/academic-management/rooms') ?>" class="row g-2 align-items-end">
+          <div class="col-12 col-md-5">
+            <label class="form-label small text-muted">Search room name</label>
             <input
               type="text"
               class="form-control"
               name="search"
               value="<?= esc((string) ($filters['search'] ?? '')) ?>"
-              placeholder="Search room name"
+              placeholder="e.g. Room 101"
             />
           </div>
           <div class="col-6 col-md-4">
+            <label class="form-label small text-muted">Minimum capacity</label>
             <input
               type="number"
               class="form-control"
               name="min_capacity"
               min="1"
               value="<?= (int) ($filters['min_capacity'] ?? 0) ?>"
-              placeholder="Min capacity"
+              placeholder="e.g. 30"
             />
           </div>
-          <div class="col-6 col-md-2 d-grid d-md-flex gap-2">
-            <button class="btn btn-primary w-100" type="submit">Apply</button>
-            <a class="btn btn-light w-100" href="<?= base_url('admin/academic-management/rooms') ?>">Reset</a>
+          <div class="col-6 col-md-3 d-grid d-md-flex gap-2">
+            <button class="btn btn-primary flex-fill" type="submit">Apply</button>
+            <a class="btn btn-light flex-fill" href="<?= base_url('admin/academic-management/rooms') ?>">Reset</a>
           </div>
         </form>
       </div>
@@ -79,13 +151,13 @@ $filters = $filters ?? ['search' => '', 'min_capacity' => 0];
                 ?>
                 <tr>
                   <td><?= $roomIdx + 1 ?></td>
-                  <td><?= esc($roomName) ?></td>
-                  <td><?= $capacity > 0 ? $capacity : '-' ?></td>
+                  <td class="fw-semibold"><i class="fas fa-door-open me-2 text-muted"></i><?= esc($roomName) ?></td>
+                  <td><?= $capacity > 0 ? '<span class="rm-chip"><i class="fas fa-users"></i> ' . esc((string) $capacity) . '</span>' : '<span class="text-muted">&mdash;</span>' ?></td>
                   <td class="text-end">
-                    <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#roomEditModal<?= $roomId ?>">Edit</button>
+                    <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#roomEditModal<?= $roomId ?>" title="Edit room"><i class="fas fa-pen"></i></button>
                     <form action="<?= base_url('admin/academic-management/rooms/delete/' . $roomId) ?>" method="post" class="d-inline">
                       <?= csrf_field() ?>
-                      <button class="btn btn-sm btn-outline-danger" type="submit" onclick="return confirm('Delete this room?')">Del</button>
+                      <button class="btn btn-sm btn-outline-danger" type="submit" title="Delete room" onclick="return confirm('Delete this room?')"><i class="fas fa-trash"></i></button>
                     </form>
                   </td>
                 </tr>

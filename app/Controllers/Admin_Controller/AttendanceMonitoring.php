@@ -27,7 +27,6 @@ class AttendanceMonitoring extends BaseController
                 'date' => $date,
                 'gradeLevelId' => $gradeLevelId,
                 'rows' => $this->model->getOverviewRows($search, $date, $gradeLevelId),
-                'statusCounts' => $this->model->getStatusCounts($search, $date, $gradeLevelId),
                 'gradeLevelOptions' => $this->model->getGradeLevelOptions(),
             ])
             . view('Admin/Templates/footer');

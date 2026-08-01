@@ -3,32 +3,17 @@
 namespace App\Controllers\Admin_Controller;
 
 use App\Controllers\BaseController;
-use App\Models\Admin_Models\AnnouncementModel;
+use App\Models\Admin_Models\AdminNotificationsModel;
 
 class Notifications extends BaseController
 {
-    private AnnouncementModel $model;
-
-    public function __construct()
-    {
-        $this->model = new AnnouncementModel();
-    }
-
     public function index()
     {
-        $allowedAudiences = ['Administrators', 'All', 'Teachers', 'Parents', 'Students'];
-        $requestedAudience = trim((string) ($this->request->getGet('audience') ?? 'Administrators'));
-        $activeAudience = in_array($requestedAudience, $allowedAudiences, true) ? $requestedAudience : 'Administrators';
-
-        $notifications = $this->model->getAudienceNotifications($activeAudience);
+        $model = new AdminNotificationsModel();
 
         $data = [
             'activeMenu' => 'notifications',
-            'activeAudience' => $activeAudience,
-            'notifications' => $notifications,
-            'notificationCount' => count($notifications),
-            'supportsAnnouncementFields' => $this->model->hasAnnouncementFields(),
-            'audienceOptions' => $allowedAudiences,
+            'feed' => $model->getUnifiedFeed(),
         ];
 
         return view('Admin/Templates/header', ['activeMenu' => 'notifications'])

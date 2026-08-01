@@ -120,26 +120,6 @@ class StudentGradesModel extends Model
         return array_map(fn (array $row): array => $this->normalizeSubmissionRow($row), $rows);
     }
 
-    public function getSubmissionStatusCounts(): array
-    {
-        $counts = [
-            'Draft' => 0,
-            'Submitted' => 0,
-            'Approved' => 0,
-            'Rejected' => 0,
-            'No Submission' => 0,
-        ];
-
-        foreach ($this->getSubmissionRows() as $row) {
-            $status = (string) ($row['status_label'] ?? 'No Submission');
-            if (isset($counts[$status])) {
-                $counts[$status]++;
-            }
-        }
-
-        return $counts;
-    }
-
     public function getReviewData(int $submissionId): array
     {
         $submission = $this->findSubmission($submissionId);

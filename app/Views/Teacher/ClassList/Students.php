@@ -32,7 +32,7 @@ if (! empty($baseParams) || $page > 1) {
     <div class="card">
       <div class="card-body">
         <form class="row g-2 align-items-end mb-3" method="get" action="<?= current_url() ?>">
-          <div class="col-12 col-md-4">
+          <div class="col-12 col-md-3">
             <label class="form-label" for="classSearch">Search</label>
             <input
               type="text"
@@ -43,7 +43,7 @@ if (! empty($baseParams) || $page > 1) {
               value="<?= esc($searchTerm) ?>"
             >
           </div>
-          <div class="col-12 col-md-3">
+          <div class="col-6 col-md-3">
             <label class="form-label" for="gradeFilter">Grade Level</label>
             <select id="gradeFilter" name="grade_level_id" class="form-select">
               <option value="">All Grades</option>
@@ -61,7 +61,7 @@ if (! empty($baseParams) || $page > 1) {
               <?php endforeach; ?>
             </select>
           </div>
-          <div class="col-12 col-md-3">
+          <div class="col-6 col-md-2">
             <label class="form-label" for="subjectFilter">Subject</label>
             <select id="subjectFilter" name="subject_id" class="form-select">
               <option value="">All Subjects</option>
@@ -79,7 +79,7 @@ if (! empty($baseParams) || $page > 1) {
               <?php endforeach; ?>
             </select>
           </div>
-          <div class="col-12 col-md-1">
+          <div class="col-6 col-md-2">
             <label class="form-label" for="perPage">Per Page</label>
             <select id="perPage" name="per_page" class="form-select">
               <?php foreach ([10, 25, 50] as $option) : ?>
@@ -87,7 +87,7 @@ if (! empty($baseParams) || $page > 1) {
               <?php endforeach; ?>
             </select>
           </div>
-          <div class="col-12 col-md-1 d-grid">
+          <div class="col-6 col-md-2 d-grid">
             <button type="submit" class="btn btn-primary">Apply</button>
           </div>
         </form>
