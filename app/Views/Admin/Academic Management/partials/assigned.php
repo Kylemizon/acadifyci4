@@ -53,15 +53,15 @@ $supportsAdviserAssignment = $supportsAdviserAssignment ?? false;
                 <td>
                   <div class="d-flex align-items-center gap-2">
                     <div class="am-avatar"><?= esc($initials !== '' ? $initials : '?') ?></div>
-                    <?= esc($adviserName !== '' ? $adviserName : 'N/A') ?>
+                    <?= esc($adviserName !== '' ? $adviserName : 'None') ?>
                   </div>
                 </td>
                 <td>
-                  <?= esc((string) ($assignment['grade_name'] ?? 'N/A')) ?>
-                  <span class="am-chip am-chip-code ms-1"><?= esc((string) ($assignment['section_name'] ?? 'N/A')) ?></span>
+                  <?= esc((string) ($assignment['grade_name'] ?? 'None')) ?>
+                  <span class="am-chip am-chip-code ms-1"><?= esc((string) ($assignment['section_name'] ?? 'None')) ?></span>
                 </td>
-                <td><?= esc((string) ($assignment['school_year'] ?? 'N/A')) ?></td>
-                <td><?= esc((string) ($assignment['term'] ?? 'N/A')) ?></td>
+                <td><?= esc((string) ($assignment['school_year'] ?? 'None')) ?></td>
+                <td><?= esc((string) ($assignment['term'] ?? 'None')) ?></td>
                 <td><?= esc($assignedDateLabel) ?></td>
                 <td class="text-end">
                   <form action="<?= base_url('admin/academic-management/advisers/unassign/' . $assignmentId) ?>" method="post" class="d-inline" onsubmit="return confirm('Remove this adviser assignment?');">

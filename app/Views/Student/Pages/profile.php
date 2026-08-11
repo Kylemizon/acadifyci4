@@ -40,7 +40,7 @@ $photoFile = $photoPath ? basename($photoPath) : '';
       <h5 class="mb-0 fw-semibold">
         <?= esc(trim(($student['first_name'] ?? '') . ' ' . ($student['mid_name'] ?? '') . ' ' . ($student['last_name'] ?? ''))) ?>
       </h5>
-      <div class="text-muted small">Student No. <?= esc((string)($student['student_no'] ?? '—')) ?></div>
+      <div class="text-muted small">Student No. <?= esc((string)($student['student_no'] ?? 'None')) ?></div>
       <div class="d-flex gap-2 mt-1 flex-wrap">
         <?php if (!empty($student['grade_name'])): ?>
           <span class="badge bg-primary"><?= esc((string)$student['grade_name']) ?></span>

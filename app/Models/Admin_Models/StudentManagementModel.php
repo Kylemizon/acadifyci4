@@ -88,7 +88,7 @@ class StudentManagementModel extends Model
         $hasStudentSection = $this->hasColumn('students_tbl', 'section_id');
 
         $builder = $this->db->table('students_tbl s')
-            ->select('s.student_id, s.student_no, s.first_name, s.mid_name, s.last_name, s.status, sp.*, u.username AS account_email')
+            ->select('s.student_id, s.student_no, s.first_name, s.mid_name, s.last_name, s.status, s.academic_status, sp.*, u.username AS account_email')
             ->join('students_profile_tbl sp', 'sp.student_id = s.student_id', 'left')
             ->join('users_tbl u', 'u.user_id = s.user_id', 'left')
             ->orderBy('s.last_name', 'ASC')
@@ -145,7 +145,7 @@ class StudentManagementModel extends Model
         $hasStudentSection = $this->hasColumn('students_tbl', 'section_id');
 
         $builder = $this->db->table('students_tbl s')
-            ->select('s.student_id, s.student_no, s.first_name, s.mid_name, s.last_name, s.status, sp.*, sc.*, u.username AS account_email')
+            ->select('s.student_id, s.student_no, s.first_name, s.mid_name, s.last_name, s.status, s.academic_status, sp.*, sc.*, u.username AS account_email')
             ->join('students_profile_tbl sp', 'sp.student_id = s.student_id', 'left')
             ->join('student_credentials_tbl sc', 'sc.student_id = s.student_id', 'left')
             ->join('users_tbl u', 'u.user_id = s.user_id', 'left')
@@ -937,6 +937,36 @@ class StudentManagementModel extends Model
             'success' => true,
             'message' => 'Student marked as Graduated successfully.',
         ];
+    }
+
+    public function updateAcademicStatus(int $studentId, string $academicStatus): array
+    {
+        $allowed = ['Promoted', 'Conditionally Promoted', 'Retained', 'Transferred Out', 'Graduated'];
+
+        if (! in_array($academicStatus, $allowed, true)) {
+            return ['success' => false, 'message' => 'Invalid academic status.'];
+        }
+
+        $student = $this->db->table('students_tbl')
+            ->select('student_id')
+            ->where('student_id', $studentId)
+            ->limit(1)
+            ->get()
+            ->getRowArray();
+
+        if (! $student) {
+            return ['success' => false, 'message' => 'Student not found.'];
+        }
+
+        $updated = $this->db->table('students_tbl')
+            ->where('student_id', $studentId)
+            ->update(['academic_status' => $academicStatus]);
+
+        if (! $updated) {
+            return ['success' => false, 'message' => 'Unable to update academic status.'];
+        }
+
+        return ['success' => true, 'message' => 'Academic status updated successfully.'];
     }
 
     private function syncGraduationRecord(int $studentId, string $status): bool

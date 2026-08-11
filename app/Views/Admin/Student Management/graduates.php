@@ -70,6 +70,12 @@ $filters = $filters ?? ['search' => '', 'grade' => 0, 'section' => 0];
         align-items: center;
         gap: 0.6rem;
       }
+
+      .graduates-list-table thead th {
+        background: #0f172a;
+        color: #fff;
+        border-bottom: 0;
+      }
     </style>
 
     <?php if (session()->getFlashdata('success')): ?>
@@ -133,7 +139,7 @@ $filters = $filters ?? ['search' => '', 'grade' => 0, 'section' => 0];
         </form>
 
         <div class="table-responsive">
-          <table class="table table-hover align-middle" id="graduatesListTable">
+          <table class="table table-hover align-middle graduates-list-table" id="graduatesListTable">
             <thead>
               <tr>
                 <th>Student ID</th>
@@ -163,7 +169,7 @@ $filters = $filters ?? ['search' => '', 'grade' => 0, 'section' => 0];
                   $graduatePhoto = basename(trim((string) ($graduate['photo'] ?? '')));
                 ?>
                 <tr>
-                  <td><?= esc((string) ($graduate['student_no'] ?? 'N/A')) ?></td>
+                  <td><?= esc((string) ($graduate['student_no'] ?? 'None')) ?></td>
                   <td>
                     <div class="student-name-cell">
                       <div class="student-avatar-sm">
@@ -176,11 +182,11 @@ $filters = $filters ?? ['search' => '', 'grade' => 0, 'section' => 0];
                       <span><?= esc(trim($fullName)) ?></span>
                     </div>
                   </td>
-                  <td><?= esc((string) ($graduate['grade_name'] ?? 'N/A')) ?></td>
-                  <td><?= esc((string) ($graduate['section_name'] ?? 'N/A')) ?></td>
-                  <td><?= esc($graduationDate !== '' ? $graduationDate : 'N/A') ?></td>
-                  <td><?= esc((string) ($graduate['school_year'] ?? 'N/A')) ?></td>
-                  <td><?= esc($honors !== '' ? $honors : 'N/A') ?></td>
+                  <td><?= esc((string) ($graduate['grade_name'] ?? 'None')) ?></td>
+                  <td><?= esc((string) ($graduate['section_name'] ?? 'None')) ?></td>
+                  <td><?= esc($graduationDate !== '' ? $graduationDate : 'None') ?></td>
+                  <td><?= esc((string) ($graduate['school_year'] ?? 'None')) ?></td>
+                  <td><?= esc($honors !== '' ? $honors : 'None') ?></td>
                   <td class="text-end">
                     <form action="<?= base_url('admin/student-management/delete/' . (int) ($graduate['student_id'] ?? 0)) ?>" method="post" class="d-inline">
                       <?= csrf_field() ?>

@@ -14,7 +14,7 @@
       <?php foreach ($recentTransactions as $txIdx => $transaction): ?>
         <tr>
           <td><?= $txIdx + 1 ?></td>
-          <td><?= esc(! empty($transaction['payment_date']) ? date('M d, Y', strtotime((string) $transaction['payment_date'])) : 'N/A') ?></td>
+          <td><?= esc(! empty($transaction['payment_date']) ? date('M d, Y', strtotime((string) $transaction['payment_date'])) : 'None') ?></td>
           <td><?= esc(trim(($transaction['first_name'] ?? '') . ' ' . ($transaction['last_name'] ?? ''))) ?></td>
           <td class="text-end">PHP <?= esc(number_format((float) ($transaction['amount'] ?? 0), 2)) ?></td>
         </tr>

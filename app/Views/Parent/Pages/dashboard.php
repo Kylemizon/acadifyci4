@@ -9,6 +9,10 @@ $attendanceSummary = $datasets['attendanceSummary'] ?? [];
 $grades           = $datasets['grades'] ?? [];
 $announcements    = $datasets['announcements'] ?? [];
 $bookReservations = $datasets['bookReservations'] ?? [];
+$eligibility      = $datasets['eligibility'] ?? null;
+$hasPendingEnrollment = $datasets['hasPendingEnrollment'] ?? false;
+
+$childId = (int) ($child['student_id'] ?? 0);
 
 $attendanceTotal   = array_sum($attendanceSummary);
 $attendancePresent = (int) ($attendanceSummary['Present'] ?? 0);
@@ -162,7 +166,7 @@ $reservationCount = count($bookReservations);
         <h5 class="fw-semibold mb-1">
           <?= esc(trim(($child['first_name'] ?? '') . ' ' . ($child['mid_name'] ?? '') . ' ' . ($child['last_name'] ?? ''))) ?>
         </h5>
-        <div class="text-muted small mb-2">Student No. <?= esc((string) ($child['student_no'] ?? '—')) ?></div>
+        <div class="text-muted small mb-2">Student No. <?= esc((string) ($child['student_no'] ?? 'None')) ?></div>
         <div class="d-flex gap-2 flex-wrap mb-2">
           <?php if (! empty($child['grade_name'])): ?>
             <span class="badge bg-primary"><?= esc((string) $child['grade_name']) ?></span>
@@ -189,11 +193,58 @@ $reservationCount = count($bookReservations);
             $eStatus = (string) ($enrollment['enrollment_status'] ?? '');
             $eColor  = match ($eStatus) { 'Approved' => 'success', 'Pending' => 'warning', 'Rejected' => 'danger', default => 'secondary' };
           ?>
-          <span class="badge bg-<?= $eColor ?>"><?= esc($eStatus ?: '—') ?></span>
+          <span class="badge bg-<?= $eColor ?>"><?= esc($eStatus ?: 'None') ?></span>
           <div class="small text-muted mt-1"><?= esc((string) ($enrollment['school_year'] ?? '')) ?></div>
         </div>
       <?php endif; ?>
     </div>
+
+    <?php if ($eligibility): ?>
+      <div class="mt-3 p-3 rounded" style="background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.18);">
+        <div class="row align-items-center">
+          <div class="col-md-8">
+            <div class="d-flex align-items-center gap-2 mb-1">
+              <span class="small fw-bold text-white-50">Academic Status:</span>
+              <?php
+                $aStatus = (string) ($eligibility['status'] ?? 'Pending');
+                $aColor = match ($aStatus) {
+                    'Promoted' => 'success',
+                    'Conditionally Promoted' => 'info',
+                    'Retained' => 'warning',
+                    'Transferred Out' => 'danger',
+                    'Graduated' => 'secondary',
+                    default => 'light text-dark',
+                };
+              ?>
+              <span class="badge bg-<?= $aColor ?>"><?= esc($aStatus) ?></span>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <span class="small fw-bold text-white-50">Enrollment Status:</span>
+              <?php if ($eligibility['eligible']): ?>
+                <span class="badge bg-success"><i class="fas fa-check-circle me-1"></i><?= esc($eligibility['reason']) ?></span>
+              <?php else: ?>
+                <span class="badge bg-warning text-dark"><i class="fas fa-exclamation-triangle me-1"></i><?= esc($eligibility['reason']) ?></span>
+              <?php endif; ?>
+            </div>
+          </div>
+          <div class="col-md-4 text-end mt-2 mt-md-0">
+            <?php if ($hasPendingEnrollment): ?>
+              <a href="<?= base_url('parent/dashboard') ?>" class="btn btn-sm btn-outline-warning fw-semibold" disabled>
+                <i class="fas fa-clock me-1"></i>Pending Approval
+              </a>
+            <?php elseif ($eligibility['eligible'] && ! empty($eligibility['next_school_year'])): ?>
+              <a href="<?= base_url('parent/re-enrollment?child=' . $childId) ?>" class="btn btn-sm btn-light fw-semibold">
+                <i class="fas fa-user-plus me-1"></i>Enroll for SY <?= esc($eligibility['next_school_year']) ?>
+              </a>
+            <?php elseif (! $eligibility['eligible']): ?>
+              <a href="<?= base_url('parent/child-information') ?>" class="btn btn-sm btn-outline-light">
+                <i class="fas fa-info-circle me-1"></i>View Details
+              </a>
+            <?php endif; ?>
+          </div>
+        </div>
+      </div>
+    <?php endif; ?>
     <?php else: ?>
       <div class="text-center text-white py-3">
         <i class="fas fa-user-graduate fa-2x mb-2"></i>
@@ -224,7 +275,7 @@ $reservationCount = count($bookReservations);
     <div class="card card-soft quick-stat-card quick-stat-card-attendance h-100 text-center">
       <div class="card-body">
         <div class="quick-stat-icon quick-stat-attendance"><i class="fas fa-calendar-check"></i></div>
-        <div class="fw-bold fs-4"><?= $attendanceRate !== null ? esc((string) $attendanceRate) . '%' : '—' ?></div>
+        <div class="fw-bold fs-4"><?= $attendanceRate !== null ? esc((string) $attendanceRate) . '%' : 'None' ?></div>
         <div class="small text-muted">Attendance</div>
       </div>
     </div>
@@ -242,7 +293,7 @@ $reservationCount = count($bookReservations);
     <div class="card card-soft quick-stat-card quick-stat-card-average h-100 text-center">
       <div class="card-body">
         <div class="quick-stat-icon quick-stat-average"><i class="fas fa-chart-line"></i></div>
-        <div class="fw-bold fs-4"><?= $averageGrade !== null ? esc(number_format($averageGrade, 2)) : '—' ?></div>
+        <div class="fw-bold fs-4"><?= $averageGrade !== null ? esc(number_format($averageGrade, 2)) : 'None' ?></div>
         <div class="small text-muted">Average Grade</div>
       </div>
     </div>
@@ -268,22 +319,22 @@ $reservationCount = count($bookReservations);
           <div class="row g-3 text-center">
             <div class="col-6">
               <div class="assign-icon assign-grade"><i class="fas fa-layer-group"></i></div>
-              <div class="fw-bold"><?= esc((string) ($child['grade_name'] ?? '—')) ?></div>
+              <div class="fw-bold"><?= esc((string) ($child['grade_name'] ?? 'None')) ?></div>
               <div class="small text-muted">Grade Level</div>
             </div>
             <div class="col-6">
               <div class="assign-icon assign-section"><i class="fas fa-users"></i></div>
-              <div class="fw-bold"><?= esc((string) ($child['section_name'] ?? '—')) ?></div>
+              <div class="fw-bold"><?= esc((string) ($child['section_name'] ?? 'None')) ?></div>
               <div class="small text-muted">Section</div>
             </div>
             <div class="col-6">
               <div class="assign-icon assign-room"><i class="fas fa-door-open"></i></div>
-              <div class="fw-bold"><?= esc((string) ($child['room_name'] ?? '—')) ?></div>
+              <div class="fw-bold"><?= esc((string) ($child['room_name'] ?? 'None')) ?></div>
               <div class="small text-muted">Room</div>
             </div>
             <div class="col-6">
               <div class="assign-icon assign-adviser"><i class="fas fa-chalkboard-user"></i></div>
-              <div class="fw-bold"><?= esc((string) ($adviserName ?? '—')) ?></div>
+              <div class="fw-bold"><?= esc((string) ($adviserName ?? 'None')) ?></div>
               <div class="small text-muted">Adviser</div>
             </div>
           </div>

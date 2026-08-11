@@ -42,7 +42,7 @@ $credentials = $datasets['credentials'] ?? null;
       <div class="row g-3">
         <div class="col-md-3">
           <div class="text-muted small">School Year</div>
-          <div class="fw-semibold"><?= esc((string)($enrollment['school_year'] ?? '—')) ?></div>
+          <div class="fw-semibold"><?= esc((string)($enrollment['school_year'] ?? 'None')) ?></div>
         </div>
         <div class="col-md-3">
           <div class="text-muted small">Status</div>
@@ -51,19 +51,19 @@ $credentials = $datasets['credentials'] ?? null;
             $eColor  = match($eStatus) { 'Approved' => 'success', 'Pending' => 'warning', 'Rejected' => 'danger', default => 'secondary' };
             $eIcon   = match($eStatus) { 'Approved' => 'fa-check-circle', 'Pending' => 'fa-hourglass-half', 'Rejected' => 'fa-times-circle', default => 'fa-circle-question' };
           ?>
-          <span class="badge bg-<?= $eColor ?>"><i class="fas <?= $eIcon ?> me-1"></i><?= esc($eStatus ?: '—') ?></span>
+          <span class="badge bg-<?= $eColor ?>"><i class="fas <?= $eIcon ?> me-1"></i><?= esc($eStatus ?: 'None') ?></span>
         </div>
         <div class="col-md-3">
           <div class="text-muted small">Grade Level</div>
-          <div class="fw-semibold"><?= esc((string)($enrollment['grade_name'] ?? '—')) ?></div>
+          <div class="fw-semibold"><?= esc((string)($enrollment['grade_name'] ?? 'None')) ?></div>
         </div>
         <div class="col-md-3">
           <div class="text-muted small">Section</div>
-          <div class="fw-semibold"><?= esc((string)($enrollment['section_name'] ?? '—')) ?></div>
+          <div class="fw-semibold"><?= esc((string)($enrollment['section_name'] ?? 'None')) ?></div>
         </div>
         <div class="col-md-3">
           <div class="text-muted small">Date Enrolled</div>
-          <div class="fw-semibold"><?= esc((string)($enrollment['enrollment_date'] ?? '—')) ?></div>
+          <div class="fw-semibold"><?= esc((string)($enrollment['enrollment_date'] ?? 'None')) ?></div>
         </div>
       </div>
     <?php else: ?>
@@ -79,15 +79,15 @@ $credentials = $datasets['credentials'] ?? null;
     <div class="row g-2">
       <div class="col-md-4">
         <div class="text-muted small">LRN</div>
-        <div><?= esc((string) ($profile['lrn'] ?? '—')) ?></div>
+        <div><?= esc((string) ($profile['lrn'] ?? 'None')) ?></div>
       </div>
       <div class="col-md-4">
         <div class="text-muted small">Last School Attended</div>
-        <div><?= esc((string) ($profile['last_school_attended'] ?? '—')) ?></div>
+        <div><?= esc((string) ($profile['last_school_attended'] ?? 'None')) ?></div>
       </div>
       <div class="col-md-4">
         <div class="text-muted small">General Average</div>
-        <div><?= esc((string) ($profile['general_average'] ?? '—')) ?></div>
+        <div><?= esc((string) ($profile['general_average'] ?? 'None')) ?></div>
       </div>
     </div>
   </div>

@@ -105,6 +105,16 @@ class StudentManagement extends BaseController
             . view('Admin/Templates/footer');
     }
 
+    public function updateAcademicStatus(int $studentId)
+    {
+        $academicStatus = (string) $this->request->getPost('academic_status');
+        $model = new StudentManagementModel();
+        $result = $model->updateAcademicStatus($studentId, $academicStatus);
+
+        return redirect()->to(base_url('admin/student-management'))
+            ->with($result['success'] ? 'success' : 'error', $result['message']);
+    }
+
     public function store()
     {
         if (! $this->validate($this->getValidationRules(false))) {

@@ -1,6 +1,6 @@
 <?php
   $studentProfile = $studentProfile ?? [];
-  $ageText = $ageText ?? 'N/A';
+  $ageText = $ageText ?? 'None';
   $enrollmentForm = is_array($enrollmentForm ?? null) ? $enrollmentForm : [];
   $dateOfFilling = $dateOfFilling ?? '';
   $schoolYearDisplay = $schoolYearDisplay ?? '';
@@ -16,14 +16,14 @@
       <div class="profile-card">
         <h6 class="fw-bold mb-3">Personal Information</h6>
         <div class="profile-grid">
-          <div><span class="student-modal-label">First Name</span><div class="fw-semibold"><?= esc((string) ($studentProfile['first_name'] ?? 'N/A')) ?></div></div>
-          <div><span class="student-modal-label">Middle Name</span><div class="fw-semibold"><?= esc((string) ($studentProfile['mid_name'] ?? 'N/A')) ?></div></div>
-          <div><span class="student-modal-label">Last Name</span><div class="fw-semibold"><?= esc((string) ($studentProfile['last_name'] ?? 'N/A')) ?></div></div>
-          <div><span class="student-modal-label">Address</span><div class="fw-semibold"><?= esc((string) ($studentProfile['address'] ?? 'N/A')) ?></div></div>
-          <div><span class="student-modal-label">Birthdate</span><div class="fw-semibold"><?= esc((string) ($studentProfile['birth_date'] ?? 'N/A')) ?></div></div>
-          <div><span class="student-modal-label">Birthplace</span><div class="fw-semibold"><?= esc((string) ($studentProfile['birth_place'] ?? 'N/A')) ?></div></div>
+          <div><span class="student-modal-label">First Name</span><div class="fw-semibold"><?= esc((string) ($studentProfile['first_name'] ?? 'None')) ?></div></div>
+          <div><span class="student-modal-label">Middle Name</span><div class="fw-semibold"><?= esc((string) ($studentProfile['mid_name'] ?? 'None')) ?></div></div>
+          <div><span class="student-modal-label">Last Name</span><div class="fw-semibold"><?= esc((string) ($studentProfile['last_name'] ?? 'None')) ?></div></div>
+          <div><span class="student-modal-label">Address</span><div class="fw-semibold"><?= esc((string) ($studentProfile['address'] ?? 'None')) ?></div></div>
+          <div><span class="student-modal-label">Birthdate</span><div class="fw-semibold"><?= esc((string) ($studentProfile['birth_date'] ?? 'None')) ?></div></div>
+          <div><span class="student-modal-label">Birthplace</span><div class="fw-semibold"><?= esc((string) ($studentProfile['birth_place'] ?? 'None')) ?></div></div>
           <div><span class="student-modal-label">Age</span><div class="fw-semibold"><?= esc($ageText) ?></div></div>
-          <div><span class="student-modal-label">Guardian Contact</span><div class="fw-semibold"><?= esc((string) ($studentProfile['guardian_contact'] ?? 'N/A')) ?></div></div>
+          <div><span class="student-modal-label">Guardian Contact</span><div class="fw-semibold"><?= esc((string) ($studentProfile['guardian_contact'] ?? 'None')) ?></div></div>
         </div>
       </div>
     </div>

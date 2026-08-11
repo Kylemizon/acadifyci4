@@ -1,0 +1,23 @@
+# Writable directories (logs, sessions, cache, uploads)
+writable/logs/*
+writable/session/*
+writable/cache/*
+writable/uploads/*
+!writable/uploads/.gitkeep
+!writable/logs/.gitkeep
+
+# Vendor
+vendor/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env

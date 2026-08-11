@@ -48,9 +48,9 @@ $gradeLevelId = (int) ($selectedStudent['grade_level_id'] ?? 0);
               <?php foreach ($searchResults as $result): ?>
                 <?php $resultId = (int) ($result['student_id'] ?? 0); ?>
                 <tr class="wr-result-row" onclick="window.location='<?= base_url('admin/book-reservation') ?>?tab=walkin&student_id=<?= $resultId ?>&q=<?= urlencode($searchQuery) ?>'">
-                  <td><?= esc((string) ($result['student_no'] ?? 'N/A')) ?></td>
+                  <td><?= esc((string) ($result['student_no'] ?? 'None')) ?></td>
                   <td class="fw-semibold"><?= esc(trim((string) (($result['first_name'] ?? '') . ' ' . ($result['last_name'] ?? '')))) ?></td>
-                  <td><?= esc(trim((string) (($result['grade_name'] ?? '') . ' - ' . ($result['section_name'] ?? '')), ' -') ?: 'N/A') ?></td>
+                  <td><?= esc(trim((string) (($result['grade_name'] ?? '') . ' - ' . ($result['section_name'] ?? '')), ' -') ?: 'None') ?></td>
                   <td class="text-end"><span class="btn btn-sm book-btn-primary">Select</span></td>
                 </tr>
               <?php endforeach; ?>
@@ -75,12 +75,12 @@ $gradeLevelId = (int) ($selectedStudent['grade_level_id'] ?? 0);
 
   <div class="wr-student-card mb-3">
     <div class="row g-2">
-      <div class="col-md-3"><small class="text-muted d-block">Student Name</small><strong><?= esc($studentName ?: 'N/A') ?></strong></div>
-      <div class="col-md-3"><small class="text-muted d-block">Grade &amp; Section</small><strong><?= esc($gradeSection ?: 'N/A') ?></strong></div>
-      <div class="col-md-3"><small class="text-muted d-block">Student No.</small><strong><?= esc((string) ($selectedStudent['student_no'] ?? 'N/A')) ?></strong></div>
+      <div class="col-md-3"><small class="text-muted d-block">Student Name</small><strong><?= esc($studentName ?: 'None') ?></strong></div>
+      <div class="col-md-3"><small class="text-muted d-block">Grade &amp; Section</small><strong><?= esc($gradeSection ?: 'None') ?></strong></div>
+      <div class="col-md-3"><small class="text-muted d-block">Student No.</small><strong><?= esc((string) ($selectedStudent['student_no'] ?? 'None')) ?></strong></div>
       <div class="col-md-3">
         <small class="text-muted d-block">Parent/Guardian</small>
-        <strong><?= esc((string) ($selectedStudent['parent_name'] ?? 'N/A')) ?></strong>
+        <strong><?= esc((string) ($selectedStudent['parent_name'] ?? 'None')) ?></strong>
         <?php if (! empty($selectedStudent['parent_contact'])): ?>
           <div class="text-muted small"><?= esc((string) $selectedStudent['parent_contact']) ?></div>
         <?php endif; ?>
@@ -132,8 +132,8 @@ $gradeLevelId = (int) ($selectedStudent['grade_level_id'] ?? 0);
                         <?= $unavailable ? 'disabled' : 'checked' ?>
                       >
                     </td>
-                    <td class="fw-semibold"><?= esc((string) ($book['book_title'] ?? 'N/A')) ?></td>
-                    <td><?= esc((string) ($book['category'] ?? 'N/A')) ?></td>
+                    <td class="fw-semibold"><?= esc((string) ($book['book_title'] ?? 'None')) ?></td>
+                    <td><?= esc((string) ($book['category'] ?? 'None')) ?></td>
                     <td>&#8369;<?= esc(number_format((float) ($book['price'] ?? 0), 2)) ?></td>
                     <td><?= esc((string) $stock) ?></td>
                     <td>

@@ -27,8 +27,8 @@ $statusChipClass = $statusChipMap[$statusLabel] ?? 'at-chip-muted';
     <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4">
       <div>
         <div class="text-uppercase fw-semibold small text-muted mb-1">Class Attendance Review</div>
-        <h3 class="fw-bold mb-1">Teacher: <?= esc($teacherName !== '' ? $teacherName : 'N/A') ?></h3>
-        <div class="text-muted">Subject: <?= esc($subjectName !== '' ? $subjectName : 'N/A') ?></div>
+        <h3 class="fw-bold mb-1">Teacher: <?= esc($teacherName !== '' ? $teacherName : 'None') ?></h3>
+        <div class="text-muted">Subject: <?= esc($subjectName !== '' ? $subjectName : 'None') ?></div>
       </div>
       <a href="<?= base_url('admin/attendance-monitoring') ?>" class="btn btn-outline-secondary"><i class="fas fa-arrow-left me-2"></i>Back to List</a>
     </div>
@@ -119,16 +119,16 @@ $statusChipClass = $statusChipMap[$statusLabel] ?? 'at-chip-muted';
           <div>
             <div class="mb-2"><span class="at-chip <?= esc($statusChipClass) ?> text-uppercase">Status: <?= esc($statusLabel) ?></span></div>
             <div class="d-flex flex-wrap">
-              <span class="review-chip"><i class="fas fa-user-tie"></i> Teacher: <?= esc($teacherName !== '' ? $teacherName : 'N/A') ?></span>
-              <span class="review-chip"><i class="fas fa-book"></i> Subject: <?= esc($subjectName !== '' ? $subjectName : 'N/A') ?></span>
-              <span class="review-chip"><i class="fas fa-layer-group"></i> Grade: <?= esc($gradeLevelName !== '' ? $gradeLevelName : 'N/A') ?></span>
-              <span class="review-chip"><i class="fas fa-door-open"></i> Section: <?= esc($sectionName !== '' ? $sectionName : 'N/A') ?></span>
-              <span class="review-chip"><i class="fas fa-calendar-alt"></i> Date: <?= esc($attendanceDate !== '' ? date('F d, Y', strtotime($attendanceDate)) : 'N/A') ?></span>
+              <span class="review-chip"><i class="fas fa-user-tie"></i> Teacher: <?= esc($teacherName !== '' ? $teacherName : 'None') ?></span>
+              <span class="review-chip"><i class="fas fa-book"></i> Subject: <?= esc($subjectName !== '' ? $subjectName : 'None') ?></span>
+              <span class="review-chip"><i class="fas fa-layer-group"></i> Grade: <?= esc($gradeLevelName !== '' ? $gradeLevelName : 'None') ?></span>
+              <span class="review-chip"><i class="fas fa-door-open"></i> Section: <?= esc($sectionName !== '' ? $sectionName : 'None') ?></span>
+              <span class="review-chip"><i class="fas fa-calendar-alt"></i> Date: <?= esc($attendanceDate !== '' ? date('F d, Y', strtotime($attendanceDate)) : 'None') ?></span>
             </div>
           </div>
           <div class="text-end">
             <div class="small text-white-50 mb-1">Last Updated</div>
-            <div class="fw-semibold"><?= esc($updatedAt !== '' ? date('F d, Y h:i A', strtotime($updatedAt)) : 'N/A') ?></div>
+            <div class="fw-semibold"><?= esc($updatedAt !== '' ? date('F d, Y h:i A', strtotime($updatedAt)) : 'None') ?></div>
           </div>
         </div>
       </div>
@@ -174,14 +174,14 @@ $statusChipClass = $statusChipMap[$statusLabel] ?? 'at-chip-muted';
                     ?>
                     <tr>
                       <td><?= $attIdx + 1 ?></td>
-                      <td class="fw-semibold"><?= esc((string) ($row['student_name'] ?? 'N/A')) ?></td>
+                      <td class="fw-semibold"><?= esc((string) ($row['student_name'] ?? 'None')) ?></td>
                       <td>
                         <span class="at-chip <?= $attChipClass ?>">
                           <?= esc($attendanceStatus) ?>
                         </span>
                       </td>
-                      <td><?= esc((string) ($row['time_in'] ?? '') !== '' ? (string) ($row['time_in'] ?? '') : '—') ?></td>
-                      <td><?= esc((string) ($row['remarks'] ?? '') !== '' ? (string) ($row['remarks'] ?? '') : '—') ?></td>
+                      <td><?= esc((string) ($row['time_in'] ?? '') !== '' ? (string) ($row['time_in'] ?? '') : 'None') ?></td>
+                      <td><?= esc((string) ($row['remarks'] ?? '') !== '' ? (string) ($row['remarks'] ?? '') : 'None') ?></td>
                     </tr>
                   <?php endforeach; ?>
                   <?php if (empty($studentRows)): ?>
@@ -212,8 +212,8 @@ $statusChipClass = $statusChipMap[$statusLabel] ?? 'at-chip-muted';
                     <tr>
                       <td><?= esc((string) ($entry['action'] ?? 'Status Updated')) ?></td>
                       <td><?= esc((string) ($entry['by'] ?? 'Administrator')) ?></td>
-                      <td><?= esc((string) ($entry['date'] ?? '—')) ?></td>
-                      <td><?= esc((string) ($entry['remarks'] ?? '') !== '' ? (string) ($entry['remarks'] ?? '') : '—') ?></td>
+                      <td><?= esc((string) ($entry['date'] ?? 'None')) ?></td>
+                      <td><?= esc((string) ($entry['remarks'] ?? '') !== '' ? (string) ($entry['remarks'] ?? '') : 'None') ?></td>
                     </tr>
                   <?php endforeach; ?>
                   <?php if (empty($history)): ?>

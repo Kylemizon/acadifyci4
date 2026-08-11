@@ -25,7 +25,7 @@
     $withGrades = (int) ($submissionSnapshot['with_grades'] ?? 0);
     $missingGrades = (int) ($submissionSnapshot['missing_grades'] ?? 0);
     $classAverage = (float) ($submissionSnapshot['class_average'] ?? 0);
-    $classAverageLabel = $withGrades > 0 ? number_format($classAverage, 2) : '—';
+    $classAverageLabel = $withGrades > 0 ? number_format($classAverage, 2) : 'None';
 
     $submissionHistory = is_array($submissionHistory ?? null) ? $submissionHistory : [];
 

@@ -68,31 +68,31 @@ $fullName = trim((string) (($teacher['first_name'] ?? '') . ' ' . ($teacher['las
           <div class="col-md-6">
             <div class="acct-field">
               <div class="acct-field-label">First Name</div>
-              <div class="acct-field-value"><?= esc((string) ($teacher['first_name'] ?? 'N/A')) ?></div>
+              <div class="acct-field-value"><?= esc((string) ($teacher['first_name'] ?? 'None')) ?></div>
             </div>
           </div>
           <div class="col-md-6">
             <div class="acct-field">
               <div class="acct-field-label">Last Name</div>
-              <div class="acct-field-value"><?= esc((string) ($teacher['last_name'] ?? 'N/A')) ?></div>
+              <div class="acct-field-value"><?= esc((string) ($teacher['last_name'] ?? 'None')) ?></div>
             </div>
           </div>
           <div class="col-md-6">
             <div class="acct-field">
               <div class="acct-field-label">Email</div>
-              <div class="acct-field-value"><?= esc((string) ($teacher['email'] ?? 'N/A')) ?></div>
+              <div class="acct-field-value"><?= esc((string) ($teacher['email'] ?? 'None')) ?></div>
             </div>
           </div>
           <div class="col-md-6">
             <div class="acct-field">
               <div class="acct-field-label">Contact Number</div>
-              <div class="acct-field-value"><?= esc((string) ($teacher['contact_number'] ?? 'N/A') ?: 'N/A') ?></div>
+              <div class="acct-field-value"><?= esc((string) ($teacher['contact_number'] ?? 'None') ?: 'None') ?></div>
             </div>
           </div>
           <div class="col-md-6">
             <div class="acct-field">
               <div class="acct-field-label">Status</div>
-              <div class="acct-field-value"><?= esc((string) ($teacher['status'] ?? 'N/A')) ?></div>
+              <div class="acct-field-value"><?= esc((string) ($teacher['status'] ?? 'None')) ?></div>
             </div>
           </div>
         </div>

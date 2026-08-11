@@ -20,15 +20,15 @@ class StudentGradesModel extends Model
 
     public function getSubmissionRows(string $search = ''): array
     {
-        if (! $this->db->tableExists('assign_teachers_tbl')) {
-            return [];
-        }
-
         $hasScheduleTable = $this->db->tableExists('schedule_tbl');
         $hasSubmissionTable = $this->db->tableExists('teacher_grade_submission_tbl');
 
+        if (! $hasScheduleTable) {
+            return [];
+        }
+
         $selectParts = [
-            'a.assign_id',
+            'sch.schedule_id',
             't.first_name',
             't.last_name',
             'sub.subject_name',
@@ -36,13 +36,7 @@ class StudentGradesModel extends Model
             'g.grade_name',
         ];
 
-        if ($hasScheduleTable) {
-            $selectParts[] = 'sch.schedule_id';
-        } else {
-            $selectParts[] = 'NULL as schedule_id';
-        }
-
-        if ($hasSubmissionTable && $hasScheduleTable) {
+        if ($hasSubmissionTable) {
             $selectParts[] = 'gs.submission_id';
             $selectParts[] = 'gs.quarter';
             $selectParts[] = 'gs.status';
@@ -54,43 +48,21 @@ class StudentGradesModel extends Model
             $selectParts[] = 'NULL as updated_at';
         }
 
-        $builder = $this->db->table('assign_teachers_tbl a')
+        $builder = $this->db->table('schedule_tbl sch')
             ->select(implode(', ', $selectParts), false)
-            ->join('teachers_tbl t', 't.teacher_id = a.teacher_id', 'left')
-            ->join('subjects_tbl sub', 'sub.subject_id = a.subject_id', 'left')
-            ->join('section_tbl sec', 'sec.section_id = a.section_id', 'left')
-            ->join('grade_level_tbl g', 'g.grade_level_id = a.grade_level_id', 'left');
+            ->join('teachers_tbl t', 't.teacher_id = sch.teacher_id', 'left')
+            ->join('subjects_tbl sub', 'sub.subject_id = sch.subject_id', 'left')
+            ->join('section_tbl sec', 'sec.section_id = sch.section_id', 'left')
+            ->join('grade_level_tbl g', 'g.grade_level_id = sec.grade_level_id', 'left');
 
-        if ($hasScheduleTable) {
-            $builder->join(
-                'schedule_tbl sch',
-                'sch.teacher_id = a.teacher_id AND sch.subject_id = a.subject_id AND sec.grade_level_id = a.grade_level_id AND sch.section_id = a.section_id',
-                'left'
-            );
-        }
-
-        if ($hasSubmissionTable && $hasScheduleTable) {
+        if ($hasSubmissionTable) {
             $builder->join(
                 'teacher_grade_submission_tbl gs',
                 'gs.submission_id = (
                     SELECT gs2.submission_id
                     FROM teacher_grade_submission_tbl gs2
-                    WHERE gs2.teacher_id = a.teacher_id
-                    AND (gs2.schedule_id = sch.schedule_id OR gs2.schedule_id = a.assign_id)
-                    ORDER BY gs2.submission_id DESC
-                    LIMIT 1
-                )',
-                'left',
-                false
-            );
-        } elseif ($hasSubmissionTable) {
-            $builder->join(
-                'teacher_grade_submission_tbl gs',
-                'gs.submission_id = (
-                    SELECT gs2.submission_id
-                    FROM teacher_grade_submission_tbl gs2
-                    WHERE gs2.teacher_id = a.teacher_id
-                    AND gs2.schedule_id = a.assign_id
+                    WHERE gs2.teacher_id = sch.teacher_id
+                    AND gs2.schedule_id = sch.schedule_id
                     ORDER BY gs2.submission_id DESC
                     LIMIT 1
                 )',

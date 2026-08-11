@@ -452,7 +452,7 @@ if ($sidebarTeacherId > 0) {
                           </div>
                           <div class="u-text">
                             <h4><?= esc($sidebarTeacherName !== '' ? $sidebarTeacherName : 'Teacher') ?></h4>
-                            <p class="text-muted"><?= esc($sidebarTeacherEmail !== '' ? $sidebarTeacherEmail : 'N/A') ?></p>
+                            <p class="text-muted"><?= esc($sidebarTeacherEmail !== '' ? $sidebarTeacherEmail : 'None') ?></p>
                             <a
                               href="<?= base_url('teacher/account/profile') ?>"
                               class="btn btn-xs btn-secondary btn-sm"

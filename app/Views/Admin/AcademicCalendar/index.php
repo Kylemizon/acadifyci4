@@ -176,25 +176,25 @@ $activities = is_array($activities ?? null) ? $activities : [];
       <div class="cal-stat-col">
         <div class="cal-stat-tile">
           <div class="cal-stat-label">Current school year</div>
-          <div class="cal-stat-value"><?= esc((string) ($context['school_year'] ?? '—')) ?></div>
+          <div class="cal-stat-value"><?= esc((string) ($context['school_year'] ?? 'None')) ?></div>
         </div>
       </div>
       <div class="cal-stat-col">
         <div class="cal-stat-tile">
           <div class="cal-stat-label">Current term</div>
-          <div class="cal-stat-value"><?= esc((string) ($context['term_name'] ?? '—')) ?></div>
+          <div class="cal-stat-value"><?= esc((string) ($context['term_name'] ?? 'None')) ?></div>
         </div>
       </div>
       <div class="cal-stat-col">
         <div class="cal-stat-tile">
           <div class="cal-stat-label">Current academic phase</div>
-          <div class="cal-stat-value"><?= esc((string) ($context['phase_label'] ?? '—')) ?></div>
+          <div class="cal-stat-value"><?= esc((string) ($context['phase_label'] ?? 'None')) ?></div>
         </div>
       </div>
       <div class="cal-stat-col">
         <div class="cal-stat-tile">
           <div class="cal-stat-label">Remaining days</div>
-          <div class="cal-stat-value"><?= $context['remaining_days'] !== null ? esc((string) $context['remaining_days']) : '—' ?></div>
+          <div class="cal-stat-value"><?= $context['remaining_days'] !== null ? esc((string) $context['remaining_days']) : 'None' ?></div>
         </div>
       </div>
     </div>

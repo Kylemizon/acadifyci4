@@ -77,7 +77,7 @@ $rows = $reportsData['learner_progress'] ?? [];
                 <tr>
                   <td><?= esc((string) ($row['class'] ?? '')) ?></td>
                   <td class="text-end"><?= esc(number_format((float) ($row['average'] ?? 0), 2)) ?></td>
-                  <td><?= esc((string) ($row['top_student'] ?? '—')) ?></td>
+                  <td><?= esc((string) ($row['top_student'] ?? 'None')) ?></td>
                   <td class="text-end <?= $atRisk > 0 ? 'text-danger fw-semibold' : '' ?>"><?= esc((string) $atRisk) ?></td>
                 </tr>
               <?php endforeach; ?>

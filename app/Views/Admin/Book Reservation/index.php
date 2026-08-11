@@ -425,12 +425,12 @@ $hasActiveSchoolYear = (bool) ($hasActiveSchoolYear ?? false);
 
     detailButtons.forEach((button) => {
       button.addEventListener('click', function () {
-        const reservationId = this.getAttribute('data-reservation-id') || '-';
-        const status = this.getAttribute('data-status') || '-';
-        const student = this.getAttribute('data-student') || '-';
-        const parent = this.getAttribute('data-parent') || '-';
+        const reservationId = this.getAttribute('data-reservation-id') || 'None';
+        const status = this.getAttribute('data-status') || 'None';
+        const student = this.getAttribute('data-student') || 'None';
+        const parent = this.getAttribute('data-parent') || 'None';
         const parentContact = this.getAttribute('data-parent-contact') || '';
-        const date = this.getAttribute('data-date') || '-';
+        const date = this.getAttribute('data-date') || 'None';
         const source = this.getAttribute('data-source') || 'Online';
         const itemsJson = this.getAttribute('data-items') || '[]';
         let items = [];
@@ -448,7 +448,7 @@ $hasActiveSchoolYear = (bool) ($hasActiveSchoolYear ?? false);
         document.getElementById('detailStatus').textContent = status;
         document.getElementById('detailStudent').textContent = student;
         document.getElementById('detailParent').textContent = parent;
-        document.getElementById('detailParentContact').textContent = parentContact || 'N/A';
+        document.getElementById('detailParentContact').textContent = parentContact || 'None';
         document.getElementById('detailDate').textContent = date;
         document.getElementById('detailSource').textContent = source;
 

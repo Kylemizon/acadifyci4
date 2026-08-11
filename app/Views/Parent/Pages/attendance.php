@@ -63,7 +63,7 @@ $rate  = $total > 0 ? (int) round(($summary['Present'] / $total) * 100) : null;
     <div class="card card-soft att-stat-card att-stat-card-rate h-100 text-center">
       <div class="card-body">
         <div class="att-stat-icon att-stat-rate"><i class="fas fa-percentage"></i></div>
-        <div class="fw-bold fs-4"><?= $rate !== null ? esc((string) $rate) . '%' : '—' ?></div>
+        <div class="fw-bold fs-4"><?= $rate !== null ? esc((string) $rate) . '%' : 'None' ?></div>
         <div class="small text-muted">Attendance Rate</div>
       </div>
     </div>

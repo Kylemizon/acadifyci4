@@ -14,7 +14,7 @@
       <?php foreach ($outstandingBalances as $balance): ?>
         <tr>
           <td><?= esc(trim(($balance['student_no'] ?? '') . ' - ' . ($balance['first_name'] ?? '') . ' ' . ($balance['last_name'] ?? ''))) ?></td>
-          <td><?= esc((string) ($balance['school_year'] ?? 'N/A')) ?></td>
+          <td><?= esc((string) ($balance['school_year'] ?? 'None')) ?></td>
           <td>PHP <?= esc(number_format((float) ($balance['remaining_balance'] ?? 0), 2)) ?></td>
           <td><span class="badge bg-<?= ((string) ($balance['payment_status'] ?? 'Unpaid') === 'Partial') ? 'warning' : 'danger' ?>"><?= esc((string) ($balance['payment_status'] ?? 'Unpaid')) ?></span></td>
         </tr>

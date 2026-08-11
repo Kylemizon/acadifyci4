@@ -79,7 +79,7 @@ $preselectStudentId = (int) ($preselectStudentId ?? 0);
                 <tr>
                   <td><?= $bilIdx + 1 ?></td>
                   <td><?= esc(trim(($billing['student_no'] ?? '') . ' - ' . ($billing['first_name'] ?? '') . ' ' . ($billing['last_name'] ?? ''))) ?></td>
-                  <td><?= esc((string) ($billing['school_year'] ?? 'N/A')) ?></td>
+                  <td><?= esc((string) ($billing['school_year'] ?? 'None')) ?></td>
                   <td><?= esc(number_format((float) ($billing['total_fees'] ?? 0), 2)) ?></td>
                   <td><?= esc(number_format((float) ($billing['paid_amount'] ?? 0), 2)) ?></td>
                   <td><?= esc(number_format((float) ($billing['remaining_balance'] ?? 0), 2)) ?></td>

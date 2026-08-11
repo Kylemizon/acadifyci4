@@ -26,7 +26,7 @@ $fieldError = static function (string $field) use ($createUserErrors): ?string {
 
 $formatDateTime = static function (?string $value): string {
   if (empty($value)) {
-    return 'N/A';
+    return 'None';
   }
 
   $timestamp = strtotime($value);

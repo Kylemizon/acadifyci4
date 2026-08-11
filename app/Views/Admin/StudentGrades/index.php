@@ -73,6 +73,40 @@ $statusMeta = [
       .gr-chip-bad { background: #fee2e2; color: #b91c1c; }
       .gr-chip-muted { background: #f5f5f4; color: #57534e; }
 
+      .grade-tabs .grade-tab-btn {
+        border-radius: 10px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        padding: 0.45rem 0.9rem;
+        white-space: nowrap;
+        transition: all 0.2s ease;
+      }
+
+      .grade-tabs .grade-tab-btn.active,
+      .grade-tabs .grade-tab-btn.btn-primary {
+        background: #0891b2;
+        color: #fff;
+        border-color: #0891b2;
+        box-shadow: 0 4px 12px rgba(8, 145, 178, 0.25);
+      }
+
+      .grade-tabs .grade-tab-btn:not(.btn-primary) {
+        background: #fff;
+        color: #0f172a;
+        border-color: #e2e8f0;
+      }
+
+      .grade-tabs .grade-tab-btn:not(.btn-primary):hover {
+        background: #f0fdfa;
+        border-color: #0891b2;
+        color: #0891b2;
+      }
+
+      .grade-tabs .grade-tab-btn .badge {
+        font-size: 0.68rem;
+        font-weight: 700;
+      }
+
       @media (max-width: 767.98px) {
         .grade-admin-hero { padding: 22px; }
       }
@@ -105,7 +139,29 @@ $statusMeta = [
             <h5 class="mb-1">Teacher Record Table</h5>
             <div class="text-muted">Open a submission to view the class roster and take an approval action.</div>
           </div>
-          <span class="badge bg-light text-dark border"><?= esc((string) count($submissionRows)) ?> submissions</span>
+          <span class="badge bg-light text-dark border" id="gradeRecordCount"><?= esc((string) count($submissionRows)) ?> submissions</span>
+        </div>
+
+        <?php
+          $gradeCounts = ['all' => count($submissionRows)];
+          foreach ($submissionRows as $r) {
+              $g = (string) ($r['grade_name'] ?? '');
+              if ($g !== '') {
+                  $gradeCounts[$g] = ($gradeCounts[$g] ?? 0) + 1;
+              }
+          }
+          $allGrades = ['Kinder', 'Grade 1', 'Grade 2', 'Grade 3', 'Grade 4', 'Grade 5', 'Grade 6', 'Grade 7', 'Grade 8', 'Grade 9', 'Grade 10', 'Grade 11', 'Grade 12'];
+        ?>
+        <div class="grade-tabs d-flex gap-2 mb-3 flex-wrap" id="gradeTabs">
+          <button type="button" class="btn btn-primary grade-tab-btn" data-grade-tab="all">
+            All <span class="badge bg-white text-dark ms-1"><?= (int) ($gradeCounts['all'] ?? 0) ?></span>
+          </button>
+          <?php foreach ($allGrades as $gradeName): ?>
+            <?php $count = $gradeCounts[$gradeName] ?? 0; ?>
+            <button type="button" class="btn btn-outline-secondary grade-tab-btn" data-grade-tab="<?= esc($gradeName, 'attr') ?>">
+              <?= esc($gradeName) ?> <span class="badge bg-white text-dark ms-1"><?= (int) $count ?></span>
+            </button>
+          <?php endforeach; ?>
         </div>
 
         <div class="table-responsive">
@@ -131,12 +187,12 @@ $statusMeta = [
                   $actionLabel = in_array($statusLabel, ['Submitted', 'Rejected'], true) ? 'Review' : 'View';
                   $actionClass = $actionLabel === 'Review' ? 'btn btn-sm btn-danger' : 'btn btn-sm btn-outline-primary';
                 ?>
-                <tr>
+                <tr data-grade-level="<?= esc((string) ($row['grade_name'] ?? ''), 'attr') ?>">
                   <td><?= $subIdx + 1 ?></td>
-                  <td class="fw-semibold"><?= esc((string) ($row['teacher_name'] ?? 'N/A')) ?></td>
-                  <td><?= esc((string) ($row['subject_name'] ?? 'N/A')) ?></td>
-                  <td><?= esc((string) ($row['grade_name'] ?? 'N/A')) ?></td>
-                  <td><?= esc((string) ($row['section_name'] ?? 'N/A')) ?></td>
+                  <td class="fw-semibold"><?= esc((string) ($row['teacher_name'] ?? 'None')) ?></td>
+                  <td><?= esc((string) ($row['subject_name'] ?? 'None')) ?></td>
+                  <td><?= esc((string) ($row['grade_name'] ?? 'None')) ?></td>
+                  <td><?= esc((string) ($row['section_name'] ?? 'None')) ?></td>
                   <td><span class="gr-chip <?= esc($statusMetaRow['chip']) ?>"><i class="<?= esc($statusMetaRow['icon']) ?>"></i> <?= esc($statusLabel) ?></span></td>
                   <td class="text-end">
                     <?php if ($canReview): ?>
@@ -148,7 +204,7 @@ $statusMeta = [
                 </tr>
               <?php endforeach; ?>
               <?php if (empty($submissionRows)): ?>
-                <tr>
+                <tr data-grade-status-empty>
                   <td colspan="7" class="text-center text-muted py-5">No grade submissions found.</td>
                 </tr>
               <?php endif; ?>
@@ -157,5 +213,40 @@ $statusMeta = [
         </div>
       </div>
     </div>
+
+    <script>
+    (function () {
+      var tabs = document.getElementById('gradeTabs');
+      var tbody = tabs ? tabs.closest('.card').querySelector('tbody') : null;
+      if (!tabs || !tbody) { return; }
+
+      var countBadge = document.getElementById('gradeRecordCount');
+      var allRows = Array.prototype.slice.call(tbody.querySelectorAll('tr[data-grade-level]'));
+
+      function filterByGrade(grade) {
+        var visible = 0;
+        allRows.forEach(function (row) {
+          var match = grade === 'all' || row.getAttribute('data-grade-level') === grade;
+          row.style.display = match ? '' : 'none';
+          if (match) { visible++; }
+        });
+        if (countBadge) { countBadge.textContent = visible + ' submissions'; }
+      }
+
+      tabs.addEventListener('click', function (e) {
+        var btn = e.target.closest('.grade-tab-btn');
+        if (!btn) { return; }
+
+        tabs.querySelectorAll('.grade-tab-btn').forEach(function (b) {
+          b.classList.remove('btn-primary');
+          b.classList.add('btn-outline-secondary');
+        });
+        btn.classList.remove('btn-outline-secondary');
+        btn.classList.add('btn-primary');
+
+        filterByGrade(btn.getAttribute('data-grade-tab'));
+      });
+    })();
+    </script>
   </div>
 </div>

@@ -33,7 +33,7 @@ foreach ($booksInventory as $book) {
           aria-controls="book-grade-panel-<?= $gradeId ?>"
           aria-selected="<?= $index === 0 ? 'true' : 'false' ?>"
         >
-          <?= esc((string) ($grade['grade_name'] ?? 'N/A')) ?>
+          <?= esc((string) ($grade['grade_name'] ?? 'None')) ?>
         </button>
       </li>
     <?php endforeach; ?>
@@ -43,7 +43,7 @@ foreach ($booksInventory as $book) {
     <?php foreach ($gradeLevels as $index => $grade): ?>
       <?php
         $gradeId = (int) ($grade['grade_level_id'] ?? 0);
-        $gradeName = (string) ($grade['grade_name'] ?? 'N/A');
+        $gradeName = (string) ($grade['grade_name'] ?? 'None');
         $gradeBooks = $booksByGrade[$gradeId] ?? [];
       ?>
       <div class="tab-pane fade <?= $index === 0 ? 'show active' : '' ?>" id="book-grade-panel-<?= $gradeId ?>" role="tabpanel" aria-labelledby="book-grade-tab-<?= $gradeId ?>" tabindex="0">
@@ -86,8 +86,8 @@ foreach ($booksInventory as $book) {
                 ?>
                 <tr>
                   <td><?= $bookIdx + 1 ?></td>
-                  <td class="fw-semibold"><?= esc((string) ($book['book_title'] ?? 'N/A')) ?></td>
-                  <td><span class="book-chip <?= ((string) ($book['category'] ?? '') === 'Major') ? 'book-chip-major' : 'book-chip-minor' ?>"><?= esc((string) ($book['category'] ?? 'N/A')) ?></span></td>
+                  <td class="fw-semibold"><?= esc((string) ($book['book_title'] ?? 'None')) ?></td>
+                  <td><span class="book-chip <?= ((string) ($book['category'] ?? '') === 'Major') ? 'book-chip-major' : 'book-chip-minor' ?>"><?= esc((string) ($book['category'] ?? 'None')) ?></span></td>
                   <td><?= esc(number_format((float) ($book['price'] ?? 0), 2)) ?></td>
                   <td><span class="book-chip <?= $stockChipClass ?>"><i class="fas <?= $stockIcon ?>"></i> <?= esc((string) $stock) ?></span></td>
                   <td><span class="book-chip <?= $isArchived ? 'book-chip-archived' : 'book-chip-active' ?>"><?= esc($bookStatus) ?></span></td>

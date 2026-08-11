@@ -54,9 +54,9 @@ $bookReservationTotal = $categories['Book Reservation']['total_amount'] ?? 0;
               <?php foreach ($searchResults as $result): ?>
                 <?php $resultId = (int) ($result['student_id'] ?? 0); ?>
                 <tr class="pp-result-row" onclick="window.location='<?= base_url('admin/payments-billing') ?>?tab=process&student_id=<?= $resultId ?>&q=<?= urlencode($searchQuery) ?>'">
-                  <td><?= esc((string) ($result['student_no'] ?? 'N/A')) ?></td>
+                  <td><?= esc((string) ($result['student_no'] ?? 'None')) ?></td>
                   <td class="fw-semibold"><?= esc(trim((string) (($result['first_name'] ?? '') . ' ' . ($result['last_name'] ?? '')))) ?></td>
-                  <td><?= esc(trim((string) (($result['grade_name'] ?? '') . ' - ' . ($result['section_name'] ?? '')), ' -') ?: 'N/A') ?></td>
+                  <td><?= esc(trim((string) (($result['grade_name'] ?? '') . ' - ' . ($result['section_name'] ?? '')), ' -') ?: 'None') ?></td>
                   <td class="text-end"><span class="btn btn-sm btn-primary">Select</span></td>
                 </tr>
               <?php endforeach; ?>
@@ -82,10 +82,10 @@ $bookReservationTotal = $categories['Book Reservation']['total_amount'] ?? 0;
   <!-- Step 2 result / Step 3: Student Info -->
   <div class="pp-student-card mb-3">
     <div class="row g-2">
-      <div class="col-md-3"><small class="text-muted d-block">Student Name</small><strong><?= esc($studentName ?: 'N/A') ?></strong></div>
-      <div class="col-md-3"><small class="text-muted d-block">Grade &amp; Section</small><strong><?= esc($gradeSection ?: 'N/A') ?></strong></div>
-      <div class="col-md-3"><small class="text-muted d-block">School Year</small><strong><?= esc((string) ($billing['school_year'] ?? 'N/A')) ?></strong></div>
-      <div class="col-md-3"><small class="text-muted d-block">Parent/Guardian</small><strong><?= esc((string) ($selectedStudent['parent_name'] ?? 'N/A')) ?></strong><?php if (! empty($selectedStudent['parent_contact'])): ?><div class="text-muted small"><?= esc((string) $selectedStudent['parent_contact']) ?></div><?php endif; ?></div>
+      <div class="col-md-3"><small class="text-muted d-block">Student Name</small><strong><?= esc($studentName ?: 'None') ?></strong></div>
+      <div class="col-md-3"><small class="text-muted d-block">Grade &amp; Section</small><strong><?= esc($gradeSection ?: 'None') ?></strong></div>
+      <div class="col-md-3"><small class="text-muted d-block">School Year</small><strong><?= esc((string) ($billing['school_year'] ?? 'None')) ?></strong></div>
+      <div class="col-md-3"><small class="text-muted d-block">Parent/Guardian</small><strong><?= esc((string) ($selectedStudent['parent_name'] ?? 'None')) ?></strong><?php if (! empty($selectedStudent['parent_contact'])): ?><div class="text-muted small"><?= esc((string) $selectedStudent['parent_contact']) ?></div><?php endif; ?></div>
     </div>
   </div>
 

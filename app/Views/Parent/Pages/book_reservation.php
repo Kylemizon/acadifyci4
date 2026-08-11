@@ -263,7 +263,7 @@ if (! function_exists('parentBookGradeTier')) {
       <?php foreach ($gradeLevels as $grade): ?>
         <?php
           $gradeId = (int) ($grade['grade_level_id'] ?? 0);
-          $gradeName = (string) ($grade['grade_name'] ?? 'N/A');
+          $gradeName = (string) ($grade['grade_name'] ?? 'None');
           $tier = parentBookGradeTier($gradeName);
           $isOwnGrade = $selectedChildGradeId > 0 && $gradeId === $selectedChildGradeId;
         ?>
@@ -303,7 +303,7 @@ if (! function_exists('parentBookGradeTier')) {
 
   <?php
     $gradeId = (int) ($selectedGrade['grade_level_id'] ?? 0);
-    $gradeName = (string) ($selectedGrade['grade_name'] ?? 'N/A');
+    $gradeName = (string) ($selectedGrade['grade_name'] ?? 'None');
   ?>
 
   <nav aria-label="breadcrumb" class="mb-3">
@@ -336,7 +336,7 @@ if (! function_exists('parentBookGradeTier')) {
             <?php foreach ($books as $book): ?>
               <?php
                 $bookId = (int) ($book['book_id'] ?? 0);
-                $bookTitle = (string) ($book['book_title'] ?? 'N/A');
+                $bookTitle = (string) ($book['book_title'] ?? 'None');
                 $stock = (int) ($book['stock'] ?? 0);
                 $status = (string) ($book['status'] ?? 'Active');
                 $isAvailable = $stock > 0 && $status === 'Active';
@@ -344,7 +344,7 @@ if (! function_exists('parentBookGradeTier')) {
               ?>
               <tr>
                 <td class="fw-semibold brs-book-title"><?= esc($bookTitle) ?></td>
-                <td><span class="brs-chip <?= ((string) ($book['category'] ?? '') === 'Major') ? 'brs-chip-major' : 'brs-chip-minor' ?>"><?= esc((string) ($book['category'] ?? 'N/A')) ?></span></td>
+                <td><span class="brs-chip <?= ((string) ($book['category'] ?? '') === 'Major') ? 'brs-chip-major' : 'brs-chip-minor' ?>"><?= esc((string) ($book['category'] ?? 'None')) ?></span></td>
                 <td>&#8369;<?= esc(number_format((float) ($book['price'] ?? 0), 2)) ?></td>
                 <td><span class="brs-chip <?= $stockChipClass ?>"><?= esc((string) $stock) ?></span></td>
                 <td><?= $status === 'Active' ? '<span class="badge bg-success">Available</span>' : '<span class="badge bg-secondary">Unavailable</span>' ?></td>
@@ -421,8 +421,8 @@ if (! function_exists('parentBookGradeTier')) {
         document.querySelectorAll('.js-reserve-book-btn').forEach(function (button) {
           button.addEventListener('click', function () {
             document.getElementById('reserveBookId').value = this.getAttribute('data-book-id') || '';
-            document.getElementById('reserveBookTitle').textContent = this.getAttribute('data-book-title') || '-';
-            document.getElementById('reserveBookStock').textContent = this.getAttribute('data-book-stock') || '-';
+            document.getElementById('reserveBookTitle').textContent = this.getAttribute('data-book-title') || 'None';
+            document.getElementById('reserveBookStock').textContent = this.getAttribute('data-book-stock') || 'None';
           });
         });
       });

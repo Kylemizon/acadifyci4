@@ -84,7 +84,7 @@
             <?php endif; ?>
           </td>
           <td><?= esc((string) ($row['posted_by_username'] ?? 'System')) ?></td>
-          <td><?= esc((string) ($row['posted_date'] ?? 'N/A')) ?></td>
+          <td><?= esc((string) ($row['posted_date'] ?? 'None')) ?></td>
           <td class="text-end ann-row-actions">
             <div class="d-inline-flex gap-1">
               <button

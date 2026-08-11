@@ -924,15 +924,15 @@ $checkMark = static function (mixed $value): string {
       <div class="row g-3">
         <div class="col-md-4">
           <div class="account-label">Student Number</div>
-          <div class="account-value"><?= esc((string) ($record['student_no'] ?? 'N/A')) ?></div>
+          <div class="account-value"><?= esc((string) ($record['student_no'] ?? 'None')) ?></div>
         </div>
         <div class="col-md-4">
           <div class="account-label">Email / Username</div>
-          <div class="account-value"><?= esc((string) ($record['account_email'] ?? 'N/A')) ?></div>
+          <div class="account-value"><?= esc((string) ($record['account_email'] ?? 'None')) ?></div>
         </div>
         <div class="col-md-4">
           <div class="account-label">Password (YYYYMMDD + StudentNo)</div>
-          <div class="account-value"><?= esc((string) ($record['account_password_preview'] ?? 'N/A')) ?></div>
+          <div class="account-value"><?= esc((string) ($record['account_password_preview'] ?? 'None')) ?></div>
         </div>
       </div>
     </div>
@@ -944,19 +944,19 @@ $checkMark = static function (mixed $value): string {
           <div class="row g-3">
             <div class="col-md-3">
               <div class="account-label">Role</div>
-              <div class="account-value"><?= esc((string) ($ga['type'] ?? 'N/A')) ?></div>
+              <div class="account-value"><?= esc((string) ($ga['type'] ?? 'None')) ?></div>
             </div>
             <div class="col-md-3">
               <div class="account-label">Name</div>
-              <div class="account-value"><?= esc((string) ($ga['name'] ?? 'N/A')) ?></div>
+              <div class="account-value"><?= esc((string) ($ga['name'] ?? 'None')) ?></div>
             </div>
             <div class="col-md-3">
               <div class="account-label">Username</div>
-              <div class="account-value"><?= esc((string) ($ga['username'] ?? 'N/A')) ?></div>
+              <div class="account-value"><?= esc((string) ($ga['username'] ?? 'None')) ?></div>
             </div>
             <div class="col-md-3">
               <div class="account-label">Password (Contact No.)</div>
-              <div class="account-value"><?= esc((string) ($ga['password'] ?? 'N/A')) ?></div>
+              <div class="account-value"><?= esc((string) ($ga['password'] ?? 'None')) ?></div>
             </div>
           </div>
         </div>

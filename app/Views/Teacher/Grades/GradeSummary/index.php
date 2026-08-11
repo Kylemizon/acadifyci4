@@ -56,9 +56,9 @@ $exportParams = array_filter([
 $exportUrl = base_url('teacher/grades/summary') . '?' . http_build_query(array_merge($exportParams, ['export' => 'csv']));
 $printUrl = base_url('teacher/grades/summary') . '?' . http_build_query($exportParams);
 $summaryDisabled = ! $hasSelection;
-$summaryAverageDisplay = $gradedCount > 0 ? number_format($averageGrade, 2) : '—';
-$highestDisplay = $gradedCount > 0 ? number_format($highestGrade, 2) : '—';
-$lowestDisplay = $gradedCount > 0 ? number_format($lowestGrade, 2) : '—';
+$summaryAverageDisplay = $gradedCount > 0 ? number_format($averageGrade, 2) : 'None';
+$highestDisplay = $gradedCount > 0 ? number_format($highestGrade, 2) : 'None';
+$lowestDisplay = $gradedCount > 0 ? number_format($lowestGrade, 2) : 'None';
 $topFive = array_slice($summaryTopStudents, 0, 5);
 $warningRows = array_slice($summaryFailedStudents, 0, 5);
 ?>
@@ -502,8 +502,8 @@ $warningRows = array_slice($summaryFailedStudents, 0, 5);
                     <?php
                     $rank = (int) ($row['rank'] ?? 0);
                     $studentName = (string) ($row['student_name'] ?? 'Unknown');
-                    $gradeLabel = (string) ($row['grade_label'] ?? '—');
-                    $remarks = (string) ($row['remarks'] ?? '—');
+                    $gradeLabel = (string) ($row['grade_label'] ?? 'None');
+                    $remarks = (string) ($row['remarks'] ?? 'None');
                     $status = (string) ($row['status'] ?? 'Missing');
                     $progress = (float) ($row['progress'] ?? 0);
                     $isPassed = $remarks === 'Passed';

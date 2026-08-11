@@ -54,18 +54,18 @@
         ?>
         <tr>
           <td><?= $gsIdx + 1 ?></td>
-          <td><?= esc($teacherName !== '' ? $teacherName : 'N/A') ?></td>
+          <td><?= esc($teacherName !== '' ? $teacherName : 'None') ?></td>
           <td>
-            <div class="tm-row-name"><?= esc($sectionLabel !== '' ? $sectionLabel : 'N/A') ?></div>
+            <div class="tm-row-name"><?= esc($sectionLabel !== '' ? $sectionLabel : 'None') ?></div>
             <?php if ($subjectName !== ''): ?>
               <div class="tm-row-sub"><?= esc($subjectName) ?></div>
             <?php endif; ?>
           </td>
-          <td><?= esc((string) ($row['quarter'] ?? 'N/A')) ?></td>
+          <td><?= esc((string) ($row['quarter'] ?? 'None')) ?></td>
           <td>
             <span class="tm-chip <?= esc($chipClass, 'attr') ?>"><i class="fas <?= esc($chipIcon, 'attr') ?>"></i> <?= esc($status) ?></span>
           </td>
-          <td><?= esc($updatedAt !== '' ? $updatedAt : 'N/A') ?></td>
+          <td><?= esc($updatedAt !== '' ? $updatedAt : 'None') ?></td>
           <td class="text-end">
             <?php if ($status === 'Locked'): ?>
               <form action="<?= base_url('admin/teacher-management/submissions/unlock/' . $submissionId) ?>" method="post" class="d-inline">

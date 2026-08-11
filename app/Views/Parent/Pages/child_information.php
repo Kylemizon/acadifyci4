@@ -81,7 +81,7 @@ $photoFile = $photoPath !== '' ? basename($photoPath) : '';
       <h5 class="mb-0 fw-semibold">
         <?= esc(trim(($child['first_name'] ?? '') . ' ' . ($child['mid_name'] ?? '') . ' ' . ($child['last_name'] ?? ''))) ?>
       </h5>
-      <div class="text-muted small">Student No. <?= esc((string)($child['student_no'] ?? '—')) ?></div>
+      <div class="text-muted small">Student No. <?= esc((string)($child['student_no'] ?? 'None')) ?></div>
       <div class="d-flex gap-2 mt-1 flex-wrap">
         <?php if (!empty($child['grade_name'])): ?>
           <span class="badge bg-primary"><?= esc((string)$child['grade_name']) ?></span>
@@ -111,39 +111,39 @@ $photoFile = $photoPath !== '' ? basename($photoPath) : '';
     <div class="row g-3">
       <div class="col-md-4">
         <div class="text-muted small">LRN</div>
-        <div class="fw-semibold"><?= esc((string)($profile['lrn'] ?? '—')) ?></div>
+        <div class="fw-semibold"><?= esc((string)($profile['lrn'] ?? 'None')) ?></div>
       </div>
       <div class="col-md-4">
         <div class="text-muted small">Nickname</div>
-        <div><?= esc((string)($profile['nickname'] ?? '—')) ?></div>
+        <div><?= esc((string)($profile['nickname'] ?? 'None')) ?></div>
       </div>
       <div class="col-md-4">
         <div class="text-muted small">Student Type</div>
-        <div><?= esc((string)($profile['student_type'] ?? '—')) ?></div>
+        <div><?= esc((string)($profile['student_type'] ?? 'None')) ?></div>
       </div>
       <div class="col-md-4">
         <div class="text-muted small">Birth Date</div>
-        <div><?= esc((string)($profile['birth_date'] ?? '—')) ?></div>
+        <div><?= esc((string)($profile['birth_date'] ?? 'None')) ?></div>
       </div>
       <div class="col-md-4">
         <div class="text-muted small">Birth Place</div>
-        <div><?= esc((string)($profile['birth_place'] ?? '—')) ?></div>
+        <div><?= esc((string)($profile['birth_place'] ?? 'None')) ?></div>
       </div>
       <div class="col-md-4">
         <div class="text-muted small">Gender</div>
-        <div><?= esc((string)($profile['gender'] ?? '—')) ?></div>
+        <div><?= esc((string)($profile['gender'] ?? 'None')) ?></div>
       </div>
       <div class="col-md-4">
         <div class="text-muted small">Religion</div>
-        <div><?= esc((string)($profile['religion'] ?? '—')) ?></div>
+        <div><?= esc((string)($profile['religion'] ?? 'None')) ?></div>
       </div>
       <div class="col-md-4">
         <div class="text-muted small">4Ps Member</div>
-        <div><?= esc((string)($profile['four_ps_member'] ?? '—')) ?></div>
+        <div><?= esc((string)($profile['four_ps_member'] ?? 'None')) ?></div>
       </div>
       <div class="col-md-8">
         <div class="text-muted small">Address</div>
-        <div><?= esc((string)($profile['address'] ?? '—')) ?></div>
+        <div><?= esc((string)($profile['address'] ?? 'None')) ?></div>
       </div>
     </div>
   </div>
@@ -156,15 +156,15 @@ $photoFile = $photoPath !== '' ? basename($photoPath) : '';
     <div class="row g-3">
       <div class="col-md-5">
         <div class="text-muted small">Last School Attended</div>
-        <div><?= esc((string)($profile['last_school_attended'] ?? '—')) ?></div>
+        <div><?= esc((string)($profile['last_school_attended'] ?? 'None')) ?></div>
       </div>
       <div class="col-md-3">
         <div class="text-muted small">Last School Year</div>
-        <div><?= esc((string)($profile['last_school_year'] ?? '—')) ?></div>
+        <div><?= esc((string)($profile['last_school_year'] ?? 'None')) ?></div>
       </div>
       <div class="col-md-4">
         <div class="text-muted small">General Average</div>
-        <div><?= esc((string)($profile['general_average'] ?? '—')) ?></div>
+        <div><?= esc((string)($profile['general_average'] ?? 'None')) ?></div>
       </div>
     </div>
   </div>
@@ -221,7 +221,7 @@ $photoFile = $photoPath !== '' ? basename($photoPath) : '';
     <div class="row g-3">
       <div class="col-md-3">
         <div class="text-muted small">School Year</div>
-        <div class="fw-semibold"><?= esc((string)($enrollment['school_year'] ?? '—')) ?></div>
+        <div class="fw-semibold"><?= esc((string)($enrollment['school_year'] ?? 'None')) ?></div>
       </div>
       <div class="col-md-3">
         <div class="text-muted small">Status</div>
@@ -229,15 +229,15 @@ $photoFile = $photoPath !== '' ? basename($photoPath) : '';
           $eStatus = (string)($enrollment['enrollment_status'] ?? '');
           $eColor  = match($eStatus) { 'Approved' => 'success', 'Pending' => 'warning', 'Rejected' => 'danger', default => 'secondary' };
         ?>
-        <span class="badge bg-<?= $eColor ?>"><?= esc($eStatus ?: '—') ?></span>
+        <span class="badge bg-<?= $eColor ?>"><?= esc($eStatus ?: 'None') ?></span>
       </div>
       <div class="col-md-3">
         <div class="text-muted small">Grade Level</div>
-        <div class="fw-semibold"><?= esc((string)($enrollment['grade_name'] ?? '—')) ?></div>
+        <div class="fw-semibold"><?= esc((string)($enrollment['grade_name'] ?? 'None')) ?></div>
       </div>
       <div class="col-md-3">
         <div class="text-muted small">Section</div>
-        <div class="fw-semibold"><?= esc((string)($enrollment['section_name'] ?? '—')) ?></div>
+        <div class="fw-semibold"><?= esc((string)($enrollment['section_name'] ?? 'None')) ?></div>
       </div>
     </div>
   </div>

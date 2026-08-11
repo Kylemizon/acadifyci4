@@ -51,10 +51,10 @@ $transactionNo = 'TXN-' . str_pad((string) ($receipt['transaction_id'] ?? 0), 6,
       <div class="value"><?= esc($transactionNo) ?></div>
     </div>
 
-    <div class="receipt-row"><span>Date Paid</span><span><?= esc((string) ($receipt['payment_date'] ?? 'N/A')) ?></span></div>
-    <div class="receipt-row"><span>Received From</span><span><?= esc($studentName ?: 'N/A') ?></span></div>
-    <div class="receipt-row"><span>Grade &amp; Section</span><span><?= esc($gradeSection ?: 'N/A') ?></span></div>
-    <div class="receipt-row"><span>School Year</span><span><?= esc((string) ($receipt['school_year'] ?? 'N/A')) ?></span></div>
+    <div class="receipt-row"><span>Date Paid</span><span><?= esc((string) ($receipt['payment_date'] ?? 'None')) ?></span></div>
+    <div class="receipt-row"><span>Received From</span><span><?= esc($studentName ?: 'None') ?></span></div>
+    <div class="receipt-row"><span>Grade &amp; Section</span><span><?= esc($gradeSection ?: 'None') ?></span></div>
+    <div class="receipt-row"><span>School Year</span><span><?= esc((string) ($receipt['school_year'] ?? 'None')) ?></span></div>
     <div class="receipt-row"><span>Payment For</span><span><?= esc($purpose) ?></span></div>
     <div class="receipt-row"><span>Payment Method</span><span><?= esc((string) ($receipt['payment_method'] ?? 'Cash')) ?></span></div>
 

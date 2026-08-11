@@ -67,6 +67,12 @@ class Home extends BaseController
         $childGradeLevelId = (int) ($child['grade_level_id'] ?? 0);
         $childSectionId = (int) ($child['section_id'] ?? 0);
 
+        $dashEligibility = $childId > 0 ? $model->getChildEligibility($childId) : null;
+        $hasPendingEnrollment = false;
+        if ($dashEligibility && ($dashEligibility['next_school_year'] ?? '') !== '') {
+            $hasPendingEnrollment = $model->hasPendingEnrollment($childId, $dashEligibility['next_school_year']);
+        }
+
         return $this->renderPage(
             $model,
             'dashboard',
@@ -95,6 +101,8 @@ class Home extends BaseController
                 'adviserName'      => $childSectionId > 0 ? $model->getSectionAdviser($childSectionId) : null,
                 'bookReservations' => $parentId > 0 ? $model->getBookReservations($parentId, 5) : [],
                 'announcements'    => $model->getAnnouncements(),
+                'eligibility'      => $dashEligibility,
+                'hasPendingEnrollment' => $hasPendingEnrollment,
             ]
         );
     }
@@ -412,6 +420,134 @@ class Home extends BaseController
         }
 
         return null;
+    }
+
+    public function reEnrollment()
+    {
+        $model = new DashboardModel();
+        $parent = $model->getParentByUserId((int) session()->get('user_id'));
+        $linkedChildren = $model->getLinkedStudents((int) ($parent['parent_id'] ?? 0));
+        $child = $this->pickLinkedChild($linkedChildren, (int) $this->request->getGet('child'));
+        $childId = (int) ($child['student_id'] ?? 0);
+
+        if ($childId <= 0) {
+            return redirect()->to(base_url('parent/dashboard'))->with('error', 'No child selected.');
+        }
+
+        $eligibility = $model->getChildEligibility($childId);
+        if (! ($eligibility['eligible'] ?? false)) {
+            return redirect()->to(base_url('parent/dashboard'))->with('error', $eligibility['reason'] ?? 'Not eligible for re-enrollment.');
+        }
+
+        $reData = $model->getReEnrollmentData($childId);
+        if (! $reData) {
+            return redirect()->to(base_url('parent/dashboard'))->with('error', 'Unable to load student data.');
+        }
+
+        $hasPending = $model->hasPendingEnrollment($childId, $reData['next_school_year']);
+        if ($hasPending) {
+            return redirect()->to(base_url('parent/dashboard'))->with('info', 'A re-enrollment application is already pending for this school year.');
+        }
+
+        return $this->renderPage(
+            $model,
+            're_enrollment',
+            'Re-enrollment',
+            'Review and confirm your child\'s information for the new school year.',
+            [
+                'Re-enrollment',
+            ],
+            [
+                'students_tbl',
+                'students_profile_tbl',
+                'enrollment_tbl',
+            ],
+            [
+                'parent' => $parent,
+                'linkedChildren' => $linkedChildren,
+                'child' => $child,
+                'reData' => $reData,
+            ]
+        );
+    }
+
+    public function submitReEnrollment()
+    {
+        $model = new DashboardModel();
+        $parent = $model->getParentByUserId((int) session()->get('user_id'));
+        $linkedChildren = $model->getLinkedStudents((int) ($parent['parent_id'] ?? 0));
+        $child = $this->pickLinkedChild($linkedChildren, (int) $this->request->getPost('child_id'));
+        $childId = (int) ($child['student_id'] ?? 0);
+
+        if ($childId <= 0) {
+            return redirect()->to(base_url('parent/dashboard'))->with('error', 'No child selected.');
+        }
+
+        $reData = $model->getReEnrollmentData($childId);
+        if (! $reData) {
+            return redirect()->to(base_url('parent/dashboard'))->with('error', 'Unable to load student data.');
+        }
+
+        $certified = (string) $this->request->getPost('certified');
+        if ($certified !== '1') {
+            return redirect()->to(base_url('parent/re-enrollment?child=' . $childId))
+                ->withInput()
+                ->with('error', 'You must certify that the information is true and correct.');
+        }
+
+        $updates = [
+            'address' => trim((string) $this->request->getPost('address')),
+            'contact_number' => trim((string) $this->request->getPost('contact_number')),
+            'email' => trim((string) $this->request->getPost('email')),
+        ];
+
+        $result = $model->createReEnrollment(
+            $childId,
+            $reData['next_school_year'],
+            (int) $reData['next_grade_id'],
+            $updates
+        );
+
+        if (! ($result['success'] ?? false)) {
+            return redirect()->to(base_url('parent/re-enrollment?child=' . $childId))
+                ->withInput()
+                ->with('error', $result['message'] ?? 'Unable to submit re-enrollment.');
+        }
+
+        return redirect()->to(base_url('parent/re-enrollment/confirmation/' . $result['enrollment_id']))
+            ->with('success', 'Re-enrollment submitted successfully.');
+    }
+
+    public function reEnrollmentConfirmation(int $enrollmentId)
+    {
+        $model = new DashboardModel();
+        $parent = $model->getParentByUserId((int) session()->get('user_id'));
+        $linkedChildren = $model->getLinkedStudents((int) ($parent['parent_id'] ?? 0));
+        $child = $this->pickLinkedChild($linkedChildren, (int) $this->request->getGet('child'));
+
+        $enrollment = $model->getEnrollmentStatus($enrollmentId);
+        if (! $enrollment) {
+            return redirect()->to(base_url('parent/dashboard'))->with('error', 'Enrollment record not found.');
+        }
+
+        return $this->renderPage(
+            $model,
+            're_enrollment_confirmation',
+            'Enrollment Confirmation',
+            'Your re-enrollment application has been submitted.',
+            [
+                'Enrollment Confirmation',
+            ],
+            [
+                'enrollment_tbl',
+            ],
+            [
+                'parent' => $parent,
+                'linkedChildren' => $linkedChildren,
+                'child' => $child,
+                'enrollment' => $enrollment,
+            ]
+        );
     }
 
     public function announcements()

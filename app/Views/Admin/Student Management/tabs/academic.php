@@ -8,11 +8,11 @@
       <div class="profile-card">
         <h6 class="fw-bold mb-3">Academic Information</h6>
         <div class="profile-grid">
-          <div><span class="student-modal-label">Grade Level</span><div class="fw-semibold"><?= esc((string) ($studentProfile['grade_name'] ?? 'N/A')) ?></div></div>
-          <div><span class="student-modal-label">Section</span><div class="fw-semibold"><?= esc((string) ($studentProfile['section_name'] ?? 'N/A')) ?></div></div>
-          <div><span class="student-modal-label">School Year</span><div class="fw-semibold"><?= esc((string) ($studentProfile['school_year'] ?? 'N/A')) ?></div></div>
-          <div><span class="student-modal-label">Enrollment Date</span><div class="fw-semibold"><?= esc((string) ($studentProfile['enrollment_date'] ?? 'N/A')) ?></div></div>
-          <div><span class="student-modal-label">Adviser / Class Teacher</span><div class="fw-semibold"><?= esc((string) ($studentProfile['assigned_teacher'] ?? 'Not assigned')) ?></div></div>
+          <div><span class="student-modal-label">Grade Level</span><div class="fw-semibold"><?= esc((string) ($studentProfile['grade_name'] ?? 'None')) ?></div></div>
+          <div><span class="student-modal-label">Section</span><div class="fw-semibold"><?= esc((string) ($studentProfile['section_name'] ?? 'None')) ?></div></div>
+          <div><span class="student-modal-label">School Year</span><div class="fw-semibold"><?= esc((string) ($studentProfile['school_year'] ?? 'None')) ?></div></div>
+          <div><span class="student-modal-label">Enrollment Date</span><div class="fw-semibold"><?= esc((string) ($studentProfile['enrollment_date'] ?? 'None')) ?></div></div>
+          <div><span class="student-modal-label">Adviser / Class Teacher</span><div class="fw-semibold"><?= esc((string) ($studentProfile['assigned_teacher'] ?? 'None')) ?></div></div>
         </div>
       </div>
     </div>
@@ -39,10 +39,10 @@
                 </tr>
               <?php else: ?>
                 <?php foreach ($subjectGrades as $subjectGrade): ?>
-                  <?php $remarks = (string) ($subjectGrade['remarks'] ?? 'N/A'); ?>
+                  <?php $remarks = (string) ($subjectGrade['remarks'] ?? 'None'); ?>
                   <tr>
-                    <td><?= esc((string) ($subjectGrade['subject_name'] ?? 'N/A')) ?></td>
-                    <td><?= esc((string) ($subjectGrade['teacher_name'] ?? 'Not assigned')) ?></td>
+                    <td><?= esc((string) ($subjectGrade['subject_name'] ?? 'None')) ?></td>
+                    <td><?= esc((string) ($subjectGrade['teacher_name'] ?? 'None')) ?></td>
                     <td class="text-center"><?= esc(number_format((float) ($subjectGrade['grade'] ?? 0), 2)) ?></td>
                     <td class="text-center">
                       <span class="badge <?= $remarks === 'Passed' ? 'bg-success' : 'bg-danger' ?>"><?= esc($remarks) ?></span>

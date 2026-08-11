@@ -114,10 +114,10 @@ foreach ($classStudents as $student) {
                     <?php endif; ?>
                     <td><?= esc($fullName !== '' ? $fullName : 'Unknown') ?></td>
                     <?php if ($hasGender) : ?>
-                      <td><?= esc($gender !== '' ? $gender : 'N/A') ?></td>
+                      <td><?= esc($gender !== '' ? $gender : 'None') ?></td>
                     <?php endif; ?>
                     <?php if ($hasStatus) : ?>
-                      <td><?= esc($status !== '' ? $status : 'N/A') ?></td>
+                      <td><?= esc($status !== '' ? $status : 'None') ?></td>
                     <?php endif; ?>
                   </tr>
                 <?php endforeach; ?>

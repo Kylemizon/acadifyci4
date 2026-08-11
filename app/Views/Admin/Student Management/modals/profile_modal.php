@@ -10,12 +10,12 @@
   $parseName = static function (string $full): array {
     $full = trim($full);
     if ($full === '') {
-      return ['first' => 'N/A', 'middle' => '', 'last' => 'N/A'];
+      return ['first' => 'None', 'middle' => '', 'last' => 'None'];
     }
 
     $parts = preg_split('/\s+/', $full);
-    $first = $parts[0] ?? 'N/A';
-    $last = $parts[count($parts) - 1] ?? 'N/A';
+    $first = $parts[0] ?? 'None';
+    $last = $parts[count($parts) - 1] ?? 'None';
     $middle = '';
 
     if (count($parts) > 2) {
@@ -43,7 +43,7 @@
             $profileBadgeClass = $statusClassMap[$profileStatus] ?? 'bg-secondary';
             $birthDateValue = trim((string) ($studentProfile['birth_date'] ?? ''));
             $birthTimestamp = $birthDateValue !== '' ? strtotime($birthDateValue) : false;
-            $ageText = $birthTimestamp ? (string) date_diff(date_create(date('Y-m-d')), date_create(date('Y-m-d', $birthTimestamp)))->y : 'N/A';
+            $ageText = $birthTimestamp ? (string) date_diff(date_create(date('Y-m-d')), date_create(date('Y-m-d', $birthTimestamp)))->y : 'None';
             $attendance = is_array($studentProfile['attendance_summary'] ?? null) ? $studentProfile['attendance_summary'] : [];
             $payments = is_array($studentProfile['payment_summary'] ?? null) ? $studentProfile['payment_summary'] : [];
             $documents = is_array($studentProfile['documents'] ?? null) ? $studentProfile['documents'] : [];
@@ -74,19 +74,19 @@
                 <div class="profile-hero-meta">
                   <div>
                     <span class="profile-hero-label">Student ID / LRN</span>
-                    <div class="profile-hero-value"><?= esc((string) ($studentProfile['student_no'] ?? 'N/A')) ?> / <?= esc((string) ($studentProfile['lrn'] ?? 'N/A')) ?></div>
+                    <div class="profile-hero-value"><?= esc((string) ($studentProfile['student_no'] ?? 'None')) ?> / <?= esc((string) ($studentProfile['lrn'] ?? 'None')) ?></div>
                   </div>
                   <div>
                     <span class="profile-hero-label">Age / Date of Birth</span>
-                    <div class="profile-hero-value"><?= esc($ageText) ?> / <?= esc($birthDateValue !== '' ? $birthDateValue : 'N/A') ?></div>
+                    <div class="profile-hero-value"><?= esc($ageText) ?> / <?= esc($birthDateValue !== '' ? $birthDateValue : 'None') ?></div>
                   </div>
                   <div>
                     <span class="profile-hero-label">Gender</span>
-                    <div class="profile-hero-value"><?= esc((string) ($studentProfile['gender'] ?? 'N/A')) ?></div>
+                    <div class="profile-hero-value"><?= esc((string) ($studentProfile['gender'] ?? 'None')) ?></div>
                   </div>
                   <div>
                     <span class="profile-hero-label">Email</span>
-                    <div class="profile-hero-value"><?= esc((string) ($studentProfile['account_email'] ?? 'N/A')) ?></div>
+                    <div class="profile-hero-value"><?= esc((string) ($studentProfile['account_email'] ?? 'None')) ?></div>
                   </div>
                 </div>
               </div>

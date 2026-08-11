@@ -356,7 +356,7 @@ $hasActiveSchoolYear = (bool) ($hasActiveSchoolYear ?? false);
             gradeName = (gradeButton.textContent || '').trim();
           }
         }
-        scheduleCreateGradeLabel.textContent = gradeName !== '' ? gradeName : '-';
+        scheduleCreateGradeLabel.textContent = gradeName !== '' ? gradeName ?: 'None';
       }
 
       if (scheduleCreateForm) {

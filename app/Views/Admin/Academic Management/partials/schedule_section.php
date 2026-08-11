@@ -121,7 +121,7 @@ $defaultSchoolYear = $defaultSchoolYear ?? '';
               $endTime = (string) ($schedule['end_time'] ?? '');
               $timeLabel = ($startTime !== '' && $endTime !== '')
                 ? (date('g:i A', strtotime($startTime)) . ' - ' . date('g:i A', strtotime($endTime)))
-                : '-';
+                : 'None';
 
               $rowSectionId = (int) ($schedule['section_id'] ?? 0);
               $rowTeacherId = (int) ($schedule['teacher_id'] ?? 0);
@@ -146,7 +146,7 @@ $defaultSchoolYear = $defaultSchoolYear ?? '';
             ?>
             <tr data-schedule-row data-grade-id="<?= (int) ($schedule['grade_level_id'] ?? 0) ?>">
               <td><?= $schedIdx + 1 ?></td>
-              <td class="fw-semibold"><?= esc($teacherName !== '' ? $teacherName : 'N/A') ?></td>
+              <td class="fw-semibold"><?= esc($teacherName !== '' ? $teacherName : 'None') ?></td>
               <td><?= esc($subjectName) ?></td>
               <td>
                 <?= esc($sectionName) ?>
@@ -154,9 +154,9 @@ $defaultSchoolYear = $defaultSchoolYear ?? '';
                   <span class="am-chip am-chip-code ms-1"><?= esc($gradeName) ?></span>
                 <?php endif; ?>
               </td>
-              <td><span class="am-chip am-chip-room"><i class="fas fa-calendar-alt"></i> <?= esc($dayPattern !== '' ? $dayPattern : '-') ?></span></td>
+              <td><span class="am-chip am-chip-room"><i class="fas fa-calendar-alt"></i> <?= esc($dayPattern !== '' ? $dayPattern : 'None') ?></span></td>
               <td><?= esc($timeLabel) ?></td>
-              <td><?= esc($roomLabel !== '' ? $roomLabel : '-') ?></td>
+              <td><?= esc($roomLabel !== '' ? $roomLabel : 'None') ?></td>
               <td class="text-end am-row-actions">
                 <?php if ($isThisTeacherTheAdviser): ?>
                   <span class="am-chip am-chip-adviser-assigned" title="This teacher is the section adviser"><i class="fas fa-star"></i> Adviser</span>
@@ -230,7 +230,7 @@ $defaultSchoolYear = $defaultSchoolYear ?? '';
             <div class="row g-3">
               <div class="col-md-4">
                 <label class="form-label">Grade</label>
-                <input type="text" class="form-control" value="<?= esc($gradeLabel !== '' ? $gradeLabel : 'N/A') ?>" readonly>
+                <input type="text" class="form-control" value="<?= esc($gradeLabel !== '' ? $gradeLabel : 'None') ?>" readonly>
               </div>
               <div class="col-md-4">
                 <label class="form-label">Teacher</label>
@@ -322,15 +322,15 @@ $defaultSchoolYear = $defaultSchoolYear ?? '';
           <div class="modal-body row g-3">
             <div class="col-12">
               <label class="form-label">Teacher</label>
-              <input type="text" class="form-control" value="<?= esc($teacherName !== '' ? $teacherName : 'N/A') ?>" readonly>
+              <input type="text" class="form-control" value="<?= esc($teacherName !== '' ? $teacherName : 'None') ?>" readonly>
             </div>
             <div class="col-md-6">
               <label class="form-label">Grade</label>
-              <input type="text" class="form-control" value="<?= esc($gradeLabel !== '' ? $gradeLabel : 'N/A') ?>" readonly>
+              <input type="text" class="form-control" value="<?= esc($gradeLabel !== '' ? $gradeLabel : 'None') ?>" readonly>
             </div>
             <div class="col-md-6">
               <label class="form-label">Section</label>
-              <input type="text" class="form-control" value="<?= esc($sectionName !== '' ? $sectionName : 'N/A') ?>" readonly>
+              <input type="text" class="form-control" value="<?= esc($sectionName !== '' ? $sectionName : 'None') ?>" readonly>
             </div>
             <div class="col-md-6">
               <label class="form-label">School Year</label>

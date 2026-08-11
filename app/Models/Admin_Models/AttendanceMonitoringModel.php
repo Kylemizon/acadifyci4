@@ -26,8 +26,8 @@ class AttendanceMonitoringModel extends Model
 
         $builder = $this->db->table('teacher_attendance_submission_tbl ats')
             ->select('ats.submission_id, ats.teacher_id, ats.schedule_id, ats.attendance_date, ats.status, ats.updated_at, t.first_name, t.last_name, sub.subject_name, g.grade_name, sec.section_name')
-            ->join('teachers_tbl t', 't.teacher_id = ats.teacher_id', 'left')
-            ->join('schedule_tbl sch', 'sch.schedule_id = ats.schedule_id', 'left')
+            ->join('teachers_tbl t', 't.teacher_id = ats.teacher_id')
+            ->join('schedule_tbl sch', 'sch.schedule_id = ats.schedule_id')
             ->join('subjects_tbl sub', 'sub.subject_id = sch.subject_id', 'left')
             ->join('section_tbl sec', 'sec.section_id = sch.section_id', 'left')
             ->join('grade_level_tbl g', 'g.grade_level_id = sec.grade_level_id', 'left');
@@ -134,6 +134,9 @@ class AttendanceMonitoringModel extends Model
 
     private function normalizeOverviewRow(array $row): array
     {
+        $rawStatus = trim((string) ($row['status'] ?? ''));
+        $status = $rawStatus !== '' ? $rawStatus : 'Draft';
+
         return [
             'submission_id' => (int) ($row['submission_id'] ?? 0),
             'teacher_name' => trim((string) (($row['first_name'] ?? '') . ' ' . ($row['last_name'] ?? ''))),
@@ -141,9 +144,9 @@ class AttendanceMonitoringModel extends Model
             'grade_name' => (string) ($row['grade_name'] ?? ''),
             'section_name' => (string) ($row['section_name'] ?? ''),
             'attendance_date' => (string) ($row['attendance_date'] ?? ''),
-            'status_label' => 'Submitted',
-            'status_badge' => $this->statusBadge('Submitted'),
-            'action_label' => 'View',
+            'status_label' => $status,
+            'status_badge' => $this->statusBadge($status),
+            'action_label' => $status === 'Draft' ? 'Review' : 'View',
         ];
     }
 

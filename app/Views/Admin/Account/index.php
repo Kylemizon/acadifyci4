@@ -4,7 +4,7 @@ $username = (string) ($profile['username'] ?? 'Administrator');
 $role = (string) ($profile['role'] ?? 'Administrator');
 $status = (string) ($profile['status'] ?? 'Active');
 $createdAt = trim((string) ($profile['created_at'] ?? ''));
-$createdLabel = $createdAt !== '' ? date('F j, Y', strtotime($createdAt)) : 'N/A';
+$createdLabel = $createdAt !== '' ? date('F j, Y', strtotime($createdAt)) : 'None';
 $statusBadgeClass = $status === 'Active' ? 'bg-success' : 'bg-secondary';
 $photoFile = basename(trim((string) ($profile['photo'] ?? '')));
 $photoUrl = $photoFile !== '' ? base_url('admin/account/photo/' . rawurlencode($photoFile)) : '';

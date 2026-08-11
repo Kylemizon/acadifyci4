@@ -89,7 +89,7 @@
               $studentName = trim((string) ($row['last_name'] ?? '')) . ', ' . trim((string) ($row['first_name'] ?? '')) . $middleInitial;
               $status = (string) ($row['enrollment_status'] ?? 'Pending');
               $date = (string) ($row['enrollment_date'] ?? '');
-              $formattedDate = $date !== '' ? date('M d, Y', strtotime($date)) : 'N/A';
+              $formattedDate = $date !== '' ? date('M d, Y', strtotime($date)) : 'None';
               $statusClass = 'bg-secondary';
 
               if ($status === 'Approved') {
@@ -102,11 +102,11 @@
             ?>
             <tr>
               <td><?= $enrIdx + 1 ?></td>
-              <td><?= esc((string) ($row['student_no'] ?? 'N/A')) ?></td>
+              <td><?= esc((string) ($row['student_no'] ?? 'None')) ?></td>
               <td><?= esc($studentName) ?></td>
-              <td><?= esc((string) ($row['school_year'] ?? 'N/A')) ?></td>
-              <td><?= esc((string) ($row['grade_name'] ?? 'N/A')) ?></td>
-              <td><?= esc((string) ($row['section_name'] ?? 'N/A')) ?></td>
+              <td><?= esc((string) ($row['school_year'] ?? 'None')) ?></td>
+              <td><?= esc((string) ($row['grade_name'] ?? 'None')) ?></td>
+              <td><?= esc((string) ($row['section_name'] ?? 'None')) ?></td>
               <td><span class="badge <?= esc($statusClass) ?>"><?= esc($status) ?></span></td>
               <td><?= esc($formattedDate) ?></td>
             </tr>

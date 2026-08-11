@@ -147,7 +147,7 @@ $averageGrade = count($gradeValues) > 0 ? array_sum($gradeValues) / count($grade
         <h5 class="fw-semibold mb-1">
           <?= esc(trim(($student['first_name'] ?? '') . ' ' . ($student['mid_name'] ?? '') . ' ' . ($student['last_name'] ?? ''))) ?>
         </h5>
-        <div class="text-muted small mb-2">Student No. <?= esc((string)($student['student_no'] ?? '—')) ?></div>
+        <div class="text-muted small mb-2">Student No. <?= esc((string)($student['student_no'] ?? 'None')) ?></div>
         <div class="d-flex gap-2 flex-wrap mb-2">
           <?php if (!empty($student['grade_name'])): ?>
             <span class="badge bg-primary"><?= esc((string)$student['grade_name']) ?></span>
@@ -191,7 +191,7 @@ $averageGrade = count($gradeValues) > 0 ? array_sum($gradeValues) / count($grade
     <div class="card card-soft quick-stat-card quick-stat-card-attendance h-100 text-center">
       <div class="card-body">
         <div class="quick-stat-icon quick-stat-attendance"><i class="fas fa-calendar-check"></i></div>
-        <div class="fw-bold fs-4"><?= $attendanceRate !== null ? esc((string) $attendanceRate) . '%' : '—' ?></div>
+        <div class="fw-bold fs-4"><?= $attendanceRate !== null ? esc((string) $attendanceRate) . '%' : 'None' ?></div>
         <div class="small text-muted">Attendance</div>
       </div>
     </div>
@@ -209,7 +209,7 @@ $averageGrade = count($gradeValues) > 0 ? array_sum($gradeValues) / count($grade
     <div class="card card-soft quick-stat-card quick-stat-card-average h-100 text-center">
       <div class="card-body">
         <div class="quick-stat-icon quick-stat-average"><i class="fas fa-chart-line"></i></div>
-        <div class="fw-bold fs-4"><?= $averageGrade !== null ? esc(number_format($averageGrade, 2)) : '—' ?></div>
+        <div class="fw-bold fs-4"><?= $averageGrade !== null ? esc(number_format($averageGrade, 2)) : 'None' ?></div>
         <div class="small text-muted">Average</div>
       </div>
     </div>

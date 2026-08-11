@@ -82,7 +82,7 @@ $teacherDependencyCounts = $teacherDependencyCounts ?? [];
           $lastName = trim((string) ($teacher['last_name'] ?? ''));
           $teacherName = trim($firstName . ' ' . $lastName);
           $initials = strtoupper(mb_substr($firstName, 0, 1) . mb_substr($lastName, 0, 1));
-          $email = (string) ($teacher['email'] ?? $teacher['username'] ?? 'N/A');
+          $email = (string) ($teacher['email'] ?? $teacher['username'] ?? 'None');
           $status = (string) ($teacher['status'] ?? 'Inactive');
           $isActive = strtolower($status) === 'active';
           $dependency = $teacherDependencyCounts[$teacherId] ?? ['schedules' => 0, 'assignments' => 0, 'total' => 0];
@@ -95,12 +95,12 @@ $teacherDependencyCounts = $teacherDependencyCounts ?? [];
             <div class="d-flex align-items-center gap-2">
               <div class="tm-avatar"><?= esc($initials !== '' ? $initials : '?') ?></div>
               <div>
-                <div class="tm-row-name"><?= esc($teacherName !== '' ? $teacherName : 'N/A') ?></div>
+                <div class="tm-row-name"><?= esc($teacherName !== '' ? $teacherName : 'None') ?></div>
                 <div class="tm-row-sub"><?= esc($email) ?></div>
               </div>
             </div>
           </td>
-          <td><?= esc((string) ($teacher['contact_number'] ?: '—')) ?></td>
+          <td><?= esc((string) ($teacher['contact_number'] ?: 'None')) ?></td>
           <td>
             <span class="tm-chip <?= $isActive ? 'tm-chip-active' : 'tm-chip-inactive' ?>">
               <span class="tm-chip-dot"></span><?= esc($status) ?>

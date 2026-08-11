@@ -14,7 +14,7 @@
     <tbody>
       <?php foreach ($transactionHistory as $history): ?>
         <?php
-          $action = (string) ($history['action'] ?? 'N/A');
+          $action = (string) ($history['action'] ?? 'None');
           $actionLower = strtolower($action);
           if (str_contains($actionLower, 'reject')) {
             $chipClass = 'book-chip-rejected';
@@ -31,9 +31,9 @@
           }
         ?>
         <tr>
-          <td><?= esc((string) ($history['action_date'] ?? 'N/A')) ?></td>
+          <td><?= esc((string) ($history['action_date'] ?? 'None')) ?></td>
           <td>#<?= esc((string) ($history['reservation_id'] ?? 0)) ?></td>
-          <td class="fw-semibold"><?= esc((string) ($history['student_name'] ?? 'N/A')) ?></td>
+          <td class="fw-semibold"><?= esc((string) ($history['student_name'] ?? 'None')) ?></td>
           <td><span class="book-chip <?= $chipClass ?>"><i class="fas <?= $icon ?>"></i> <?= esc($action) ?></span></td>
           <td><?= esc((string) ($history['performed_by_username'] ?? 'System')) ?></td>
         </tr>

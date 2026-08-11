@@ -137,6 +137,12 @@
         gap: 0.6rem;
       }
 
+      .student-list-table thead th {
+        background: #0f172a;
+        color: #fff;
+        border-bottom: 0;
+      }
+
       .student-modal-label {
         color: #6c757d;
         font-size: 0.85rem;
@@ -329,7 +335,7 @@
         </form>
 
         <div class="table-responsive student-table-desktop">
-          <table class="table table-hover a ign-middle" id="studentListTable">
+          <table class="table table-hover align-middle student-list-table" id="studentListTable">
             <thead>
               <tr>
                 <th style="width:40px">#</th>
@@ -338,20 +344,21 @@
                 <th>Grade</th>
                 <th>Section</th>
                 <th>Gender</th>
+                <th>Academic Status</th>
                 <th class="text-end">Actions</th>
               </tr>
             </thead>
             <tbody>
               <?php if (empty($studentRows)): ?>
                 <tr>
-                  <td colspan="7" class="text-center text-muted py-4">No student records found.</td>
+                  <td colspan="8" class="text-center text-muted py-4">No student records found.</td>
                 </tr>
               <?php endif; ?>
 
               <?php foreach ($studentRows as $rowIndex => $student): ?>
                 <tr>
                   <td><?= $rowIndex + 1 ?></td>
-                  <td><?= esc((string) ($student['student_no'] ?? 'N/A')) ?></td>
+                  <td><?= esc((string) ($student['student_no'] ?? 'None')) ?></td>
                   <td>
                     <div class="student-name-cell">
                       <div class="student-avatar-sm">
@@ -364,9 +371,30 @@
                       <span><?= esc($student['full_name']) ?></span>
                     </div>
                   </td>
-                  <td><?= esc((string) ($student['grade_name'] ?? 'N/A')) ?></td>
-                  <td><?= esc((string) ($student['section_name'] ?? 'N/A')) ?></td>
-                  <td><?= esc((string) ($student['gender'] ?? 'N/A')) ?></td>
+                  <td><?= esc((string) ($student['grade_name'] ?? 'None')) ?></td>
+                  <td><?= esc((string) ($student['section_name'] ?? 'None')) ?></td>
+                  <td><?= esc((string) ($student['gender'] ?? 'None')) ?></td>
+                  <td>
+                    <?php
+                      $currentStatus = (string) ($student['academic_status'] ?? '');
+                      $statusOptions = ['', 'Promoted', 'Conditionally Promoted', 'Retained', 'Transferred Out', 'Graduated'];
+                      $statusColors = [
+                          'Promoted' => 'success',
+                          'Conditionally Promoted' => 'info',
+                          'Retained' => 'warning',
+                          'Transferred Out' => 'danger',
+                          'Graduated' => 'secondary',
+                      ];
+                    ?>
+                    <form method="post" action="<?= base_url('admin/student-management/academic-status/' . (int) ($student['student_id'] ?? 0)) ?>" class="d-inline">
+                      <?= csrf_field() ?>
+                      <select name="academic_status" class="form-select form-select-sm" onchange="this.form.submit()" style="min-width:140px;font-size:0.78rem;">
+                        <?php foreach ($statusOptions as $opt): ?>
+                          <option value="<?= esc($opt) ?>" <?= $currentStatus === $opt ? 'selected' : '' ?>><?= $opt !== '' ? esc($opt) : '— Not Set —' ?></option>
+                        <?php endforeach; ?>
+                      </select>
+                    </form>
+                  </td>
                   <td class="text-end">
                     <a href="<?= base_url('admin/student-management/view/' . (int) ($student['student_id'] ?? 0)) ?>" class="btn btn-sm btn-info text-white">
                       <i class="fas fa-eye me-1"></i>View
@@ -412,7 +440,7 @@
                       </div>
                       <div class="flex-grow-1">
                         <h6 class="mb-1"><?= esc($student['full_name']) ?></h6>
-                        <div class="small text-muted mb-2">Grade <?= esc((string) ($student['grade_name'] ?? 'N/A')) ?> - Section <?= esc((string) ($student['section_name'] ?? 'N/A')) ?></div>
+                        <div class="small text-muted mb-2">Grade <?= esc((string) ($student['grade_name'] ?? 'None')) ?> - Section <?= esc((string) ($student['section_name'] ?? 'None')) ?></div>
                         <div class="d-flex flex-wrap gap-2">
                           <a href="<?= base_url('admin/student-management/view/' . (int) ($student['student_id'] ?? 0)) ?>" class="btn btn-sm btn-info text-white"><i class="fas fa-eye me-1"></i>View</a>
                           <?php if (($student['status'] ?? '') !== 'Graduated'): ?>
@@ -455,7 +483,7 @@
             $profileBadgeClass = $statusClassMap[$profileStatus] ?? 'bg-secondary';
             $birthDateValue = trim((string) ($studentProfile['birth_date'] ?? ''));
             $birthTimestamp = $birthDateValue !== '' ? strtotime($birthDateValue) : false;
-            $ageText = $birthTimestamp ? (string) date_diff(date_create(date('Y-m-d')), date_create(date('Y-m-d', $birthTimestamp)))->y : 'N/A';
+            $ageText = $birthTimestamp ? (string) date_diff(date_create(date('Y-m-d')), date_create(date('Y-m-d', $birthTimestamp)))->y : 'None';
             $attendance = is_array($studentProfile['attendance_summary'] ?? null) ? $studentProfile['attendance_summary'] : [];
             $payments = is_array($studentProfile['payment_summary'] ?? null) ? $studentProfile['payment_summary'] : [];
             $documents = is_array($studentProfile['documents'] ?? null) ? $studentProfile['documents'] : [];
@@ -470,12 +498,12 @@
             $parseName = static function (string $full): array {
               $full = trim($full);
               if ($full === '') {
-                return ['first' => 'N/A', 'middle' => '', 'last' => 'N/A'];
+                return ['first' => 'None', 'middle' => '', 'last' => 'None'];
               }
 
               $parts = preg_split('/\s+/', $full);
-              $first = $parts[0] ?? 'N/A';
-              $last = $parts[count($parts) - 1] ?? 'N/A';
+              $first = $parts[0] ?? 'None';
+              $last = $parts[count($parts) - 1] ?? 'None';
               $middle = '';
 
               if (count($parts) > 2) {
@@ -511,19 +539,19 @@
                 <div class="profile-hero-meta">
                   <div>
                     <span class="profile-hero-label">Student ID / LRN</span>
-                    <div class="profile-hero-value"><?= esc((string) ($studentProfile['student_no'] ?? 'N/A')) ?> / <?= esc((string) ($studentProfile['lrn'] ?? 'N/A')) ?></div>
+                    <div class="profile-hero-value"><?= esc((string) ($studentProfile['student_no'] ?? 'None')) ?> / <?= esc((string) ($studentProfile['lrn'] ?? 'None')) ?></div>
                   </div>
                   <div>
                     <span class="profile-hero-label">Age / Date of Birth</span>
-                    <div class="profile-hero-value"><?= esc($ageText) ?> / <?= esc($birthDateValue !== '' ? $birthDateValue : 'N/A') ?></div>
+                    <div class="profile-hero-value"><?= esc($ageText) ?> / <?= esc($birthDateValue !== '' ? $birthDateValue : 'None') ?></div>
                   </div>
                   <div>
                     <span class="profile-hero-label">Gender</span>
-                    <div class="profile-hero-value"><?= esc((string) ($studentProfile['gender'] ?? 'N/A')) ?></div>
+                    <div class="profile-hero-value"><?= esc((string) ($studentProfile['gender'] ?? 'None')) ?></div>
                   </div>
                   <div>
                     <span class="profile-hero-label">Email</span>
-                    <div class="profile-hero-value"><?= esc((string) ($studentProfile['account_email'] ?? 'N/A')) ?></div>
+                    <div class="profile-hero-value"><?= esc((string) ($studentProfile['account_email'] ?? 'None')) ?></div>
                   </div>
                 </div>
               </div>
@@ -555,11 +583,11 @@
                   <div class="profile-card h-100">
                     <h6 class="fw-bold mb-3">Personal Information</h6>
                     <div class="profile-grid">
-                      <div><span class="student-modal-label">Address</span><div class="fw-semibold"><?= esc((string) ($studentProfile['address'] ?? 'N/A')) ?></div></div>
-                      <div><span class="student-modal-label">Contact Number</span><div class="fw-semibold"><?= esc((string) ($studentProfile['guardian_contact'] ?? 'N/A')) ?></div></div>
-                      <div><span class="student-modal-label">Email Address</span><div class="fw-semibold"><?= esc((string) ($studentProfile['account_email'] ?? 'N/A')) ?></div></div>
-                      <div><span class="student-modal-label">Birthplace</span><div class="fw-semibold"><?= esc((string) ($studentProfile['birth_place'] ?? 'N/A')) ?></div></div>
-                      <div><span class="student-modal-label">Nationality</span><div class="fw-semibold"><?= esc((string) ($studentProfile['nationality'] ?? 'N/A')) ?></div></div>
+                      <div><span class="student-modal-label">Address</span><div class="fw-semibold"><?= esc((string) ($studentProfile['address'] ?? 'None')) ?></div></div>
+                      <div><span class="student-modal-label">Contact Number</span><div class="fw-semibold"><?= esc((string) ($studentProfile['guardian_contact'] ?? 'None')) ?></div></div>
+                      <div><span class="student-modal-label">Email Address</span><div class="fw-semibold"><?= esc((string) ($studentProfile['account_email'] ?? 'None')) ?></div></div>
+                      <div><span class="student-modal-label">Birthplace</span><div class="fw-semibold"><?= esc((string) ($studentProfile['birth_place'] ?? 'None')) ?></div></div>
+                      <div><span class="student-modal-label">Nationality</span><div class="fw-semibold"><?= esc((string) ($studentProfile['nationality'] ?? 'None')) ?></div></div>
                     </div>
                   </div>
                 </div>
@@ -569,7 +597,7 @@
                     <div class="profile-grid">
                       <div>
                         <span class="student-modal-label">Father - First Name</span>
-                        <div class="fw-semibold"><?= esc((string) ($fatherParts['first'] ?? 'N/A')) ?></div>
+                        <div class="fw-semibold"><?= esc((string) ($fatherParts['first'] ?? 'None')) ?></div>
                       </div>
                       <div>
                         <span class="student-modal-label">Father - Middle Name</span>
@@ -577,12 +605,12 @@
                       </div>
                       <div>
                         <span class="student-modal-label">Father - Last Name</span>
-                        <div class="fw-semibold"><?= esc((string) ($fatherParts['last'] ?? 'N/A')) ?></div>
+                        <div class="fw-semibold"><?= esc((string) ($fatherParts['last'] ?? 'None')) ?></div>
                       </div>
 
                       <div>
                         <span class="student-modal-label">Mother - First Name</span>
-                        <div class="fw-semibold"><?= esc((string) ($motherParts['first'] ?? 'N/A')) ?></div>
+                        <div class="fw-semibold"><?= esc((string) ($motherParts['first'] ?? 'None')) ?></div>
                       </div>
                       <div>
                         <span class="student-modal-label">Mother - Middle Name</span>
@@ -590,12 +618,12 @@
                       </div>
                       <div>
                         <span class="student-modal-label">Mother - Last Name</span>
-                        <div class="fw-semibold"><?= esc((string) ($motherParts['last'] ?? 'N/A')) ?></div>
+                        <div class="fw-semibold"><?= esc((string) ($motherParts['last'] ?? 'None')) ?></div>
                       </div>
 
                       <div>
                         <span class="student-modal-label">Guardian - First Name</span>
-                        <div class="fw-semibold"><?= esc((string) ($guardianParts['first'] ?? 'N/A')) ?></div>
+                        <div class="fw-semibold"><?= esc((string) ($guardianParts['first'] ?? 'None')) ?></div>
                       </div>
                       <div>
                         <span class="student-modal-label">Guardian - Middle Name</span>
@@ -603,20 +631,20 @@
                       </div>
                       <div>
                         <span class="student-modal-label">Guardian - Last Name</span>
-                        <div class="fw-semibold"><?= esc((string) ($guardianParts['last'] ?? 'N/A')) ?></div>
+                        <div class="fw-semibold"><?= esc((string) ($guardianParts['last'] ?? 'None')) ?></div>
                       </div>
 
                       <div>
                         <span class="student-modal-label">Contact Number</span>
-                        <div class="fw-semibold"><?= esc((string) ($studentProfile['guardian_contact'] ?? 'N/A')) ?></div>
+                        <div class="fw-semibold"><?= esc((string) ($studentProfile['guardian_contact'] ?? 'None')) ?></div>
                       </div>
                       <div>
                         <span class="student-modal-label">Relationship</span>
-                        <div class="fw-semibold"><?= esc((string) ($studentProfile['relationship'] ?? 'N/A')) ?></div>
+                        <div class="fw-semibold"><?= esc((string) ($studentProfile['relationship'] ?? 'None')) ?></div>
                       </div>
                       <div>
                         <span class="student-modal-label">Guardian Role</span>
-                        <div class="fw-semibold"><?= esc((string) ($studentProfile['guardian_role'] ?? ($studentProfile['relationship'] ?? 'N/A'))) ?></div>
+                        <div class="fw-semibold"><?= esc((string) ($studentProfile['guardian_role'] ?? ($studentProfile['relationship'] ?? 'None'))) ?></div>
                       </div>
                     </div>
                   </div>
@@ -630,11 +658,11 @@
                   <div class="profile-card">
                     <h6 class="fw-bold mb-3">Academic Information</h6>
                     <div class="profile-grid">
-                      <div><span class="student-modal-label">Grade Level</span><div class="fw-semibold"><?= esc((string) ($studentProfile['grade_name'] ?? 'N/A')) ?></div></div>
-                      <div><span class="student-modal-label">Section</span><div class="fw-semibold"><?= esc((string) ($studentProfile['section_name'] ?? 'N/A')) ?></div></div>
-                      <div><span class="student-modal-label">School Year</span><div class="fw-semibold"><?= esc((string) ($studentProfile['school_year'] ?? 'N/A')) ?></div></div>
-                      <div><span class="student-modal-label">Enrollment Date</span><div class="fw-semibold"><?= esc((string) ($studentProfile['enrollment_date'] ?? 'N/A')) ?></div></div>
-                      <div><span class="student-modal-label">Adviser / Class Teacher</span><div class="fw-semibold"><?= esc((string) ($studentProfile['assigned_teacher'] ?? 'Not assigned')) ?></div></div>
+                      <div><span class="student-modal-label">Grade Level</span><div class="fw-semibold"><?= esc((string) ($studentProfile['grade_name'] ?? 'None')) ?></div></div>
+                      <div><span class="student-modal-label">Section</span><div class="fw-semibold"><?= esc((string) ($studentProfile['section_name'] ?? 'None')) ?></div></div>
+                      <div><span class="student-modal-label">School Year</span><div class="fw-semibold"><?= esc((string) ($studentProfile['school_year'] ?? 'None')) ?></div></div>
+                      <div><span class="student-modal-label">Enrollment Date</span><div class="fw-semibold"><?= esc((string) ($studentProfile['enrollment_date'] ?? 'None')) ?></div></div>
+                      <div><span class="student-modal-label">Adviser / Class Teacher</span><div class="fw-semibold"><?= esc((string) ($studentProfile['assigned_teacher'] ?? 'None')) ?></div></div>
                     </div>
                   </div>
                 </div>
@@ -661,10 +689,10 @@
                             </tr>
                           <?php else: ?>
                             <?php foreach ($subjectGrades as $subjectGrade): ?>
-                              <?php $remarks = (string) ($subjectGrade['remarks'] ?? 'N/A'); ?>
+                              <?php $remarks = (string) ($subjectGrade['remarks'] ?? 'None'); ?>
                               <tr>
-                                <td><?= esc((string) ($subjectGrade['subject_name'] ?? 'N/A')) ?></td>
-                                <td><?= esc((string) ($subjectGrade['teacher_name'] ?? 'Not assigned')) ?></td>
+                                <td><?= esc((string) ($subjectGrade['subject_name'] ?? 'None')) ?></td>
+                                <td><?= esc((string) ($subjectGrade['teacher_name'] ?? 'None')) ?></td>
                                 <td class="text-center"><?= esc(number_format((float) ($subjectGrade['grade'] ?? 0), 2)) ?></td>
                                 <td class="text-center">
                                   <span class="badge <?= $remarks === 'Passed' ? 'bg-success' : 'bg-danger' ?>"><?= esc($remarks) ?></span>
@@ -697,7 +725,7 @@
                 <div class="col-sm-6 col-lg-3"><div class="profile-stat-card"><div class="student-modal-label">Total Fees</div><div class="profile-stat-value">₱<?= esc($formatMoney($payments['total_fees'] ?? 0)) ?></div></div></div>
                 <div class="col-sm-6 col-lg-3"><div class="profile-stat-card"><div class="student-modal-label">Paid Amount</div><div class="profile-stat-value">₱<?= esc($formatMoney($payments['paid_amount'] ?? 0)) ?></div></div></div>
                 <div class="col-sm-6 col-lg-3"><div class="profile-stat-card"><div class="student-modal-label">Remaining Balance</div><div class="profile-stat-value">₱<?= esc($formatMoney($payments['remaining_balance'] ?? 0)) ?></div></div></div>
-                <div class="col-sm-6 col-lg-3"><div class="profile-stat-card"><div class="student-modal-label">Payment Status</div><div class="profile-stat-value fs-6"><?= esc((string) ($payments['payment_status'] ?? 'Not available')) ?></div></div></div>
+                <div class="col-sm-6 col-lg-3"><div class="profile-stat-card"><div class="student-modal-label">Payment Status</div><div class="profile-stat-value fs-6"><?= esc((string) ($payments['payment_status'] ?? 'None')) ?></div></div></div>
               </div>
               <?php if (strtolower((string) ($payments['payment_status'] ?? '')) === 'not available'): ?>
                 <div class="alert alert-light border mt-3 mb-0">Billing table is not available yet in the current database schema.</div>
@@ -883,7 +911,7 @@
             },
           },
           {
-            targets: 6,
+            targets: 7,
             orderable: false,
             searchable: false,
           },

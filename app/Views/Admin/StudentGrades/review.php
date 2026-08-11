@@ -27,8 +27,8 @@ $statusChipClass = $statusChipMap[$statusLabel] ?? 'gr-chip-muted';
     <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4">
       <div>
         <div class="text-uppercase fw-semibold small text-muted mb-1">Class Grade Review</div>
-        <h3 class="fw-bold mb-1">Teacher: <?= esc($teacherName !== '' ? $teacherName : 'N/A') ?></h3>
-        <div class="text-muted">Subject: <?= esc($subjectName !== '' ? $subjectName : 'N/A') ?></div>
+        <h3 class="fw-bold mb-1">Teacher: <?= esc($teacherName !== '' ? $teacherName : 'None') ?></h3>
+        <div class="text-muted">Subject: <?= esc($subjectName !== '' ? $subjectName : 'None') ?></div>
       </div>
       <a href="<?= base_url('admin/view-student-grades') ?>" class="btn btn-outline-secondary"><i class="fas fa-arrow-left me-2"></i>Back to List</a>
     </div>
@@ -129,15 +129,15 @@ $statusChipClass = $statusChipMap[$statusLabel] ?? 'gr-chip-muted';
             <div class="mb-2"><span class="gr-chip <?= esc($statusChipClass) ?> text-uppercase">Status: <?= esc($statusLabel) ?></span></div>
             <h4 class="fw-bold mb-3">Quarter <?= esc($quarterLabel) ?></h4>
             <div class="d-flex flex-wrap">
-              <span class="review-chip"><i class="fas fa-user-tie"></i> Teacher: <?= esc($teacherName !== '' ? $teacherName : 'N/A') ?></span>
-              <span class="review-chip"><i class="fas fa-book"></i> Subject: <?= esc($subjectName !== '' ? $subjectName : 'N/A') ?></span>
-              <span class="review-chip"><i class="fas fa-layer-group"></i> Grade Level: <?= esc($gradeLevelName !== '' ? $gradeLevelName : 'N/A') ?></span>
-              <span class="review-chip"><i class="fas fa-door-open"></i> Section: <?= esc($sectionName !== '' ? $sectionName : 'N/A') ?></span>
+              <span class="review-chip"><i class="fas fa-user-tie"></i> Teacher: <?= esc($teacherName !== '' ? $teacherName : 'None') ?></span>
+              <span class="review-chip"><i class="fas fa-book"></i> Subject: <?= esc($subjectName !== '' ? $subjectName : 'None') ?></span>
+              <span class="review-chip"><i class="fas fa-layer-group"></i> Grade Level: <?= esc($gradeLevelName !== '' ? $gradeLevelName : 'None') ?></span>
+              <span class="review-chip"><i class="fas fa-door-open"></i> Section: <?= esc($sectionName !== '' ? $sectionName : 'None') ?></span>
             </div>
           </div>
           <div class="text-end">
             <div class="small text-white-50 mb-1">Last Updated</div>
-            <div class="fw-semibold"><?= esc($updatedAt !== '' ? date('F d, Y h:i A', strtotime($updatedAt)) : 'N/A') ?></div>
+            <div class="fw-semibold"><?= esc($updatedAt !== '' ? date('F d, Y h:i A', strtotime($updatedAt)) : 'None') ?></div>
           </div>
         </div>
       </div>
@@ -208,9 +208,9 @@ $statusChipClass = $statusChipMap[$statusLabel] ?? 'gr-chip-muted';
                   <?php foreach ($studentRows as $reviewIdx => $row): ?>
                     <tr>
                       <td><?= $reviewIdx + 1 ?></td>
-                      <td><?= esc((string) ($row['student_name'] ?? 'N/A')) ?></td>
+                      <td><?= esc((string) ($row['student_name'] ?? 'None')) ?></td>
                       <?php $finalGrade = (string) ($row['final_grade'] ?? ''); ?>
-                      <td class="fw-semibold <?= $finalGrade === '' || $finalGrade === '—' ? 'text-muted' : '' ?>"><?= esc($finalGrade !== '' ? $finalGrade : 'No Record') ?></td>
+                      <td class="fw-semibold <?= $finalGrade === '' || $finalGrade === 'None' ? 'text-muted' : '' ?>"><?= esc($finalGrade !== '' ? $finalGrade : 'No Record') ?></td>
                       <td>
                         <?php $remark = (string) ($row['remarks'] ?? 'Missing'); ?>
                         <span class="gr-chip <?= $remark === 'Passed' ? 'gr-chip-good' : ($remark === 'Failed' ? 'gr-chip-bad' : 'gr-chip-muted') ?>"><?= esc($remark !== '' ? $remark : 'No Record') ?></span>

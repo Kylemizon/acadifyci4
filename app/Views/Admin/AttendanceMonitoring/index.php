@@ -6,6 +6,7 @@ $rows = $rows ?? [];
 $gradeLevelOptions = $gradeLevelOptions ?? [];
 
 $statusMeta = [
+    'Draft' => ['chip' => 'at-chip-muted', 'icon' => 'fas fa-edit'],
     'Ongoing' => ['chip' => 'at-chip-neutral', 'icon' => 'fas fa-hourglass-half'],
     'Submitted' => ['chip' => 'at-chip-warn', 'icon' => 'fas fa-paper-plane'],
     'Approved' => ['chip' => 'at-chip-good', 'icon' => 'fas fa-check-circle'],
@@ -75,6 +76,40 @@ $statusMeta = [
       .at-chip-bad { background: #fee2e2; color: #b91c1c; }
       .at-chip-muted { background: #f5f5f4; color: #57534e; }
 
+      .grade-tabs .attendance-tab-btn {
+        border-radius: 10px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        padding: 0.45rem 0.9rem;
+        white-space: nowrap;
+        transition: all 0.2s ease;
+      }
+
+      .grade-tabs .attendance-tab-btn.active,
+      .grade-tabs .attendance-tab-btn.btn-primary {
+        background: #0891b2;
+        color: #fff;
+        border-color: #0891b2;
+        box-shadow: 0 4px 12px rgba(8, 145, 178, 0.25);
+      }
+
+      .grade-tabs .attendance-tab-btn:not(.btn-primary) {
+        background: #fff;
+        color: #0f172a;
+        border-color: #e2e8f0;
+      }
+
+      .grade-tabs .attendance-tab-btn:not(.btn-primary):hover {
+        background: #f0fdfa;
+        border-color: #0891b2;
+        color: #0891b2;
+      }
+
+      .grade-tabs .attendance-tab-btn .badge {
+        font-size: 0.68rem;
+        font-weight: 700;
+      }
+
       @media (max-width: 767.98px) {
         .grade-admin-hero { padding: 22px; }
       }
@@ -116,7 +151,29 @@ $statusMeta = [
             <h5 class="mb-1">Attendance Monitoring</h5>
             <div class="text-muted">Teacher attendance submissions by class/date with admin review controls.</div>
           </div>
-          <span class="badge bg-light text-dark border"><?= esc((string) count($rows)) ?> records</span>
+          <span class="badge bg-light text-dark border" id="attendanceRecordCount"><?= esc((string) count($rows)) ?> records</span>
+        </div>
+
+        <?php
+          $gradeCounts = ['all' => count($rows)];
+          foreach ($rows as $r) {
+              $g = (string) ($r['grade_name'] ?? '');
+              if ($g !== '') {
+                  $gradeCounts[$g] = ($gradeCounts[$g] ?? 0) + 1;
+              }
+          }
+          $allGrades = ['Kinder', 'Grade 1', 'Grade 2', 'Grade 3', 'Grade 4', 'Grade 5', 'Grade 6', 'Grade 7', 'Grade 8', 'Grade 9', 'Grade 10', 'Grade 11', 'Grade 12'];
+        ?>
+        <div class="grade-tabs d-flex gap-2 mb-3 flex-wrap" id="attendanceTabs">
+          <button type="button" class="btn btn-primary attendance-tab-btn" data-grade-tab="all">
+            All <span class="badge bg-white text-dark ms-1"><?= (int) ($gradeCounts['all'] ?? 0) ?></span>
+          </button>
+          <?php foreach ($allGrades as $gradeName): ?>
+            <?php $count = $gradeCounts[$gradeName] ?? 0; ?>
+            <button type="button" class="btn btn-outline-secondary attendance-tab-btn" data-grade-tab="<?= esc($gradeName, 'attr') ?>">
+              <?= esc($gradeName) ?> <span class="badge bg-white text-dark ms-1"><?= (int) $count ?></span>
+            </button>
+          <?php endforeach; ?>
         </div>
 
         <div class="table-responsive">
@@ -142,13 +199,13 @@ $statusMeta = [
                   $actionLabel = (string) ($row['action_label'] ?? 'View');
                   $actionClass = $actionLabel === 'Review' ? 'btn btn-sm btn-primary' : 'btn btn-sm btn-outline-secondary';
                 ?>
-                <tr>
+                <tr data-att-grade="<?= esc((string) ($row['grade_name'] ?? ''), 'attr') ?>">
                   <td><?= $rowIdx + 1 ?></td>
-                  <td class="fw-semibold"><?= esc((string) ($row['teacher_name'] ?? 'N/A')) ?></td>
-                  <td><?= esc((string) ($row['subject_name'] ?? 'N/A')) ?></td>
-                  <td><?= esc((string) ($row['grade_name'] ?? 'N/A')) ?></td>
-                  <td><?= esc((string) ($row['section_name'] ?? 'N/A')) ?></td>
-                  <td><?= esc((string) ($row['attendance_date'] ?? 'N/A')) ?></td>
+                  <td class="fw-semibold"><?= esc((string) ($row['teacher_name'] ?? 'None')) ?></td>
+                  <td><?= esc((string) ($row['subject_name'] ?? 'None')) ?></td>
+                  <td><?= esc((string) ($row['grade_name'] ?? 'None')) ?></td>
+                  <td><?= esc((string) ($row['section_name'] ?? 'None')) ?></td>
+                  <td><?= esc((string) ($row['attendance_date'] ?? 'None')) ?></td>
                   <td><span class="at-chip <?= esc($statusMetaRow['chip']) ?>"><i class="<?= esc($statusMetaRow['icon']) ?>"></i> <?= esc($statusLabel) ?></span></td>
                   <td class="text-end">
                     <a href="<?= base_url('admin/attendance-monitoring/review/' . $submissionId) ?>" class="<?= esc($actionClass) ?>"><?= esc($actionLabel) ?></a>
@@ -156,7 +213,7 @@ $statusMeta = [
                 </tr>
               <?php endforeach; ?>
               <?php if (empty($rows)): ?>
-                <tr>
+                <tr data-att-status-empty>
                   <td colspan="8" class="text-center text-muted py-5">No attendance records found.</td>
                 </tr>
               <?php endif; ?>
@@ -165,5 +222,40 @@ $statusMeta = [
         </div>
       </div>
     </div>
+
+    <script>
+    (function () {
+      var tabs = document.getElementById('attendanceTabs');
+      var tbody = tabs ? tabs.closest('.card').querySelector('tbody') : null;
+      if (!tabs || !tbody) { return; }
+
+      var countBadge = document.getElementById('attendanceRecordCount');
+      var allRows = Array.prototype.slice.call(tbody.querySelectorAll('tr[data-att-grade]'));
+
+      function filterByGrade(grade) {
+        var visible = 0;
+        allRows.forEach(function (row) {
+          var match = grade === 'all' || row.getAttribute('data-att-grade') === grade;
+          row.style.display = match ? '' : 'none';
+          if (match) { visible++; }
+        });
+        if (countBadge) { countBadge.textContent = visible + ' records'; }
+      }
+
+      tabs.addEventListener('click', function (e) {
+        var btn = e.target.closest('.attendance-tab-btn');
+        if (!btn) { return; }
+
+        tabs.querySelectorAll('.attendance-tab-btn').forEach(function (b) {
+          b.classList.remove('btn-primary');
+          b.classList.add('btn-outline-secondary');
+        });
+        btn.classList.remove('btn-outline-secondary');
+        btn.classList.add('btn-primary');
+
+        filterByGrade(btn.getAttribute('data-grade-tab'));
+      });
+    })();
+    </script>
   </div>
 </div>

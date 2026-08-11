@@ -26,9 +26,9 @@ $pendingItemsMap = $pendingItemsMap ?? [];
         ?>
         <tr>
           <td>#<?= esc((string) $reservationId) ?></td>
-          <td class="fw-semibold"><?= esc((string) ($reservation['student_name'] ?? 'N/A')) ?></td>
-          <td><?= esc((string) ($reservation['parent_name'] ?? 'N/A')) ?></td>
-          <td><?= esc((string) ($reservation['reservation_date'] ?? 'N/A')) ?></td>
+          <td class="fw-semibold"><?= esc((string) ($reservation['student_name'] ?? 'None')) ?></td>
+          <td><?= esc((string) ($reservation['parent_name'] ?? 'None')) ?></td>
+          <td><?= esc((string) ($reservation['reservation_date'] ?? 'None')) ?></td>
           <td>
             <span class="book-chip <?= $source === 'Walk-in' ? 'book-chip-minor' : 'book-chip-active' ?>"><i class="fas <?= $source === 'Walk-in' ? 'fa-user' : 'fa-globe' ?>"></i> <?= esc($source) ?></span>
           </td>
@@ -43,10 +43,10 @@ $pendingItemsMap = $pendingItemsMap ?? [];
                 data-bs-toggle="modal"
                 data-bs-target="#reservationDetailsModal"
                 data-reservation-id="<?= esc((string) $reservationId, 'attr') ?>"
-                data-student="<?= esc((string) ($reservation['student_name'] ?? 'N/A'), 'attr') ?>"
-                data-parent="<?= esc((string) ($reservation['parent_name'] ?? 'N/A'), 'attr') ?>"
+                data-student="<?= esc((string) ($reservation['student_name'] ?? 'None'), 'attr') ?>"
+                data-parent="<?= esc((string) ($reservation['parent_name'] ?? 'None'), 'attr') ?>"
                 data-parent-contact="<?= esc((string) ($reservation['parent_contact'] ?? ''), 'attr') ?>"
-                data-date="<?= esc((string) ($reservation['reservation_date'] ?? 'N/A'), 'attr') ?>"
+                data-date="<?= esc((string) ($reservation['reservation_date'] ?? 'None'), 'attr') ?>"
                 data-status="<?= esc((string) ($reservation['status'] ?? 'Pending'), 'attr') ?>"
                 data-source="<?= esc($source, 'attr') ?>"
                 data-items="<?= $itemsJson ?>"

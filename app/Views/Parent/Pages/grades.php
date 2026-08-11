@@ -69,7 +69,7 @@ if (! function_exists('parentGradeChipClass')) {
   <div class="col-6 col-md-3">
     <div class="card card-soft h-100 text-center">
       <div class="card-body">
-        <div class="fw-bold fs-4"><?= $averageGrade !== null ? esc(number_format($averageGrade, 2)) : '—' ?></div>
+        <div class="fw-bold fs-4"><?= $averageGrade !== null ? esc(number_format($averageGrade, 2)) : 'None' ?></div>
         <div class="small text-muted">Average Grade</div>
       </div>
     </div>
@@ -99,7 +99,7 @@ if (! function_exists('parentGradeChipClass')) {
               <tr>
                 <td class="grd-subject"><?= esc((string) ($row['subject_name'] ?? '')) ?></td>
                 <td><?= esc((string) ($row['quarter'] ?? '')) ?></td>
-                <td><span class="grd-chip <?= parentGradeChipClass($row['grade'] ?? null) ?>"><?= esc((string) ($row['grade'] ?? '—')) ?></span></td>
+                <td><span class="grd-chip <?= parentGradeChipClass($row['grade'] ?? null) ?>"><?= esc((string) ($row['grade'] ?? 'None')) ?></span></td>
               </tr>
             <?php endforeach; ?>
           </tbody>

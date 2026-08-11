@@ -364,8 +364,8 @@ $filteredRows = array_values(array_filter($gradeRows, static function (array $ro
                       }
 
                       $gradeClass = $status === 'Saved' ? 'grade-pill-saved' : ($status === 'Needs Update' ? 'grade-pill-warning' : 'grade-pill-missing');
-                      $gradeText = $gradeValue === null ? '—' : number_format($gradeValue, 2);
-                      $remarksText = $remarks !== '' ? $remarks : '—';
+                      $gradeText = $gradeValue === null ? 'None' : number_format($gradeValue, 2);
+                      $remarksText = $remarks !== '' ? $remarks : 'None';
                       $gradeInputValue = $gradeValue === null ? '' : number_format($gradeValue, 2, '.', '');
                       ?>
                       <tr data-student-name="<?= esc($studentName, 'attr') ?>" data-status="<?= esc($status, 'attr') ?>" data-grade="<?= esc((string) $gradeInputValue, 'attr') ?>" data-remarks="<?= esc($remarksText, 'attr') ?>">

@@ -46,6 +46,7 @@
   $isAnnouncementMenu = preg_match('#^admin/announcement(?:/.*)?$#', $currentPath) === 1;
   $isAnnouncementPost = $isAnnouncementMenu && ($activeTab === '' || $activeTab === 'post');
   $isAnnouncementManage = $isAnnouncementMenu && $activeTab === 'manage';
+  $isOnlineEnrollmentMenu = preg_match('#^admin/online-enrollment(?:/.*)?$#', $currentPath) === 1;
   $isSystemManagementMenu = preg_match('#^admin/system-management$#', $currentPath) === 1;
   $isSystemUserAccounts = $isSystemManagementMenu && $activeTab === 'accounts';
   $isNotificationsMenu = preg_match('#^admin/notifications$#', $currentPath) === 1;
@@ -125,6 +126,13 @@
                     <li class="<?= $isEnrollmentHistory ? 'active' : '' ?>"><a href="<?= base_url('admin/enrollment/history') ?>"><span class="sub-item">Enrollment History</span></a></li>
                   </ul>
                 </div>
+              </li>
+
+              <li class="nav-item<?= $isOnlineEnrollmentMenu ? ' active' : '' ?>">
+                <a href="<?= base_url('admin/online-enrollment') ?>">
+                  <i class="fas fa-laptop"></i>
+                  <p>Online Enrollment</p>
+                </a>
               </li>
 
               <li class="nav-item<?= $isPaymentsBillingMenu ? ' active submenu' : '' ?>">

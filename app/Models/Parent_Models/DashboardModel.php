@@ -251,11 +251,263 @@ class DashboardModel extends Model
     {
         try {
             return $this->db->table('enrollment_tbl e')
-                ->select('e.school_year, e.enrollment_status, e.enrollment_date, gl.grade_name, sec.section_name')
+                ->select('e.school_year, e.enrollment_status, e.enrollment_date, e.grade_level_id, gl.grade_name, sec.section_name')
                 ->join('grade_level_tbl gl', 'gl.grade_level_id = e.grade_level_id', 'left')
                 ->join('section_tbl sec', 'sec.section_id = e.section_id', 'left')
                 ->where('e.student_id', $studentId)
                 ->orderBy('e.enrollment_date', 'DESC')
+                ->limit(1)
+                ->get()
+                ->getRowArray();
+        } catch (\Throwable $e) {
+            return null;
+        }
+    }
+
+    public function getChildEligibility(int $studentId): array
+    {
+        try {
+            $student = $this->db->table('students_tbl')
+                ->select('student_id, academic_status, status')
+                ->where('student_id', $studentId)
+                ->limit(1)
+                ->get()
+                ->getRowArray();
+
+            if (! $student) {
+                return ['eligible' => false, 'status' => 'Unknown', 'reason' => 'Student record not found.', 'next_school_year' => ''];
+            }
+
+            $academicStatus = trim((string) ($student['academic_status'] ?? ''));
+            $studentStatus = (string) ($student['status'] ?? 'Active');
+
+            if ($studentStatus === 'Graduated' || $academicStatus === 'Graduated') {
+                return ['eligible' => false, 'status' => 'Graduated', 'reason' => 'This student has graduated. Enrollment is closed.', 'next_school_year' => ''];
+            }
+
+            if ($academicStatus === 'Transferred Out') {
+                return ['eligible' => false, 'status' => 'Transferred Out', 'reason' => 'This student has transferred out.', 'next_school_year' => ''];
+            }
+
+            if ($academicStatus === 'Retained') {
+                return ['eligible' => false, 'status' => 'Retained', 'reason' => 'Please contact the Registrar regarding your child\'s enrollment status.', 'next_school_year' => ''];
+            }
+
+            if ($academicStatus === '' || $academicStatus === null) {
+                return ['eligible' => false, 'status' => 'Pending', 'reason' => 'Academic status has not been set yet. Please wait for the Registrar.', 'next_school_year' => ''];
+            }
+
+            $nextSY = $this->resolveNextSchoolYear($studentId);
+
+            return [
+                'eligible' => true,
+                'status' => $academicStatus,
+                'reason' => $academicStatus === 'Conditionally Promoted'
+                    ? 'Eligible for re-enrollment (with review).'
+                    : 'Eligible for re-enrollment.',
+                'next_school_year' => $nextSY,
+            ];
+        } catch (\Throwable $e) {
+            return ['eligible' => false, 'status' => 'Unknown', 'reason' => 'Unable to determine eligibility.', 'next_school_year' => ''];
+        }
+    }
+
+    private function resolveNextSchoolYear(int $studentId): string
+    {
+        try {
+            $latest = $this->db->table('enrollment_tbl')
+                ->select('school_year')
+                ->where('student_id', $studentId)
+                ->orderBy('enrollment_date', 'DESC')
+                ->limit(1)
+                ->get()
+                ->getRowArray();
+
+            if (! $latest || empty($latest['school_year'])) {
+                $calendarModel = new \App\Models\AcademicCalendarModel();
+                $context = $calendarModel->getContext();
+                $currentSY = (string) ($context['school_year'] ?? '');
+                if ($currentSY === '') {
+                    return '';
+                }
+                preg_match('/(\d{4})-(\d{4})/', $currentSY, $m);
+                return isset($m[1], $m[2]) ? ((int) $m[1] + 1) . '-' . ((int) $m[2] + 1) : '';
+            }
+
+            preg_match('/(\d{4})-(\d{4})/', $latest['school_year'], $m);
+            return isset($m[1], $m[2]) ? ((int) $m[1] + 1) . '-' . ((int) $m[2] + 1) : '';
+        } catch (\Throwable $e) {
+            return '';
+        }
+    }
+
+    public function hasPendingEnrollment(int $studentId, string $schoolYear): bool
+    {
+        try {
+            return (int) $this->db->table('enrollment_tbl')
+                ->where('student_id', $studentId)
+                ->where('school_year', $schoolYear)
+                ->countAllResults() > 0;
+        } catch (\Throwable $e) {
+            return false;
+        }
+    }
+
+    public function getReEnrollmentData(int $studentId): ?array
+    {
+        try {
+            $student = $this->db->table('students_tbl s')
+                ->select('s.student_id, s.student_no, s.first_name, s.mid_name, s.last_name, s.academic_status')
+                ->where('s.student_id', $studentId)
+                ->limit(1)
+                ->get()
+                ->getRowArray();
+
+            if (! $student) {
+                return null;
+            }
+
+            $profile = $this->getStudentProfile($studentId);
+            $guardians = $this->getGuardians($studentId);
+            $credentials = $this->db->tableExists('student_credentials_tbl')
+                ? $this->db->table('student_credentials_tbl')->where('student_id', $studentId)->limit(1)->get()->getRowArray()
+                : null;
+
+            $enrollment = $this->getLatestEnrollment($studentId);
+
+            $currentGradeId = (int) ($enrollment['grade_level_id'] ?? 0);
+            $nextGradeId = $this->getNextGradeLevelId($currentGradeId);
+
+            $nextSY = $this->resolveNextSchoolYear($studentId);
+
+            $eligibility = $this->getChildEligibility($studentId);
+
+            return [
+                'student' => $student,
+                'profile' => $profile,
+                'guardians' => $guardians,
+                'credentials' => $credentials,
+                'enrollment' => $enrollment,
+                'next_grade_id' => $nextGradeId,
+                'next_grade_name' => $this->getGradeNameById($nextGradeId),
+                'next_school_year' => $nextSY,
+                'eligibility' => $eligibility,
+                'current_grade_name' => $this->getGradeNameById($currentGradeId),
+            ];
+        } catch (\Throwable $e) {
+            return null;
+        }
+    }
+
+    private function getNextGradeLevelId(int $currentGradeId): int
+    {
+        if ($currentGradeId <= 0) {
+            return 0;
+        }
+
+        try {
+            $next = $this->db->table('grade_level_tbl')
+                ->select('grade_level_id')
+                ->where('grade_level_id >', $currentGradeId)
+                ->orderBy('grade_level_id', 'ASC')
+                ->limit(1)
+                ->get()
+                ->getRowArray();
+
+            return (int) ($next['grade_level_id'] ?? 0);
+        } catch (\Throwable $e) {
+            return 0;
+        }
+    }
+
+    private function getGradeNameById(int $gradeId): string
+    {
+        if ($gradeId <= 0) {
+            return '';
+        }
+
+        try {
+            $row = $this->db->table('grade_level_tbl')
+                ->select('grade_name')
+                ->where('grade_level_id', $gradeId)
+                ->limit(1)
+                ->get()
+                ->getRowArray();
+
+            return (string) ($row['grade_name'] ?? '');
+        } catch (\Throwable $e) {
+            return '';
+        }
+    }
+
+    public function createReEnrollment(int $studentId, string $nextSchoolYear, int $nextGradeId, array $updates): array
+    {
+        if ($nextGradeId <= 0 || $nextSchoolYear === '') {
+            return ['success' => false, 'message' => 'Invalid grade level or school year.'];
+        }
+
+        try {
+            $this->db->transStart();
+
+            if (! empty($updates['address']) || ! empty($updates['contact_number']) || ! empty($updates['email'])) {
+                $profileUpdate = [];
+                if (! empty($updates['address'])) {
+                    $profileUpdate['address'] = $updates['address'];
+                }
+                if (! empty($updates['contact_number'])) {
+                    $profileUpdate['father_contact'] = $updates['contact_number'];
+                }
+                if (! empty($updates['email'])) {
+                    // Email is on users_tbl, not profile
+                }
+                if ($profileUpdate !== []) {
+                    $this->db->table('students_profile_tbl')
+                        ->where('student_id', $studentId)
+                        ->update($profileUpdate);
+                }
+            }
+
+            $existingEnrollment = $this->db->table('enrollment_tbl')
+                ->where('student_id', $studentId)
+                ->where('school_year', $nextSchoolYear)
+                ->countAllResults();
+
+            if ($existingEnrollment > 0) {
+                $this->db->transRollback();
+                return ['success' => false, 'message' => 'An enrollment record for this school year already exists.'];
+            }
+
+            $this->db->table('enrollment_tbl')->insert([
+                'student_id' => $studentId,
+                'school_year' => $nextSchoolYear,
+                'grade_level_id' => $nextGradeId,
+                'enrollment_status' => 'Pending',
+                'enrollment_date' => date('Y-m-d'),
+            ]);
+
+            $enrollmentId = (int) $this->db->insertID();
+
+            $this->db->transComplete();
+
+            if ($enrollmentId <= 0) {
+                return ['success' => false, 'message' => 'Unable to create re-enrollment record.'];
+            }
+
+            return ['success' => true, 'message' => 'Re-enrollment submitted successfully.', 'enrollment_id' => $enrollmentId];
+        } catch (\Throwable $e) {
+            $this->db->transRollback();
+            return ['success' => false, 'message' => 'An error occurred: ' . $e->getMessage()];
+        }
+    }
+
+    public function getEnrollmentStatus(int $enrollmentId): ?array
+    {
+        try {
+            return $this->db->table('enrollment_tbl e')
+                ->select('e.enrollment_id, e.enrollment_status, e.school_year, e.enrollment_date, gl.grade_name, sec.section_name')
+                ->join('grade_level_tbl gl', 'gl.grade_level_id = e.grade_level_id', 'left')
+                ->join('section_tbl sec', 'sec.section_id = e.section_id', 'left')
+                ->where('e.enrollment_id', $enrollmentId)
                 ->limit(1)
                 ->get()
                 ->getRowArray();

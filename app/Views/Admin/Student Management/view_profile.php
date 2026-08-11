@@ -18,7 +18,7 @@
 
   $birthDateValue = trim((string) ($studentProfile['birth_date'] ?? ''));
   $birthTimestamp = $birthDateValue !== '' ? strtotime($birthDateValue) : false;
-  $ageText = $birthTimestamp ? (string) date_diff(date_create(date('Y-m-d')), date_create(date('Y-m-d', $birthTimestamp)))->y : 'N/A';
+  $ageText = $birthTimestamp ? (string) date_diff(date_create(date('Y-m-d')), date_create(date('Y-m-d', $birthTimestamp)))->y : 'None';
   $dateOfFilling = trim((string) ($studentProfile['enrollment_date'] ?? ''));
   $schoolYearDisplay = trim((string) ($studentProfile['school_year'] ?? ''));
 
@@ -662,19 +662,19 @@
           <div class="profile-hero-meta">
             <div>
               <span class="profile-hero-label">Student No / LRN</span>
-              <div class="profile-hero-value"><?= esc((string) ($studentProfile['student_no'] ?? 'N/A')) ?> / <?= esc((string) ($studentProfile['lrn'] ?? 'N/A')) ?></div>
+              <div class="profile-hero-value"><?= esc((string) ($studentProfile['student_no'] ?? 'None')) ?> / <?= esc((string) ($studentProfile['lrn'] ?? 'None')) ?></div>
             </div>
             <div>
               <span class="profile-hero-label">Gender</span>
-              <div class="profile-hero-value"><?= esc((string) ($studentProfile['gender'] ?? 'N/A')) ?></div>
+              <div class="profile-hero-value"><?= esc((string) ($studentProfile['gender'] ?? 'None')) ?></div>
             </div>
             <div>
               <span class="profile-hero-label">Email</span>
-              <div class="profile-hero-value"><?= esc((string) ($studentProfile['account_email'] ?? 'N/A')) ?></div>
+              <div class="profile-hero-value"><?= esc((string) ($studentProfile['account_email'] ?? 'None')) ?></div>
             </div>
             <div>
               <span class="profile-hero-label">Grade / Section</span>
-              <div class="profile-hero-value"><?= esc((string) ($studentProfile['grade_name'] ?? 'N/A')) ?> - <?= esc((string) ($studentProfile['section_name'] ?? 'N/A')) ?></div>
+              <div class="profile-hero-value"><?= esc((string) ($studentProfile['grade_name'] ?? 'None')) ?> - <?= esc((string) ($studentProfile['section_name'] ?? 'None')) ?></div>
             </div>
           </div>
         </div>

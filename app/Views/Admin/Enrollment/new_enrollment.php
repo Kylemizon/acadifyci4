@@ -1493,29 +1493,29 @@
         const middleName = v('middle_name');
         const lastName   = v('last_name');
         document.getElementById('rv_name').textContent =
-          [firstName, middleName, lastName].filter(Boolean).join(' ') || '—';
+          [firstName, middleName, lastName].filter(Boolean).join(' ') || 'None';
 
-        document.getElementById('rv_lrn').textContent        = v('lrn')        || '—';
-        document.getElementById('rv_birth_date').textContent = v('birth_date')  || '—';
-        document.getElementById('rv_gender').textContent     = v('gender')      || '—';
-        document.getElementById('rv_address').textContent    = v('address')     || '—';
+        document.getElementById('rv_lrn').textContent        = v('lrn')        || 'None';
+        document.getElementById('rv_birth_date').textContent = v('birth_date')  || 'None';
+        document.getElementById('rv_gender').textContent     = v('gender')      || 'None';
+        document.getElementById('rv_address').textContent    = v('address')     || 'None';
 
         const gradeEnrollEl = form.querySelector('[name="grade_level_to_enroll"]');
         document.getElementById('rv_grade_enroll').textContent =
           gradeEnrollEl && gradeEnrollEl.selectedOptions.length > 0
-            ? gradeEnrollEl.selectedOptions[0].textContent.trim() : '—';
+            ? gradeEnrollEl.selectedOptions[0].textContent.trim() : 'None';
 
-        document.getElementById('rv_school_year').textContent    = v('school_year') || '—';
+        document.getElementById('rv_school_year').textContent    = v('school_year') || 'None';
         document.getElementById('rv_assigned_grade').textContent =
-          (assignedGradeDisplay ? assignedGradeDisplay.value : '') || '—';
+          (assignedGradeDisplay ? assignedGradeDisplay.value : '') || 'None';
         document.getElementById('rv_assigned_section').textContent =
-          selected && selected.value ? selected.textContent.replace(/\s*—\s*\d+\/\d+\s*seats/, '').trim() : '—';
+          selected && selected.value ? selected.textContent.replace(/\s*—\s*\d+\/\d+\s*seats/, '').trim() : 'None';
         document.getElementById('rv_adviser').textContent =
-          (selected ? selected.getAttribute('data-adviser') : '') || '—';
+          (selected ? selected.getAttribute('data-adviser') : '') || 'None';
 
         const rvSeats = document.getElementById('rv_seats');
         if (available === null) {
-          rvSeats.textContent = '—';
+          rvSeats.textContent = 'None';
         } else if (available === 0) {
           rvSeats.innerHTML = '<span class="badge bg-danger">Full (' + enrolled + '/' + capacity + ')</span>';
         } else {

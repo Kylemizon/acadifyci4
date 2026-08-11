@@ -89,15 +89,15 @@ $upcomingMilestones = is_array($upcomingMilestones ?? null) ? $upcomingMilestone
                     <div class="d-flex gap-4">
                       <div class="text-center">
                         <div class="text-muted small mb-1">Current Term</div>
-                        <div class="fw-bold" style="font-size:1.1rem;"><?= esc((string) ($academicContext['term_name'] ?? '—')) ?></div>
+                        <div class="fw-bold" style="font-size:1.1rem;"><?= esc((string) ($academicContext['term_name'] ?? 'None')) ?></div>
                       </div>
                       <div class="text-center">
                         <div class="text-muted small mb-1">Phase</div>
-                        <div class="fw-bold" style="font-size:1.1rem;"><?= esc((string) ($academicContext['phase_label'] ?? '—')) ?></div>
+                        <div class="fw-bold" style="font-size:1.1rem;"><?= esc((string) ($academicContext['phase_label'] ?? 'None')) ?></div>
                       </div>
                       <div class="text-center">
                         <div class="text-muted small mb-1">Days Remaining</div>
-                        <div class="fw-bold" style="font-size:1.1rem;"><?= $academicContext['remaining_days'] !== null ? esc((string) $academicContext['remaining_days']) : '—' ?></div>
+                        <div class="fw-bold" style="font-size:1.1rem;"><?= $academicContext['remaining_days'] !== null ? esc((string) $academicContext['remaining_days']) : 'None' ?></div>
                       </div>
                       <a href="<?= base_url('admin/academic-calendar') ?>" class="btn btn-outline-primary btn-round align-self-center">Manage</a>
                     </div>
